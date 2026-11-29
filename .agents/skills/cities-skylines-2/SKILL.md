@@ -5,7 +5,7 @@ description: Hace que Cities Skylines 2 (CS2) corra rápido en el PC de Henry y 
 
 # Cities: Skylines II — rápido y sin errores
 
-PC de Henry: Ryzen 7 7735HS con **Radeon 680M integrada** (4 GB de video compartido), 20 GB de RAM, SSD.
+PC de Henry: Ryzen 7 7735HS con **Radeon 680M integrada** (10 GB de video segun el juego, compartidos con la RAM), 20 GB de RAM, SSD.
 Es una gráfica integrada: el juego nunca va a ir en "Alto". La meta realista es 25–40 FPS en ciudad pequeña/media.
 
 Carpeta del juego (datos): `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\`
@@ -63,6 +63,7 @@ Carpeta del juego (datos): `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities
 - **Mapa plano, sin relieve ni agua:** `Traffic v0.2.13` no carga en la 1.6.0 (`Error loading assembly Traffic`) → `Better Bulldozer` revienta (`Unknown Type: Traffic.Components.ModifiedConnections`) y corta la carga del mapa. Mientras el juego siga en 1.6.0: desactivar **Traffic (80095)**. Hecho el 24 nov 2026 junto con **Lumina (94394)**. **Better Bulldozer (75250)** no está en el playset (entra como dependencia), así que sigue cargando; sin Traffic no debería fallar.
 - **Sin árboles + ventana roja `CompleteRenderingSystem` / `UpdateWorkingSetMipBias` repetida:** se cambió la **calidad de texturas dentro de la partida** → el juego recarga las texturas virtuales y revienta porque falta un archivo temporal de `Extra Airport Network (168073)` en `%TEMP%\Colossal Order`. Solución: cerrar el juego del todo y volver a abrir. Cambiar texturas solo desde el menú principal y reiniciar. Si sigue, desactivar Extra Airport Network.
 - **Se cierra solo sin ventana de error:** `Player.log` termina de golpe (sin `Crash!!!` ni estadísticas de memoria) y Windows no registra nada en el Visor de eventos. Pasó el 24 nov con el mapa Hedley 7 a los ~11 min. Lo más probable es que se quedara sin memoria (180 mods + Claude/navegador abiertos). Revisa: `Select-String Player.log 'Crash!!!|out of memory'` y `Get-WinEvent` del sistema (IDs 2004 = memoria, 4101 = gráfica). Solución: cerrar todo lo demás, menos mods y guardar seguido. Autoguardado activado cada 5 min el 24 nov (`Settings.coc` → `"autoSave": true`, `"autoSaveInterval": "FiveMinutes"`; valores válidos: OneMinute, TwoMinutes, FiveMinutes, TenMinutes).
+- **"Cities2.exe no responde" (29 nov):** evento 1002 (AppHang). Se colgo arrancando, antes de cargar mods, con la red cambiando (eventos 4004) y DNS fallando. Internet es sospechoso, no causa probada. La partida del 27 nov es otro caso: iba a 5-6 FPS y el registro se corta, sin error; memoria tampoco probada.
 - `Unknown prefab ID: FakePrefab:Traffic.FakePrefab` = la partida se guardó con Traffic activo; inofensivo.
 - `Lumina` dice "Unsupported game version": desactivarlo hasta tener la 1.6.2.
 - `Shibuya 109` (`ArgumentNullException ... key` en `IsUnlockable`): asset roto, solo no aparece. Quitarlo de suscripciones si molesta.
