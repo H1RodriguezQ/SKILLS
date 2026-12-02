@@ -6,3 +6,4 @@
 - Router en 192.168.1.1, un solo equipo (tracert: primer salto 192.168.1.1, sin doble router). Puertos 80/443/8080 cerrados → el operador bloquea la administración; los cambios se piden al operador o por su app.
 - Latencia al router 10–19 ms por WiFi (debería ser 1–3 ms) → confirma señal débil.
 - Siguiente paso: llamar al operador y pedir activar 5 GHz o cambiar a router doble banda / WiFi 6; medir por cable para tener prueba. Si la señal sigue débil en 5 GHz: acercar router o poner mesh.
+- Operador: **Movistar Colombia**. Canales: app **Mi Movistar** (reiniciar módem, prueba de velocidad, chat con asesor, agendar visita técnica), línea **01 8000 930 930 opción 2** (soporte hogar), **\*611** desde celular Movistar. WhatsApp 315 233 3333 aparece en sitios no oficiales: confirmar antes.
