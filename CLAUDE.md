@@ -33,7 +33,8 @@ skills/
 │   ├── crear-skill/           ← crear skills nuevas
 │   ├── aplicar-skills/        ← instalar skills en otros proyectos
 │   ├── hoja-de-vida/          ← CV y postulaciones
-│   └── youtube-agent/         ← estrategia del canal de YouTube
+│   ├── youtube-agent/         ← estrategia del canal de YouTube
+│   └── vidiq-gratis/          ← datos de YouTube gratis (outliers, palabras clave)
 ├── .agents/skills/            ← mismas skills, formato universal (Cursor, Codex…)
 ├── privado/                   ← datos personales (CV, postulaciones); NO se sube
 ├── plantillas/                ← plantillas para fichas y skills
