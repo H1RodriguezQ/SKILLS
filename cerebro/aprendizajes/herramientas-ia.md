@@ -81,3 +81,9 @@ Henry quiere aplicarlas en sus sitios, **siempre gratis**.
 ## Skills de YouTube (2026-11-25)
 - Instalada: `youtube-agent`, adaptada de sharbelxyz/nova-youtube-agent (MIT, 53 instalaciones). Revisada: solo Markdown, sin scripts ni claves. Se quitaron 14 referencias del canal del autor; guarda su memoria en `cerebro/proyectos/sabiasque-youtube/` (no en su carpeta, que el script de sincronización sobrescribe).
 - Otras vistas con `npx skills find youtube` (no instaladas): higgsfield-youtube-thumbnail (147K, miniaturas, gasta créditos), baoyu-youtube-transcript (23K, transcripciones), youtube-clipper (5K, recortar videos con yt-dlp, en chino), youtube-seo (4K).
+
+## Bocetos → animación de UI (2026-12-05)
+- Reels de Miles Holden (@themilesholden): app de traducción coreana (https://www.instagram.com/reel/Dgdl9Nlx_Jd/) y billetera tipo Apple Card (https://www.instagram.com/reel/DeuaPActbwg/). Bocetos a mano → Claude hace la animación de interfaz, con el boceto al lado. Comentarios sugieren Opus. No da pasos.
+- → Creada la skill `boceto-a-animacion` (plantilla HTML + GSAP local + `render.mjs` que graba a MP4 con Playwright + ffmpeg). Probada: 1080×1920, 16 s, 484 cuadros en ~2 min.
+- Lecciones del grabador: no devolver la timeline de GSAP desde `page.evaluate` (congela); abrir la pestaña ya del tamaño final; no depender de fuentes/CDN de internet al grabar.
+- 3 reels de Facebook del 2026-12-05 (18jEsFxeCp, 19weGU2hgg, 1EQxnicPd8) no se pudieron leer (piden sesión).

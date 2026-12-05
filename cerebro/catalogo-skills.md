@@ -13,6 +13,7 @@ Qué skill usar para cada tipo de tarea. Si no está aquí, usa `find-skills`.
 | `hoja-de-vida` | Crear, mejorar y adaptar el CV (RenderCV), buscar ofertas y preparar postulaciones |
 | `youtube-agent` | Estrategia del canal de YouTube: ideas con evidencia (vidIQ), guiones, SEO y aprendizaje de lo publicado. Adaptada de nova-youtube-agent (MIT) |
 | `vidiq-gratis` | Alternativa gratis a vidIQ: outliers de canales, palabras clave del autocompletado de YouTube, ficha y transcripción de videos (yt-dlp, sin claves) |
+| `boceto-a-animacion` | Bocetos a mano → animación de interfaz (UI motion) → video MP4, con el boceto en la esquina. HTML + GSAP + navegador + ffmpeg, gratis |
 | `reel-texto-detras` | Reels verticales con palabras neón gigantes detrás de la persona (recorte IA local), subtítulos pequeños, b-roll y cierre con logo (script texto_detras.py) |
 | romper-carcel-vistas | Diagnosticar en qué rango de vistas se atasca un video y qué cambio lo saca; lista de control antes de aprobar guion o demo |
 | `podcast` | Guion + nota de voz aprobada → podcast MP3 (voz clonada local, música Mixkit, pausas humanas) + video animado editorial + portada |

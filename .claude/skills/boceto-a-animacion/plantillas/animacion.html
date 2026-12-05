@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animación desde boceto</title>
+<style>
+  /* ====== 1. TAMAÑO Y COLORES (cambia aquí) ====== */
+  :root {
+    --ancho: 1080px; --alto: 1920px;          /* 1080x1920 = Reel/Short vertical; 1920x1080 = horizontal */
+    --fondo: #0b1430; --fondo-2: #13235a;
+    --acento: #4d8dff; --acento-2: #9cc2ff;
+    --texto: #f4f7ff; --suave: #a9b6d8; --tarjeta: #ffffff;
+    --radio: 44px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #05070d; height: 100%; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; /* fuentes de Windows: no dependen de internet */ }
+
+  #lienzo {
+    position: relative; width: var(--ancho); height: var(--alto); overflow: hidden; color: var(--texto);
+    background: radial-gradient(120% 80% at 50% 0%, var(--fondo-2), var(--fondo) 60%);
+    transform-origin: center center;
+  }
+  .escena { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; }
+
+  /* Formas brillantes de fondo (los "glossy blue shapes" del reel) */
+  .mancha { position: absolute; border-radius: 50%; filter: blur(2px);
+    background: radial-gradient(circle at 30% 30%, #b9d3ff, var(--acento) 45%, #1c3fb3 80%); box-shadow: inset -30px -40px 80px #0b1c6680, 0 40px 120px #2f6bff55; }
+
+  /* Campo de texto que se escribe solo */
+  .campo { width: 860px; padding: 48px 56px; border-radius: var(--radio); background: #ffffff14;
+    border: 2px solid #ffffff30; backdrop-filter: blur(20px); font-size: 76px; font-weight: 700; min-height: 180px; }
+  .cursor { display: inline-block; width: 6px; height: 76px; background: var(--acento-2); vertical-align: -10px; margin-left: 6px; }
+
+  /* Tarjeta del traductor que gira */
+  .tarjeta { width: 820px; height: 520px; perspective: 2400px; }
+  .tarjeta .giro { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+  .cara { position: absolute; inset: 0; border-radius: var(--radio); background: var(--tarjeta); color: #0b1430;
+    display: grid; align-content: center; gap: 22px; padding: 64px; backface-visibility: hidden; box-shadow: 0 50px 120px #000a; }
+  .cara.atras { transform: rotateY(180deg); }
+  .idioma { font-size: 34px; font-weight: 800; letter-spacing: 3px; color: var(--acento); text-transform: uppercase; }
+  .frase { font-size: 84px; font-weight: 800; line-height: 1.1; }
+  .kr { font-family: "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; } /* coreano: viene con Windows */
+
+  /* Chat */
+  .chat { width: 900px; display: grid; gap: 34px; }
+  .burbuja { max-width: 720px; padding: 34px 44px; border-radius: 48px; font-size: 54px; font-weight: 700; }
+  .burbuja.yo { justify-self: end; background: var(--acento); border-bottom-right-radius: 12px; }
+  .burbuja.ellos { justify-self: start; background: #ffffff1f; border-bottom-left-radius: 12px; }
+
+  /* Anillo de voz */
+  .voz { position: relative; width: 420px; height: 420px; display: grid; place-items: center; }
+  .onda { position: absolute; inset: 0; border-radius: 50%; border: 6px solid var(--acento-2); }
+  .micro { width: 220px; height: 220px; border-radius: 50%; background: var(--acento); display: grid; place-items: center; box-shadow: 0 0 120px #4d8dffaa; }
+  .subtitulo { position: absolute; bottom: 380px; width: 100%; text-align: center; font-size: 64px; font-weight: 700; }
+
+  /* Boceto original en la esquina (como en el reel). Se oculta si no hay imagen. */
+  .boceto { position: absolute; left: 60px; bottom: 80px; width: 300px; border-radius: 24px; border: 6px solid #fff;
+    transform: rotate(-4deg); box-shadow: 0 30px 60px #000b; background: #fff; opacity: 0; }
+  .boceto:not([src]), .boceto[src=""] { display: none; }
+  .etiqueta-boceto { position: absolute; left: 70px; bottom: 40px; font-size: 26px; color: var(--suave); opacity: 0; }
+
+  /* Cierre */
+  .logo { width: 300px; height: 300px; border-radius: 80px; background: linear-gradient(145deg, var(--acento-2), var(--acento));
+    display: grid; place-items: center; font-size: 150px; font-weight: 800; color: #fff; box-shadow: 0 40px 140px #4d8dff88; }
+</style>
+</head>
+<body>
+<div id="lienzo">
+  <!-- ====== 2. ESCENAS (una por boceto) ====== -->
+  <section class="escena" id="e1">
+    <div class="mancha" style="width:520px;height:520px;left:-120px;top:220px"></div>
+    <div class="mancha" style="width:380px;height:380px;right:-80px;top:1180px"></div>
+    <div class="campo"><span id="texto1"></span><span class="cursor"></span></div>
+  </section>
+
+  <section class="escena" id="e2">
+    <div class="tarjeta"><div class="giro">
+      <div class="cara"><span class="idioma">Español</span><span class="frase">¿Esto pica?</span></div>
+      <div class="cara atras"><span class="idioma">한국어 · Coreano</span><span class="frase kr">이거 매워요?</span></div>
+    </div></div>
+  </section>
+
+  <section class="escena" id="e3">
+    <div class="chat">
+      <div class="burbuja yo">¡Agua, por favor! 💧</div>
+      <div class="burbuja ellos kr">물 주세요!</div>
+      <div class="burbuja yo">¿Otro plato?</div>
+      <div class="burbuja ellos kr">한 그릇 더 주세요</div>
+    </div>
+  </section>
+
+  <section class="escena" id="e4">
+    <div class="voz"><div class="onda"></div><div class="onda"></div><div class="onda"></div>
+      <div class="micro"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+    </div>
+    <div class="subtitulo kr">네, 조금 매워요 🌶️</div>
+  </section>
+
+  <section class="escena" id="e5">
+    <div class="logo">文A</div>
+  </section>
+
+  <!-- Bocetos originales: pon la ruta de la foto de cada boceto en src (o déjalo vacío) -->
+  <img class="boceto" id="b1" src="" alt="Boceto escena 1">
+  <img class="boceto" id="b2" src="" alt="Boceto escena 2">
+  <img class="boceto" id="b3" src="" alt="Boceto escena 3">
+  <img class="boceto" id="b4" src="" alt="Boceto escena 4">
+  <span class="etiqueta-boceto">boceto original</span>
+</div>
+
+<!-- GSAP 3.12.5 (gratis) como archivo local: la animación funciona sin internet -->
+<script src="gsap.min.js"></script>
+<script>
+  // ====== 3. AYUDAS ======
+  const render = new URLSearchParams(location.search).has('render');
+  // En vista previa, el lienzo se encoge para caber en la ventana. Al grabar, va a tamaño real.
+  function ajustar() {
+    if (render) return;
+    const l = document.getElementById('lienzo');
+    const e = Math.min(innerWidth / l.offsetWidth, innerHeight / l.offsetHeight);
+    l.style.transform = `scale(${e})`;
+  }
+  addEventListener('resize', ajustar); ajustar();
+
+  // Escribir texto letra por letra (funciona también al grabar cuadro por cuadro)
+  function escribir(tl, id, texto, inicio, dur) {
+    const el = document.getElementById(id), o = { n: 0 };
+    tl.to(o, { n: texto.length, duration: dur, ease: 'none', onUpdate: () => { el.textContent = texto.slice(0, Math.round(o.n)); } }, inicio);
+  }
+  const entra = (tl, sel, t) => tl.to(sel, { opacity: 1, duration: 0.35 }, t);
+  const sale = (tl, sel, t) => tl.to(sel, { opacity: 0, duration: 0.35 }, t);
+  const boceto = (tl, id, desde, hasta) => {
+    if (!document.getElementById(id).getAttribute('src')) return;
+    tl.to(['#' + id, '.etiqueta-boceto'], { opacity: 1, duration: 0.3 }, desde)
+      .to(['#' + id, '.etiqueta-boceto'], { opacity: 0, duration: 0.3 }, hasta - 0.3);
+  };
+
+  // ====== 4. GUION DE TIEMPOS (la "timeline") ======
+  // Debe llamarse window.tl: el grabador la usa para sacar cada cuadro.
+  const tl = gsap.timeline({ paused: render, defaults: { ease: 'power3.out' } });
+  window.tl = tl;
+
+  // Escena 1 (0–3 s): formas brillantes + "¿Esto pica?" escrito
+  entra(tl, '#e1', 0);
+  tl.from('#e1 .mancha', { scale: 0, duration: 0.9, stagger: 0.15, ease: 'back.out(1.6)' }, 0)
+    .to('#e1 .mancha', { y: -40, duration: 3, ease: 'sine.inOut' }, 0.4)
+    .from('#e1 .campo', { y: 80, opacity: 0, duration: 0.6 }, 0.3)
+    .to('#e1 .cursor', { opacity: 0, duration: 0.3, repeat: 7, yoyo: true, ease: 'steps(1)' }, 0.3);
+  escribir(tl, 'texto1', '¿Esto pica? 🌶️', 0.7, 1.4);
+  boceto(tl, 'b1', 0.3, 3);
+  sale(tl, '#e1', 2.8);
+
+  // Escena 2 (3–6 s): tarjeta del traductor gira de español a coreano
+  entra(tl, '#e2', 3);
+  tl.from('#e2 .tarjeta', { scale: 0.7, y: 120, duration: 0.7, ease: 'back.out(1.4)' }, 3)
+    .to('#e2 .giro', { rotateY: 180, duration: 0.9, ease: 'power2.inOut' }, 4.4);
+  boceto(tl, 'b2', 3.1, 6);
+  sale(tl, '#e2', 5.8);
+
+  // Escena 3 (6–10 s): burbujas de chat
+  entra(tl, '#e3', 6);
+  tl.from('#e3 .burbuja', { scale: 0.6, opacity: 0, y: 40, duration: 0.45, stagger: 0.75, ease: 'back.out(1.8)', transformOrigin: 'bottom center' }, 6.2);
+  boceto(tl, 'b3', 6.1, 10);
+  sale(tl, '#e3', 9.8);
+
+  // Escena 4 (10–13 s): anillo de voz que responde en coreano
+  entra(tl, '#e4', 10);
+  tl.from('#e4 .micro', { scale: 0, duration: 0.5, ease: 'back.out(2)' }, 10)
+    .fromTo('#e4 .onda', { scale: 0.5, opacity: 0.9 }, { scale: 1.8, opacity: 0, duration: 1.4, stagger: 0.45, repeat: 1, ease: 'sine.out' }, 10.3)
+    .from('#e4 .subtitulo', { y: 40, opacity: 0, duration: 0.5 }, 11.2);
+  boceto(tl, 'b4', 10.1, 13);
+  sale(tl, '#e4', 12.8);
+
+  // Escena 5 (13–15 s): ícono final
+  entra(tl, '#e5', 13);
+  tl.from('#e5 .logo', { scale: 0, rotate: -20, duration: 0.8, ease: 'back.out(1.7)' }, 13.1)
+    .to({}, { duration: 1.2 }); // pausa final
+</script>
+</body>
+</html>
