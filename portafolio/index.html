@@ -587,6 +587,7 @@ function barajar(f) {
       let t = f.pos[i * 3 + k]; f.pos[i * 3 + k] = f.pos[j * 3 + k]; f.pos[j * 3 + k] = t;
       t = f.col[i * 3 + k]; f.col[i * 3 + k] = f.col[j * 3 + k]; f.col[j * 3 + k] = t;
     }
+    if (f.d) { let t = f.d[i]; f.d[i] = f.d[j]; f.d[j] = t; t = f.amort[i]; f.amort[i] = f.amort[j]; f.amort[j] = t; }
   }
   return f;
 }
@@ -639,15 +640,19 @@ function poste() {
 }
 // 3. Onda sísmica (Sismos)
 function sismo() {
+  // Superficie plana: las ondas se calculan en cada cuadro y salen del epicentro
   const f = nuevaForma(2.7, 0);
+  f.onda = true; f.d = new Float32Array(N); f.amort = new Float32Array(N);
   for (let i = 0; i < N; i++) {
     const x = (rnd() - 0.5) * 5.4, z = (rnd() - 0.5) * 3.6;
     const d = Math.hypot(x - 0.5, z + 0.2);
-    const y = 0.62 * Math.sin(d * 5.2) * Math.exp(-d * 0.62) + (rnd() - 0.5) * 0.03;
-    const c = y > 0.2 ? '#ff4d2e' : y > 0.02 ? '#ff9a3d' : y > -0.15 ? '#c9874a' : '#3b4f8f';
-    poner(f, i, x, y, z, c, y > 0.2 ? 1.1 : 0.9);
+    f.d[i] = d; f.amort[i] = Math.exp(-d * 0.62);
+    const c = d < 0.35 ? '#ffd27a' : d < 1.6 ? '#ff9a3d' : d < 2.4 ? '#c9874a' : '#3b4f8f';
+    poner(f, i, x, (rnd() - 0.5) * 0.03, z, c, d < 0.35 ? 1.2 : 0.9);
   }
-  return rotar(f, 0.55, -0.3, 0);
+  rotar(f, 0.55, -0.3, 0);
+  f.up = new THREE.Vector3(0, 1, 0).applyEuler(new THREE.Euler(0.55, -0.3, 0)).toArray();
+  return f;
 }
 // 4. Globo con capitales (Ahorcado)
 function globo() {
@@ -931,6 +936,14 @@ function cuadro(ahora) {
   const k = primeraVez || reducir ? 1 : Math.min(1, dt * 6);
   pos.x += (meta2.x - pos.x) * k; pos.y += (meta2.y - pos.y) * k; pos.s += (meta2.s - pos.s) * k;
   grupo.position.set(pos.x, pos.y, 0); grupo.scale.setScalar(pos.s);
+  // Temblor: la figura sísmica vibra y cada pocos segundos llega una réplica
+  const pesoSismo = (formas[i].onda ? 1 - t : 0) + (formas[j].onda ? t : 0);
+  if (pesoSismo > 0 && !reducir) {
+    const replica = Math.pow(Math.max(0, Math.sin(tiempo * 0.9 - 0.6)), 10);
+    const f = pesoSismo * (0.012 + replica * 0.11) * pos.s;
+    grupo.position.x += (Math.sin(tiempo * 47) + Math.sin(tiempo * 31.7)) * f;
+    grupo.position.y += (Math.cos(tiempo * 53) + Math.sin(tiempo * 23.3)) * f * 0.7;
+  }
   primeraVez = false;
 
   // Inclinación con el mouse
@@ -950,12 +963,16 @@ function cuadro(ahora) {
   const intro = reducir ? 1 : Math.min(1, (ahora - t0) / 2200);
   const ei = 1 - Math.pow(1 - intro, 3);
   const P = A.pos, Q = B.pos, CA = A.col, CB = B.col, I = inicio.pos;
+  const amp = 0.55 + 0.25 * Math.sin(tiempo * 0.9); // la onda crece y baja
   const ondula = reducir ? 0 : 0.018;
 
   for (let n = 0; n < N; n++) {
     const o = n * 3;
-    let ax = P[o] * ca + P[o + 2] * sa, az = -P[o] * sa + P[o + 2] * ca, ay = P[o + 1];
-    let bx = Q[o] * cb + Q[o + 2] * sb, bz = -Q[o] * sb + Q[o + 2] * cb, by = Q[o + 1];
+    let pax = P[o], pay = P[o + 1], paz = P[o + 2], pbx = Q[o], pby = Q[o + 1], pbz = Q[o + 2], hA = 0, hB = 0;
+    if (A.onda) { hA = amp * Math.sin(A.d[n] * 5.2 - tiempo * 3.4) * A.amort[n]; pax += A.up[0] * hA; pay += A.up[1] * hA; paz += A.up[2] * hA; }
+    if (B.onda) { hB = amp * Math.sin(B.d[n] * 5.2 - tiempo * 3.4) * B.amort[n]; pbx += B.up[0] * hB; pby += B.up[1] * hB; pbz += B.up[2] * hB; }
+    let ax = pax * ca + paz * sa, az = -pax * sa + paz * ca, ay = pay;
+    let bx = pbx * cb + pbz * sb, bz = -pbx * sb + pbz * cb, by = pby;
     if (A.rx) { const y2 = ay * A.cx - az * A.sx; az = ay * A.sx + az * A.cx; ay = y2; const x2 = ax * A.cz - ay * A.sz; ay = ax * A.sz + ay * A.cz; ax = x2; }
     if (B.rx) { const y2 = by * B.cx - bz * B.sx; bz = by * B.sx + bz * B.cx; by = y2; const x2 = bx * B.cz - by * B.sz; by = bx * B.sz + by * B.cz; bx = x2; }
     let x = ax + (bx - ax) * t + disp[o] * remolino;
@@ -970,8 +987,9 @@ function cuadro(ahora) {
     }
     if (ei < 1) { x = I[o] + (x - I[o]) * ei; y = I[o + 1] + (y - I[o + 1]) * ei; z = I[o + 2] + (z - I[o + 2]) * ei; }
     posicion[o] = x; posicion[o + 1] = y; posicion[o + 2] = z;
-    color[o] = CA[o] + (CB[o] - CA[o]) * t;
-    color[o + 1] = CA[o + 1] + (CB[o + 1] - CA[o + 1]) * t;
+    const cresta = (hA > 0 ? hA * (1 - t) : 0) + (hB > 0 ? hB * t : 0); // las crestas se encienden en rojo
+    color[o] = CA[o] + (CB[o] - CA[o]) * t + cresta * 1.3;
+    color[o + 1] = CA[o + 1] + (CB[o + 1] - CA[o + 1]) * t + cresta * 0.2;
     color[o + 2] = CA[o + 2] + (CB[o + 2] - CA[o + 2]) * t;
   }
   geo.attributes.position.needsUpdate = true;
