@@ -133,6 +133,34 @@
   .mini a:hover { border-color: var(--acento); transform: translateY(-3px); }
   .mini b { display: block; font: 700 18px "Syne", sans-serif; margin-bottom: 4px; }
   .mini span { color: var(--suave); font-size: 14px; line-height: 1.45; display: block; }
+  .destrezas { margin-top: 24px; }
+  .grupo h3 { font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--acento); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button {
+    font: inherit; font-size: 14px; color: var(--texto); cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 8px 6px 13px; border-radius: 999px; border: 1px solid var(--borde); background: #ffffff08;
+    transition: background .2s, border-color .2s, transform .2s, opacity .2s;
+  }
+  .chips button i { font-style: normal; font-size: 11px; min-width: 20px; height: 20px; display: grid; place-items: center; border-radius: 999px; background: #ffffff14; color: var(--suave); }
+  .chips button:hover { border-color: var(--acento); transform: translateY(-1px); }
+  .chips button[aria-pressed="true"] { background: color-mix(in srgb, var(--acento) 22%, transparent); border-color: var(--acento); }
+  .chips button[aria-pressed="true"] i { background: var(--acento); color: #07080d; }
+  .destrezas.filtrando button:not([aria-pressed="true"]) { opacity: .45; }
+  .nota { margin-top: 16px; font-size: 14px; color: var(--suave); padding-left: 12px; border-left: 2px solid var(--acento); }
+  #mas h2 { font-size: clamp(38px, 4.4vw, 64px); }
+  .sec[data-lado="fondo"] .contenedor { justify-content: center; }
+  .sec[data-lado="fondo"] { align-items: flex-end; padding: 46vh 0 6vh; }
+  .sec[data-lado="fondo"] .panel {
+    max-width: 780px; text-align: center; padding: 26px 32px; border-radius: 26px; border: 1px solid var(--borde);
+    background: color-mix(in srgb, var(--fondo) 66%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .sec[data-lado="fondo"] .panel > p:not(.usado) { margin-top: -6px; }
+  .sec[data-lado="fondo"] .chips { justify-content: center; }
+  .sec[data-lado="fondo"] h2 { font-size: clamp(38px, 4.6vw, 68px); margin: 10px 0 14px; }
+  .usado { margin-top: 18px; padding: 14px 16px; border-radius: 14px; border: 1px dashed var(--borde); color: var(--suave); font-size: 15px; min-height: 52px; }
+  .usado b { color: var(--texto); }
+  .usado a { color: var(--acento); text-decoration: none; border-bottom: 1px solid currentColor; margin-right: 10px; white-space: nowrap; }
+  .indice a.pista { border-color: var(--acento); box-shadow: 0 0 0 5px color-mix(in srgb, var(--acento) 30%, transparent); }
   .habilidades { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 22px; background: var(--borde); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; }
   .habilidades div { background: #0a0c13e6; padding: 16px 18px; }
   .habilidades h3 { font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--acento); margin-bottom: 6px; }
@@ -158,6 +186,9 @@
     }
     .sec[data-lado="centro"] .acciones { justify-content: flex-start; }
     .sec.hero { padding-top: 44svh; }
+    .sec[data-lado="fondo"] { padding: 44svh 0 8svh; }
+    .sec[data-lado="fondo"] .panel { text-align: left; padding: 24px 20px; }
+    .sec[data-lado="fondo"] .chips { justify-content: flex-start; }
     .sec.hero .panel { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
     .datos { gap: 14px 28px; margin-top: 36px; }
     .datos div { min-width: 40%; }
@@ -291,23 +322,123 @@
     </div></div>
   </section>
 
-  <section class="sec" id="mas" data-lado="izq" data-acento="#4fd1c5" data-nombre="Habilidades">
+  <section class="sec" id="klipsale" data-lado="izq" data-acento="#4d7bff" data-nombre="Klipsale">
     <div class="contenedor"><div class="panel revela">
-      <span class="num">06 · Con qué trabajo</span>
-      <h2>Más proyectos y <em>herramientas</em></h2>
+      <span class="num">06 · En desarrollo</span>
+      <h2>Klip<em>sale</em></h2>
+      <p>App de Shopify para tiendas en Colombia: agentes por WhatsApp oficial que verifican los pedidos contraentrega, hacen seguimiento de la entrega y recuperan carritos.</p>
+      <ul class="puntos">
+        <li>Recibe cada pedido por webhooks de Shopify, verificados con su firma HMAC.</li>
+        <li>Detecta si un pedido es contraentrega con reglas que aprenden de las respuestas de cada tienda.</li>
+        <li>Semáforo de riesgo por pedido y porcentaje de devoluciones en el panel.</li>
+        <li>Nombre, teléfono y dirección del cliente se guardan cifrados (AES-256-GCM).</li>
+      </ul>
+      <div class="tags"><span>TypeScript</span><span>React Router</span><span>Shopify</span><span>Polaris</span><span>Prisma</span><span>SQLite</span></div>
+      <p class="nota">La conexión con WhatsApp Cloud API viene en la siguiente etapa.</p>
+    </div></div>
+  </section>
+
+  <section class="sec" id="mas" data-lado="der" data-acento="#4fd1c5" data-nombre="Habilidades">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">07 · Con qué trabajo</span>
+      <h2>Habilidades <em>con pruebas</em></h2>
+      <p>Cada habilidad sale de un proyecto real. Baja para viajar por cinco galaxias, una por área, y toca cualquier habilidad para ver dónde la usé.</p>
       <div class="mini">
         <a href="https://github.com/H1RodriguezQ/newton-raphson" target="_blank" rel="noopener"><b>Newton-Raphson ↗</b><span>Métodos numéricos en Python con verificación en GeoGebra.</span></a>
         <a href="https://github.com/H1RodriguezQ/crud-estudiantes" target="_blank" rel="noopener"><b>CRUD Estudiantes ↗</b><span>App web para registrar estudiantes con validación y almacenamiento local.</span></a>
       </div>
-      <div class="habilidades">
-        <div><h3>Lenguajes</h3><p>Dart, JavaScript (ES6+), Python, HTML5, CSS3</p></div>
-        <div><h3>Móvil y web</h3><p>Flutter, Bootstrap 5, Three.js, GSAP, Streamlit</p></div>
-        <div><h3>Datos e IA</h3><p>scikit-learn, XGBoost, aprendizaje por refuerzo (Gymnasium), Folium</p></div>
-        <div><h3>Nube y calidad</h3><p>Firebase, Vercel, Apps Script, Git, GitHub Actions, pruebas automáticas</p></div>
-      </div>
+      <div class="desliza" aria-hidden="true"><i></i>Despega</div>
     </div></div>
   </section>
 
+  <section class="sec" id="hab-lenguajes" data-lado="fondo" data-sub="mas" data-acento="#e0b25a" data-nombre="Lenguajes">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">Galaxia 1 de 5</span>
+      <h2><em>Lenguajes</em></h2>
+      <p>Un lenguaje para cada problema: del celular a los datos.</p>
+      <div class="destrezas"><div class="chips">
+        <button type="button" data-en="apolo">Dart<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="klipsale">TypeScript<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="tauros ahorcado caps crud">JavaScript (ES6+)<i aria-hidden="true">4</i></button>
+        <button type="button" data-en="sismos newton">Python<i aria-hidden="true">2</i></button>
+        <button type="button" data-en="tauros ahorcado caps crud">HTML5 y CSS3<i aria-hidden="true">4</i></button>
+      </div></div>
+      <p class="usado" aria-live="polite">Toca una habilidad para ver en qué proyecto la usé.</p>
+    </div></div>
+  </section>
+
+  <section class="sec" id="hab-movil" data-lado="fondo" data-sub="mas" data-acento="#ff6fd8" data-nombre="Móvil y web">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">Galaxia 2 de 5</span>
+      <h2>Móvil y <em>web</em></h2>
+      <p>Apps, sitios y experiencias 3D en el navegador.</p>
+      <div class="destrezas"><div class="chips">
+        <button type="button" data-en="apolo">Flutter<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="klipsale">React Router<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="tauros">Diseño responsive<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="caps">Bootstrap 5<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="caps">Three.js<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="caps">GSAP<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="crud">localStorage<i aria-hidden="true">1</i></button>
+      </div></div>
+      <p class="usado" aria-live="polite">Toca una habilidad para ver en qué proyecto la usé.</p>
+    </div></div>
+  </section>
+
+  <section class="sec" id="hab-datos" data-lado="fondo" data-sub="mas" data-acento="#9b8cff" data-nombre="Datos e IA">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">Galaxia 3 de 5</span>
+      <h2>Datos e <em>IA</em></h2>
+      <p>Modelos que clasifican y priorizan con datos oficiales.</p>
+      <div class="destrezas"><div class="chips">
+        <button type="button" data-en="sismos">scikit-learn<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="sismos">XGBoost<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="sismos">Aprendizaje por refuerzo (Gymnasium)<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="sismos">Streamlit<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="sismos">Mapas con Folium<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="newton">Métodos numéricos<i aria-hidden="true">1</i></button>
+      </div></div>
+      <p class="usado" aria-live="polite">Toca una habilidad para ver en qué proyecto la usé.</p>
+    </div></div>
+  </section>
+
+  <section class="sec" id="hab-nube" data-lado="fondo" data-sub="mas" data-acento="#4fd1ff" data-nombre="Nube y backend">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">Galaxia 4 de 5</span>
+      <h2>Nube y <em>backend</em></h2>
+      <p>Bases de datos, autenticación, automatizaciones y despliegue.</p>
+      <div class="destrezas"><div class="chips">
+        <button type="button" data-en="apolo">Firestore<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="apolo">Firebase Auth<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="apolo">Firebase Hosting<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="apolo">Google Apps Script<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="apolo klipsale">Node.js<i aria-hidden="true">2</i></button>
+        <button type="button" data-en="klipsale">Apps de Shopify y webhooks<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="klipsale">Prisma + SQLite<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="tauros ahorcado">Vercel<i aria-hidden="true">2</i></button>
+      </div></div>
+      <p class="usado" aria-live="polite">Toca una habilidad para ver en qué proyecto la usé.</p>
+    </div></div>
+  </section>
+
+  <section class="sec" id="hab-calidad" data-lado="fondo" data-sub="mas" data-acento="#3ddc84" data-nombre="Calidad y seguridad">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">Galaxia 5 de 5</span>
+      <h2>Calidad y <em>seguridad</em></h2>
+      <p>Lo que no se ve: pruebas, reglas y cifrado.</p>
+      <div class="destrezas"><div class="chips">
+        <button type="button" data-en="apolo">Pruebas automáticas (51)<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="apolo">Reglas de seguridad probadas<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="apolo">Pruebas de carga<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="apolo">Análisis STRIDE<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="apolo">Firebase App Check<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="apolo">GitHub Actions (CI)<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="klipsale">Cifrado AES-256-GCM<i aria-hidden="true">1</i></button>
+        <button type="button" data-en="klipsale">Verificación HMAC<i aria-hidden="true">1</i></button>
+      </div></div>
+      <p class="usado" aria-live="polite">Toca una habilidad para ver en qué proyecto la usé.</p>
+    </div></div>
+  </section>
   <section class="sec" id="contacto" data-lado="centro" data-acento="#e0b25a" data-nombre="Contacto">
     <div class="contenedor"><div class="panel revela">
       <span class="num">Disponible para prácticas y primer empleo</span>
@@ -350,7 +481,9 @@ const raiz = document.documentElement;
 
 // ---------- Índice lateral y color de acento por sección ----------
 const indice = document.getElementById('indice');
-secciones.forEach(s => {
+const conPunto = secciones.filter(s => !s.dataset.sub);
+const puntoDe = secciones.map(s => conPunto.indexOf(s.dataset.sub ? document.getElementById(s.dataset.sub) : s));
+conPunto.forEach(s => {
   const a = document.createElement('a');
   a.href = '#' + s.id; a.innerHTML = '<span>' + s.dataset.nombre + '</span>';
   a.title = s.dataset.nombre; indice.appendChild(a);
@@ -361,8 +494,41 @@ function marcarActiva(i) {
   if (i === activa) return;
   activa = i;
   raiz.style.setProperty('--acento', secciones[i].dataset.acento);
-  puntosIndice.forEach((a, k) => a.classList.toggle('activo', k === i));
+  puntosIndice.forEach((a, k) => a.classList.toggle('activo', k === puntoDe[i]));
 }
+
+// ---------- Habilidades: en qué proyecto se usó cada una ----------
+const PROYECTOS = {
+  apolo: ['Apolo UDES', '#apolo'], tauros: ['Tauros Barbería', '#tauros'], sismos: ['Riesgo sísmico', '#sismos'],
+  ahorcado: ['El Ahorcado', '#ahorcado'], caps: ['CAPS Store', '#caps'], klipsale: ['Klipsale', '#klipsale'],
+  newton: ['Newton-Raphson', 'https://github.com/H1RodriguezQ/newton-raphson'], crud: ['CRUD Estudiantes', 'https://github.com/H1RodriguezQ/crud-estudiantes'],
+};
+const textoInicial = 'Toca una habilidad para ver en qué proyecto la usé.';
+const grupos = [...document.querySelectorAll('.destrezas')];
+function limpiar() {
+  document.querySelectorAll('.destrezas button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  grupos.forEach(d => d.classList.remove('filtrando'));
+  document.querySelectorAll('.usado').forEach(u => { u.textContent = textoInicial; });
+  puntosIndice.forEach(a => a.classList.remove('pista'));
+}
+grupos.forEach(destrezas => destrezas.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const yaActiva = b.getAttribute('aria-pressed') === 'true';
+  limpiar(); if (yaActiva) return;
+  b.setAttribute('aria-pressed', 'true'); destrezas.classList.add('filtrando');
+  const usado = destrezas.closest('.panel').querySelector('.usado');
+  usado.innerHTML = '';
+  const nombre = document.createElement('b'); nombre.textContent = b.firstChild.textContent.trim();
+  usado.append(nombre, document.createTextNode(' · lo usé en: '));
+  b.dataset.en.split(' ').forEach(id => {
+    const [txt, href] = PROYECTOS[id], a = document.createElement('a');
+    a.textContent = txt + (href.startsWith('#') ? ' ↑' : ' ↗'); a.href = href;
+    if (!href.startsWith('#')) { a.target = '_blank'; a.rel = 'noopener'; }
+    usado.appendChild(a);
+    const punto = puntosIndice.find(p => p.getAttribute('href') === href); if (punto) punto.classList.add('pista');
+  });
+}));
+limpiar();
 
 // ---------- Capturas que se inclinan con el mouse ----------
 if (!reducir && matchMedia('(hover: hover)').matches) {
@@ -524,7 +690,37 @@ function gorra() {
   }
   return rotar(f, 0.32, 0, 0);
 }
-// 6. Galaxia (habilidades)
+// 6. Burbuja de chat con check (Klipsale)
+function burbuja() {
+  const f = nuevaForma(2.0, 0), W = 1.75, H = 1.15, rr = 0.55;
+  const dentro = (x, y) => {
+    const qx = Math.abs(x) - (W - rr), qy = Math.abs(y) - (H - rr);
+    return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - rr;
+  };
+  const check = [[-0.62, 0.02], [-0.16, -0.42], [0.72, 0.46]];
+  for (let i = 0; i < N; i++) {
+    const u = rnd();
+    let x, y, c, b = 1;
+    if (u < 0.3) { // check verde
+      const seg = rnd() < 0.36 ? 0 : 1, t = rnd(), [a1, a2] = [check[seg], check[seg + 1]];
+      x = a1[0] + (a2[0] - a1[0]) * t + (rnd() - 0.5) * 0.16; y = a1[1] + (a2[1] - a1[1]) * t + (rnd() - 0.5) * 0.16;
+      c = '#3ddc84'; b = 1.2;
+    } else if (u < 0.55) { // borde
+      do { x = (rnd() * 2 - 1) * (W + 0.05); y = (rnd() * 2 - 1) * (H + 0.05); } while (Math.abs(dentro(x, y)) > 0.04);
+      c = '#7fa0ff'; b = 1.1;
+    } else if (u < 0.62) { // colita
+      const t = rnd(), v = rnd() * (1 - t);
+      x = -W + 0.45 + (-0.55) * t + 0.5 * v; y = -H - 0.02 - 0.5 * t; c = '#7fa0ff';
+    } else { // relleno
+      do { x = (rnd() * 2 - 1) * W; y = (rnd() * 2 - 1) * H; } while (dentro(x, y) > 0);
+      c = '#4d7bff'; b = 0.45;
+    }
+    const z = 0.28 * Math.sqrt(Math.max(0, 1 - (x / (W + 0.2)) ** 2)) * (rnd() < 0.5 ? 1 : -1) * (u < 0.3 ? 0.2 : 1);
+    poner(f, i, x, y + 0.1, z, c, b);
+  }
+  return rotar(f, 0.1, -0.3, 0);
+}
+// 7. Galaxia (habilidades)
 function galaxia() {
   const f = nuevaForma(2.5, 0.16);
   for (let i = 0; i < N; i++) {
@@ -536,7 +732,42 @@ function galaxia() {
   }
   return rotar(f, 0.95, 0, 0.2);
 }
-// 7. Nombre (contacto), muestreado de un texto dibujado en un lienzo
+// Galaxias de habilidades (pantalla completa)
+const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
+function galaxiaDe({ tipo = 'espiral', brazos = 2, torsion = 1.6, colores, rx = 1.08, rz = 0, giro = 0.12 }) {
+  const f = nuevaForma(2.6, giro), [cNucleo, cMedio, cFuera] = colores;
+  for (let i = 0; i < N; i++) {
+    let x, y, z, r;
+    if (i % 9 === 0) { // núcleo brillante
+      r = Math.abs(gauss()) * 0.45; const a = rnd() * Math.PI * 2;
+      x = Math.cos(a) * r; z = Math.sin(a) * r; y = gauss() * 0.12;
+      poner(f, i, x, y, z, cNucleo, 1.3); continue;
+    }
+    if (tipo === 'anillo') {
+      const a = rnd() * Math.PI * 2; r = rnd() < 0.8 ? 1.75 + gauss() * 0.28 : rnd() * 2.6;
+      x = Math.cos(a) * r; z = Math.sin(a) * r * 0.92; y = gauss() * 0.08;
+    } else if (tipo === 'barrada' && rnd() < 0.22) {
+      x = (rnd() * 2 - 1) * 0.95; z = gauss() * 0.14; y = gauss() * 0.06; r = Math.abs(x);
+    } else {
+      const brazo = i % brazos; r = (tipo === 'barrada' ? 0.85 : 0.2) + Math.pow(rnd(), 0.7) * 2.3;
+      const a = brazo * (Math.PI * 2 / brazos) + (r - (tipo === 'barrada' ? 0.85 : 0)) * torsion + gauss() * (0.32 - r * 0.05);
+      x = Math.cos(a) * r; z = Math.sin(a) * r; y = gauss() * 0.1 * (1 - r / 2.8);
+    }
+    const c = r < 0.6 ? cNucleo : r < 1.5 ? cMedio : cFuera;
+    poner(f, i, x, y, z, c, r < 0.6 ? 1.15 : 0.85);
+  }
+  // Gira sobre su propio eje y luego se inclina (así nunca queda de perfil)
+  f.rx = rx; f.cx = Math.cos(rx); f.sx = Math.sin(rx); f.cz = Math.cos(rz); f.sz = Math.sin(rz);
+  return f;
+}
+const galaxiasHabilidades = () => [
+  galaxiaDe({ brazos: 2, torsion: 1.9, colores: ['#fff1c9', '#f0c56a', '#e0883a'], rz: 0.25 }),
+  galaxiaDe({ tipo: 'barrada', brazos: 2, torsion: 1.5, colores: ['#ffffff', '#ff6fd8', '#7b6cff'], rz: -0.3 }),
+  galaxiaDe({ brazos: 4, torsion: 2.4, colores: ['#fff1c9', '#b2a6ff', '#4d7bff'], rz: 0.1 }),
+  galaxiaDe({ tipo: 'anillo', colores: ['#fff6dd', '#4fd1ff', '#2b6cff'], rx: 1.05, rz: 0.35 }),
+  galaxiaDe({ brazos: 3, torsion: 1.7, colores: ['#ffffff', '#3ddc84', '#1fae9b'], rz: -0.15 }),
+];
+// 8. Nombre (contacto), muestreado de un texto dibujado en un lienzo
 function nombre() {
   const f = nuevaForma(2.7, 0), W = 1000, H = 260, lz = document.createElement('canvas');
   lz.width = W; lz.height = H;
@@ -574,7 +805,7 @@ const posicion = new Float32Array(N * 3), color = new Float32Array(N * 3);
 geo.setAttribute('position', new THREE.BufferAttribute(posicion, 3).setUsage(THREE.DynamicDrawUsage));
 geo.setAttribute('aColor', new THREE.BufferAttribute(color, 3).setUsage(THREE.DynamicDrawUsage));
 const material = new THREE.ShaderMaterial({
-  uniforms: { uSize: { value: (movil ? 30 : 26) * pr } },
+  uniforms: { uSize: { value: (movil ? 30 : 26) * pr }, uOpacidad: { value: 1 } },
   vertexShader: `
     attribute vec3 aColor; uniform float uSize; varying vec3 vColor; varying float vProf;
     void main() {
@@ -584,17 +815,31 @@ const material = new THREE.ShaderMaterial({
       vColor = aColor; vProf = smoothstep(12.0, 6.0, -mv.z);
     }`,
   fragmentShader: `
-    varying vec3 vColor; varying float vProf;
+    varying vec3 vColor; varying float vProf; uniform float uOpacidad;
     void main() {
       float d = length(gl_PointCoord - 0.5);
       float a = smoothstep(0.5, 0.05, d);
-      gl_FragColor = vec4(vColor, a * (0.35 + 0.55 * vProf));
+      gl_FragColor = vec4(vColor, a * (0.35 + 0.55 * vProf) * uOpacidad);
     }`,
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
 });
 const puntos = new THREE.Points(geo, material);
 puntos.frustumCulled = false;
 const grupo = new THREE.Group(); grupo.add(puntos); scene.add(grupo);
+
+// Campo de estrellas: solo aparece en el viaje por las galaxias
+const NE = movil ? 700 : 1600, estrellasGeo = new THREE.BufferGeometry();
+const ePos = new Float32Array(NE * 3), eCol = new Float32Array(NE * 3);
+for (let i = 0; i < NE; i++) {
+  ePos[i * 3] = (rnd() - 0.5) * 34; ePos[i * 3 + 1] = (rnd() - 0.5) * 40; ePos[i * 3 + 2] = -2 - rnd() * 16;
+  col.set(rnd() < 0.15 ? '#ffe2a8' : '#cfd9ff').multiplyScalar(0.4 + rnd() * 0.6); col.toArray(eCol, i * 3);
+}
+estrellasGeo.setAttribute('position', new THREE.BufferAttribute(ePos, 3));
+estrellasGeo.setAttribute('aColor', new THREE.BufferAttribute(eCol, 3));
+const estrellasMat = material.clone(); estrellasMat.uniforms.uSize.value = (movil ? 20 : 16) * pr; estrellasMat.uniforms.uOpacidad.value = 0;
+const estrellas = new THREE.Points(estrellasGeo, estrellasMat); estrellas.frustumCulled = false; scene.add(estrellas);
+const iniEspacio = secciones.findIndex(s => s.id === 'mas');
+const finEspacio = secciones.map(s => s.dataset.sub).lastIndexOf('mas');
 
 // Dirección de dispersión de cada punto durante la transición
 const disp = new Float32Array(N * 3);
@@ -605,7 +850,8 @@ for (let i = 0; i < N; i++) {
 
 let formas = null, inicio = null;
 fuenteLista.then(() => {
-  formas = [esfera(), qr(), poste(), sismo(), globo(), gorra(), galaxia(), nombre()].map(barajar);
+  formas = [esfera(), qr(), poste(), sismo(), globo(), gorra(), burbuja(), galaxia(), ...galaxiasHabilidades(), nombre()].map(barajar);
+  if (formas.length !== secciones.length) console.warn('Figuras y secciones no coinciden', formas.length, secciones.length);
   inicio = barajar(nube());
   t0 = performance.now();
   medir();
@@ -631,6 +877,9 @@ new ResizeObserver(medir).observe(document.querySelector('main'));
 // Dónde va la figura en cada sección: del lado contrario al texto
 function lugar(i) {
   const s = secciones[i], f = formas[i], estrecho = innerWidth < 760;
+  if (s.dataset.lado === 'fondo') return estrecho
+    ? { x: 0, y: medioAlto * 0.4, s: medioAncho * 1.0 / f.ext }
+    : { x: 0, y: medioAlto * 0.3, s: Math.min(medioAncho * 0.72, medioAlto * 1.25) / f.ext };
   if (estrecho) return { x: 0, y: medioAlto * 0.42, s: Math.min(1, (medioAncho * 0.86) / f.ext, (medioAlto * 0.4) / f.ext) };
   const lado = s.dataset.lado;
   if (lado === 'centro') return { x: 0, y: medioAlto * 0.3, s: Math.min(1, (medioAncho * 0.78) / f.ext) };
@@ -705,10 +954,12 @@ function cuadro(ahora) {
 
   for (let n = 0; n < N; n++) {
     const o = n * 3;
-    const ax = P[o] * ca + P[o + 2] * sa, az = -P[o] * sa + P[o + 2] * ca;
-    const bx = Q[o] * cb + Q[o + 2] * sb, bz = -Q[o] * sb + Q[o + 2] * cb;
+    let ax = P[o] * ca + P[o + 2] * sa, az = -P[o] * sa + P[o + 2] * ca, ay = P[o + 1];
+    let bx = Q[o] * cb + Q[o + 2] * sb, bz = -Q[o] * sb + Q[o + 2] * cb, by = Q[o + 1];
+    if (A.rx) { const y2 = ay * A.cx - az * A.sx; az = ay * A.sx + az * A.cx; ay = y2; const x2 = ax * A.cz - ay * A.sz; ay = ax * A.sz + ay * A.cz; ax = x2; }
+    if (B.rx) { const y2 = by * B.cx - bz * B.sx; bz = by * B.sx + bz * B.cx; by = y2; const x2 = bx * B.cz - by * B.sz; by = bx * B.sz + by * B.cz; bx = x2; }
     let x = ax + (bx - ax) * t + disp[o] * remolino;
-    let y = P[o + 1] + (Q[o + 1] - P[o + 1]) * t + disp[o + 1] * remolino + Math.sin(tiempo * 1.6 + n) * ondula;
+    let y = ay + (by - ay) * t + disp[o + 1] * remolino + Math.sin(tiempo * 1.6 + n) * ondula;
     let z = az + (bz - az) * t + disp[o + 2] * remolino;
     if (empuje) {
       const dx = x - lx, dy = y - ly, d2 = dx * dx + dy * dy;
@@ -725,6 +976,14 @@ function cuadro(ahora) {
   }
   geo.attributes.position.needsUpdate = true;
   geo.attributes.aColor.needsUpdate = true;
+
+  // Estrellas: se encienden entre la intro de habilidades y la última galaxia
+  const espacio = Math.min(1, Math.max(0, etapa - (iniEspacio - 0.6))) * Math.min(1, Math.max(0, finEspacio + 0.6 - etapa));
+  estrellasMat.uniforms.uOpacidad.value = espacio;
+  estrellas.visible = espacio > 0.01;
+  estrellas.position.y = (etapa - iniEspacio) * 2.2;
+  estrellas.rotation.z = tiempo * 0.01;
+  estrellas.rotation.y = raton.mx * 0.08;
 
   renderer.render(scene, camera);
   requestAnimationFrame(cuadro);

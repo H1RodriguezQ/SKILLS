@@ -14,6 +14,9 @@ Un portafolio en 3D donde miles de partículas cambian de forma según el proyec
 ![Three.js](https://img.shields.io/badge/Three.js-07080d?style=for-the-badge&logo=threedotjs&logoColor=e0b25a)
 ![Vercel](https://img.shields.io/badge/Vercel-07080d?style=for-the-badge&logo=vercel&logoColor=e0b25a)
 
+[![Ver en vivo](https://img.shields.io/badge/Ver_en_vivo-e0b25a?style=for-the-badge&logo=googlechrome&logoColor=07080d)](https://h1rodriguezq.github.io/portafolio/)
+[![Gorra 3D](https://img.shields.io/badge/Gorra_en_3D-9b8cff?style=for-the-badge&logo=threedotjs&logoColor=07080d)](https://h1rodriguezq.github.io/portafolio/caps-3d/index.html)
+
 [Proyectos](#-los-proyectos) · [Cómo funciona](#-cómo-funciona) · [Verlo en tu PC](#-verlo-en-tu-pc) · [Publicar](#-publicarlo-gratis-en-vercel)
 
 </div>
@@ -23,12 +26,12 @@ Un portafolio en 3D donde miles de partículas cambian de forma según el proyec
 ## ✦ Mira cómo se transforma
 
 <div align="center">
-<img src="docs/demo.webp" alt="Recorrido del sitio: al hacer scroll las partículas pasan de esfera a código QR, poste de barbería, onda sísmica, globo, gorra, galaxia y el nombre HENRY" width="100%">
+<img src="docs/demo.webp" alt="Recorrido del sitio: al hacer scroll las partículas pasan de esfera a código QR, poste de barbería, onda sísmica, globo, gorra, burbuja de chat, cinco galaxias y el nombre HENRY" width="100%">
 </div>
 
 Mueve el mouse y las partículas se apartan. Baja con el scroll y se deshacen en un remolino para formar la figura del siguiente proyecto. Cada sección cambia también el color del sitio.
 
-## ✦ Las 8 formas
+## ✦ Las formas
 
 <table>
   <tr>
@@ -40,12 +43,26 @@ Mueve el mouse y las partículas se apartan. Baja con el scroll y se deshacen en
   <tr>
     <td align="center"><img src="docs/formas/ahorcado.webp" alt="Globo terráqueo con puntos dorados"><br><b>Globo con capitales</b><br><sub>El Ahorcado</sub></td>
     <td align="center"><img src="docs/formas/caps.webp" alt="Gorra de seis paneles"><br><b>Gorra</b><br><sub>CAPS Store</sub></td>
-    <td align="center"><img src="docs/formas/mas.webp" alt="Galaxia espiral"><br><b>Galaxia</b><br><sub>Habilidades</sub></td>
+    <td align="center"><img src="docs/formas/klipsale.webp" alt="Burbuja de chat con un check verde"><br><b>Pedido confirmado</b><br><sub>Klipsale</sub></td>
     <td align="center"><img src="docs/formas/contacto.webp" alt="La palabra HENRY hecha de partículas"><br><b>HENRY</b><br><sub>Contacto</sub></td>
   </tr>
 </table>
 
-Ninguna figura es un modelo 3D descargado: todas se calculan con código (fórmulas para la esfera, la onda y la galaxia; una cuadrícula para el QR; un texto dibujado y muestreado para el nombre).
+### Viaje por 5 galaxias: las habilidades
+
+Cada área es una galaxia a pantalla completa con su propio color, sobre un campo de estrellas. Al tocar una habilidad, el sitio te dice en qué proyecto la usé.
+
+<table>
+  <tr>
+    <td align="center" width="20%"><img src="docs/formas/hab-lenguajes.webp" alt="Galaxia espiral dorada de dos brazos"><br><b>Lenguajes</b></td>
+    <td align="center" width="20%"><img src="docs/formas/hab-movil.webp" alt="Galaxia barrada rosa y violeta"><br><b>Móvil y web</b></td>
+    <td align="center" width="20%"><img src="docs/formas/hab-datos.webp" alt="Galaxia espiral violeta de cuatro brazos"><br><b>Datos e IA</b></td>
+    <td align="center" width="20%"><img src="docs/formas/hab-nube.webp" alt="Galaxia de anillo celeste"><br><b>Nube y backend</b></td>
+    <td align="center" width="20%"><img src="docs/formas/hab-calidad.webp" alt="Galaxia espiral verde de tres brazos"><br><b>Calidad y seguridad</b></td>
+  </tr>
+</table>
+
+Ninguna figura es un modelo 3D descargado: todas se calculan con código (fórmulas para la esfera, la onda y las galaxias; una cuadrícula para el QR; un texto dibujado y muestreado para el nombre).
 
 ## ✦ Los proyectos
 
@@ -55,8 +72,9 @@ Ninguna figura es un modelo 3D descargado: todas se calculan con código (fórmu
 | 02 | **Tauros Barbería** | Agendamiento de citas en línea con panel de administración | JavaScript · Vercel | [Sitio](https://tauros-barberia-app.vercel.app) · [Código](https://github.com/H1RodriguezQ/tauros-barberia-app) |
 | 03 | **Riesgo sísmico de Santander** | Clasifica el riesgo de cada municipio con datos del SGC, DANE y UNGRD | Python · scikit-learn · XGBoost · Streamlit | [Código](https://github.com/H1RodriguezQ/sismos-santander) |
 | 04 | **El Ahorcado de las capitales** | Juego con las 32 capitales de Colombia, por regiones y niveles | JavaScript · Vercel | [Jugar](https://ahorcadocapitales.vercel.app) · [Código](https://github.com/H1RodriguezQ/Ahorcado-capitales) |
-| 05 | **CAPS Store** | Tienda de gorras con página de producto en 3D | Three.js · GSAP | [3D](caps-3d/) · [Código](https://github.com/H1RodriguezQ/TiendasGorras) |
-| 06 | **Newton-Raphson** y **CRUD Estudiantes** | Métodos numéricos y una app web de registro | Python · JavaScript | [Newton](https://github.com/H1RodriguezQ/newton-raphson) · [CRUD](https://github.com/H1RodriguezQ/crud-estudiantes) |
+| 05 | **CAPS Store** | Tienda de gorras con página de producto en 3D | Three.js · GSAP | [3D](https://h1rodriguezq.github.io/portafolio/caps-3d/index.html) · [Código](https://github.com/H1RodriguezQ/TiendasGorras) |
+| 06 | **Klipsale** · *en desarrollo* | App de Shopify con agentes por WhatsApp oficial que verifican pedidos contraentrega | TypeScript · React Router · Prisma | — |
+| 07 | **Newton-Raphson** y **CRUD Estudiantes** | Métodos numéricos y una app web de registro | Python · JavaScript | [Newton](https://github.com/H1RodriguezQ/newton-raphson) · [CRUD](https://github.com/H1RodriguezQ/crud-estudiantes) |
 
 ## ✦ Cómo funciona
 
@@ -85,30 +103,36 @@ flowchart LR
 
 ## ✦ Verlo en tu PC
 
-**Opción rápida:** abre la carpeta `portafolio` y haz doble clic en `index.html`. Necesita internet (carga Three.js y las fuentes).
-
-**Con servidor local** (PowerShell, desde la carpeta del repo):
+**Opción rápida:** clona el repo y haz doble clic en `index.html`. Necesita internet (carga Three.js y las fuentes).
 
 ```powershell
-cd portafolio
+cd "$env:USERPROFILE\Desktop"
+git clone https://github.com/H1RodriguezQ/portafolio.git
+start .\portafolio\index.html
+```
+
+**Con servidor local** (PowerShell, dentro de la carpeta `portafolio`):
+
+```powershell
 python -m http.server 8000
 ```
 
 Abre <http://localhost:8000>, baja despacio y mueve el mouse. Para detenerlo: `Ctrl + C`.
 
-> Si la página sale negra: espera 2 segundos (los textos aparecen con una animación) y revisa que estés en la carpeta `portafolio`, la que tiene `index.html`.
+> Si no ves nada: revisa que estés en la carpeta que tiene `index.html` y que `git pull` no haya fallado.
 
 ## ✦ Publicarlo gratis en Vercel
 
-1. Entra a [vercel.com](https://vercel.com) con tu cuenta de GitHub (plan Hobby, gratis).
-2. **Add New → Project** e importa el repositorio.
-3. Si el sitio está dentro de una carpeta (como `portafolio/` en SKILLS), en **Root Directory** elige esa carpeta. Si el repositorio es solo el portafolio, déjalo como está.
-4. **Framework Preset:** `Other`. Sin comando de build. **Deploy**.
+1. Entra a [vercel.com/new](https://vercel.com/new) con tu cuenta de GitHub (plan Hobby, gratis).
+2. Importa **H1RodriguezQ/portafolio**.
+3. **Framework Preset:** `Other`. Sin comando de build ni carpeta raíz. **Deploy**.
+
+También funciona con **GitHub Pages**: *Settings → Pages → Deploy from a branch → `main` / `(root)` → Save*. Queda en <https://h1rodriguezq.github.io/portafolio/>.
 
 ## ✦ Estructura
 
 ```
-portafolio/
+.
 ├── index.html        ← el portafolio 3D (HTML, CSS y JS en un solo archivo)
 ├── caps-3d/          ← página de producto 3D de CAPS Store (Three.js + GSAP)
 ├── img/              ← capturas de los proyectos (WebP)
