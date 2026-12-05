@@ -6,7 +6,7 @@
 - **Estado:** hecho y probado en navegador (sin errores, sin scroll horizontal en celular); falta publicar en Vercel
 
 ## Qué es
-- `index.html`: portafolio oscuro con dorado (Fraunces + Space Grotesk), tema claro/oscuro, 7 proyectos con capturas reales.
+- `index.html` (desde 2026-12-05): portafolio 3D "partículas que se transforman". Canvas fijo de Three.js con 9.000 partículas (4.200 en celular) que siguen el mouse y cambian de forma con el scroll: esfera → QR (Apolo) → poste de barbería (Tauros) → onda sísmica (Sismos) → globo con capitales (Ahorcado) → gorra (CAPS) → galaxia (habilidades) → texto HENRY (contacto). Cada sección cambia el color de acento. Fuentes Syne + Fraunces itálica + Space Grotesk. Solo modo oscuro.
 - `caps-3d/`: página de producto 3D de CAPS Store: gorra hecha con formas en Three.js (6 paneles, visera curva, ojales, logo) que gira, cambia de vista y de color al hacer scroll. Idea tomada de "Web 3D con scroll" (herramientas-ia.md). Gratis, sin modelos ni créditos.
 
 ## Decisiones y notas
@@ -14,3 +14,8 @@
 - No se inventaron datos: Tauros se etiqueta "Aplicación web" (no se sabe si es cliente real). Contacto solo con GitHub hasta que Henry dé correo y LinkedIn.
 - Respeta `prefers-reduced-motion`. Scripts de GSAP con integridad SRI.
 - PENDIENTE: crear repo vacío `portafolio`, subir, importar en Vercel; agregar correo/LinkedIn; enlazar el portafolio desde la hoja de vida (`hoja-de-vida`).
+- 2026-12-05 Henry no quiso la versión anterior (tarjetas planas): pidió algo 3D "genial" como los videos de Facebook (Web 3D con scroll, Buzzy con animaciones que siguen el mouse). Se rehízo `index.html` como experiencia 3D; la versión vieja queda en el historial de git (commit d2a4115).
+- 2026-12-05 Cómo funciona: cada figura es un arreglo de puntos generado por código (sin modelos ni créditos); la posición de scroll se convierte en una "etapa" (centro de cada sección) y se mezclan dos figuras con un remolino en la transición; la figura se queda quieta mientras se lee (smoothstep 0,2–0,8). El texto HENRY se muestrea de un canvas (ajustar tamaño de letra para que no se corte). Sin GSAP en la portada.
+- 2026-12-05 Celular: la figura arriba y el texto en tarjetas con desenfoque. Movimiento reducido: sin intro, sin giro, sin remolino ni mouse (cambio directo de figura). Sin WebGL: fondo con degradado y el contenido se lee igual.
+- 2026-12-05 Capturas pasadas a WebP 960 px (de ~350 KB a ~80 KB). Probado en Playwright: 1366 px y 390 px, sin errores, sin scroll horizontal, ~60 fps.
+

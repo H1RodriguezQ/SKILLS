@@ -2,9 +2,9 @@
 
 Sitio estático (HTML, CSS y JavaScript, sin compilar).
 
-- `index.html`: portafolio con los proyectos.
+- `index.html`: portafolio en 3D. Miles de partículas (Three.js, sin modelos) siguen el mouse y, al hacer scroll, cambian de forma según el proyecto: esfera → QR (Apolo) → poste de barbería (Tauros) → onda sísmica → globo (Ahorcado) → gorra (CAPS) → galaxia (habilidades) → «HENRY» (contacto).
 - `caps-3d/`: página de producto en 3D de CAPS Store (Three.js + GSAP ScrollTrigger). La gorra está hecha con formas en código, sin modelos ni imágenes externas.
-- `img/`: capturas de los proyectos publicados.
+- `img/`: capturas en WebP (960 px) + `apolo-invitacion.jpg` para la vista previa al compartir.
 
 ## Ver en local
 ```bash

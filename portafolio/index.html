@@ -5,363 +5,728 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Henry Rodríguez Quintero · Ingeniero de Software</title>
 <meta name="description" content="Portafolio de Henry Rodríguez Quintero, Ingeniero de Software (UDES, Bucaramanga). Apps móviles con Flutter y Firebase, sitios web y ciencia de datos.">
+<meta name="theme-color" content="#07080d">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Henry Rodríguez Quintero · Ingeniero de Software">
-<meta property="og:description" content="Apps, sitios web y datos. Todos los proyectos publicados y documentados.">
+<meta property="og:description" content="Apps, sitios web y datos. Un portafolio en 3D hecho a mano con Three.js.">
 <meta property="og:image" content="img/apolo-invitacion.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%23e0b25a'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
 <style>
+  @property --acento { syntax: "<color>"; inherits: true; initial-value: #e0b25a; }
   :root {
-    --fondo: #0c0f17;
-    --fondo-2: #131826;
-    --tarjeta: #171d2c;
-    --borde: #262e42;
-    --texto: #e9e6df;
-    --suave: #9aa0ad;
-    --oro: #d4a94f;
-    --oro-2: #f0cf86;
-    --azul: #4f7cff;
-    --radio: 18px;
-    --ancho: 1120px;
-  }
-  :root[data-tema="claro"] {
-    --fondo: #f6f3ec;
-    --fondo-2: #efeadf;
-    --tarjeta: #ffffff;
-    --borde: #e0d9c8;
-    --texto: #1b1e27;
-    --suave: #5d6270;
-    --oro: #a8761b;
-    --oro-2: #8a5f12;
+    --fondo: #07080d;
+    --texto: #efeae0;
+    --suave: #a1a6b3;
+    --borde: #ffffff1c;
+    --acento: #e0b25a;
+    --ancho: 1200px;
+    transition: --acento .9s ease;
   }
   * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; }
+  html { background: var(--fondo); overflow-x: clip; }
   body {
-    background: var(--fondo);
-    color: var(--texto);
-    font: 400 17px/1.6 "Space Grotesk", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    background: var(--fondo); color: var(--texto); overflow-x: clip;
+    font: 400 17px/1.6 "Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
   img { max-width: 100%; display: block; }
-  .contenedor { width: min(var(--ancho), 100% - 32px); margin-inline: auto; }
+  :focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 6px; }
+  .saltar { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--acento); color: #120e06; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .saltar:focus { top: 12px; }
+
+  /* Escena 3D fija detrás de todo */
+  #escena { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+  .velo {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      radial-gradient(70% 55% at 50% 115%, color-mix(in srgb, var(--acento) 16%, transparent), transparent 70%),
+      radial-gradient(120% 90% at 50% 50%, transparent 55%, #000a 100%);
+  }
+  body.sin-3d #escena { display: none; }
+  body.sin-3d .velo { background: radial-gradient(60% 50% at 75% 30%, color-mix(in srgb, var(--acento) 22%, transparent), transparent 70%), var(--fondo); }
 
   /* Barra */
   header.barra {
-    position: sticky; top: 0; z-index: 10;
-    backdrop-filter: blur(14px);
-    background: color-mix(in srgb, var(--fondo) 78%, transparent);
-    border-bottom: 1px solid var(--borde);
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    background: linear-gradient(#07080dcc, #07080d00);
   }
-  .barra .contenedor { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-  .logo { font: 600 18px "Fraunces", serif; text-decoration: none; letter-spacing: .2px; }
-  .logo span { color: var(--oro); }
-  nav { display: flex; gap: 22px; align-items: center; font-size: 15px; }
-  nav a { text-decoration: none; color: var(--suave); transition: color .2s; }
-  nav a:hover { color: var(--texto); }
-  .tema { background: none; border: 1px solid var(--borde); color: var(--texto); border-radius: 999px; width: 36px; height: 36px; cursor: pointer; font-size: 16px; }
-  @media (max-width: 640px) { nav a.ocultable { display: none; } }
+  .contenedor { width: min(var(--ancho), 100% - 32px); margin-inline: auto; }
+  .barra .contenedor { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+  .logo { font: 800 19px "Syne", sans-serif; text-decoration: none; letter-spacing: .3px; white-space: nowrap; }
+  .logo span { color: var(--acento); }
+  nav.menu { display: flex; gap: 24px; align-items: center; font-size: 15px; }
+  nav.menu a { white-space: nowrap; text-decoration: none; color: var(--suave); transition: color .2s; }
+  nav.menu a:hover { color: var(--texto); }
+  nav.menu a.gh { color: var(--texto); border: 1px solid var(--borde); padding: 7px 14px; border-radius: 999px; backdrop-filter: blur(8px); }
+  nav.menu a.gh:hover { border-color: var(--acento); }
+  @media (max-width: 640px) { nav.menu a.ocultable { display: none; } nav.menu { gap: 14px; font-size: 14px; } nav.menu a.gh { padding: 6px 12px; } .logo { font-size: 17px; } }
 
-  /* Hero */
-  .hero { position: relative; padding: clamp(72px, 12vw, 140px) 0 80px; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px;
-    background: radial-gradient(circle, color-mix(in srgb, var(--oro) 26%, transparent), transparent 62%);
-    filter: blur(10px); pointer-events: none;
-  }
-  .etiqueta { display: inline-flex; gap: 8px; align-items: center; font: 400 13px "JetBrains Mono", monospace; color: var(--oro); letter-spacing: .5px; text-transform: uppercase; }
-  .etiqueta::before { content: ""; width: 28px; height: 1px; background: var(--oro); }
-  h1 {
-    font: 400 clamp(44px, 8vw, 96px)/1 "Fraunces", serif; letter-spacing: -1.5px;
-    margin: 22px 0 26px; max-width: 14ch;
-  }
-  h1 em { font-style: italic; color: var(--oro-2); }
-  .hero p.lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--suave); max-width: 56ch; }
-  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .boton {
-    display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px;
-    text-decoration: none; font-weight: 500; border: 1px solid var(--borde); transition: transform .2s, background .2s, border-color .2s;
-  }
-  .boton:hover { transform: translateY(-2px); border-color: var(--oro); }
-  .boton.principal { background: var(--oro); color: #14100a; border-color: var(--oro); }
-  .boton.principal:hover { background: var(--oro-2); }
-  .datos { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--borde); }
-  .datos b { display: block; font: 400 34px "Fraunces", serif; color: var(--texto); }
-  .datos span { color: var(--suave); font-size: 14px; }
+  /* Puntos de navegación a la derecha */
+  .indice { position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 15; display: grid; gap: 14px; }
+  .indice a { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #ffffff55; display: block; transition: background .3s, transform .3s, border-color .3s; }
+  .indice a.activo { background: var(--acento); border-color: var(--acento); transform: scale(1.35); }
+  .indice a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 1100px) { .indice { display: none; } }
 
   /* Secciones */
-  section { padding: 90px 0; }
-  .titulo-seccion { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
-  h2 { font: 400 clamp(32px, 5vw, 52px)/1.05 "Fraunces", serif; letter-spacing: -.8px; }
-  h2 em { font-style: italic; color: var(--oro-2); }
-  .titulo-seccion p { color: var(--suave); max-width: 40ch; }
+  main { position: relative; z-index: 2; }
+  .sec { min-height: 100vh; display: flex; align-items: center; padding: 130px 0; }
+  .sec .contenedor { display: flex; }
+  .sec[data-lado="der"] .contenedor { justify-content: flex-end; }
+  .sec[data-lado="centro"] .contenedor { justify-content: center; }
+  .panel { max-width: 540px; }
+  .sec[data-lado="centro"] { align-items: flex-end; padding-bottom: 70px; }
+  .sec[data-lado="centro"] .panel { text-align: center; max-width: 720px; }
 
-  /* Proyecto destacado */
-  .destacado {
-    display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; border: 1px solid var(--borde);
-    border-radius: var(--radio); overflow: hidden; background: var(--tarjeta); margin-bottom: 24px;
+  .num { display: inline-flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 500; color: var(--acento); letter-spacing: 2px; text-transform: uppercase; }
+  .num::before { content: ""; width: 30px; height: 1px; background: currentColor; }
+  h1, h2 { font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: -.035em; }
+  h1 { font-size: clamp(44px, 6vw, 100px); line-height: .94; margin: 22px 0 26px; max-width: 11ch; }
+  .hero .panel { max-width: 600px; }
+  h2 { font-size: clamp(38px, 5.4vw, 76px); line-height: .98; margin: 16px 0 18px; }
+  h1 em, h2 em { font: italic 400 1em/1 "Fraunces", serif; letter-spacing: -.02em; color: var(--acento); }
+  .lead { font-size: clamp(18px, 1.6vw, 20px); color: var(--suave); max-width: 50ch; }
+  .panel > p { color: var(--suave); }
+
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .sec[data-lado="centro"] .acciones { justify-content: center; }
+  .boton {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-weight: 500;
+    text-decoration: none; border: 1px solid var(--borde); backdrop-filter: blur(8px); transition: transform .2s, background .2s, border-color .2s;
   }
-  .destacado .media { position: relative; background: var(--fondo-2); min-height: 340px; overflow: hidden; }
-  .destacado .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s; }
-  .destacado:hover .media img { transform: scale(1.03); }
-  .destacado .media .movil {
-    position: absolute; right: 6%; bottom: -12%; width: 34%; border-radius: 14px; border: 6px solid #0b0d12;
-    box-shadow: 0 30px 60px -20px #000c; object-fit: cover; height: auto; inset: auto 6% -10% auto;
+  .boton:hover { transform: translateY(-2px); border-color: var(--acento); }
+  .boton.principal { background: var(--acento); color: #120e06; border-color: var(--acento); }
+
+  .datos { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 54px; padding-top: 24px; border-top: 1px solid var(--borde); }
+  .datos b { display: block; font: 800 36px/1.1 "Syne", sans-serif; }
+  .datos span { color: var(--suave); font-size: 14px; }
+  .desliza { margin-top: 40px; display: inline-flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 3px; color: var(--suave); text-transform: uppercase; }
+  .desliza i { width: 1px; height: 38px; background: linear-gradient(var(--acento), transparent); animation: caer 1.8s ease-in-out infinite; transform-origin: top; }
+  @keyframes caer { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  ul.puntos { padding-left: 18px; color: var(--suave); display: grid; gap: 6px; margin-top: 16px; }
+  ul.puntos li::marker { color: var(--acento); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .tags span { font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--borde); background: #ffffff08; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 22px; font-size: 15px; }
+  .enlaces a { text-decoration: none; border-bottom: 1px solid var(--acento); padding-bottom: 2px; }
+  .enlaces a:hover { color: var(--acento); }
+
+  /* Captura con inclinación 3D */
+  .captura {
+    display: block; margin-top: 26px; border-radius: 16px; overflow: hidden; border: 1px solid var(--borde);
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .25s ease-out, border-color .3s; box-shadow: 0 40px 80px -30px #000, 0 0 0 1px #ffffff08;
+    background: #0d0f16; aspect-ratio: 16 / 10;
   }
-  .destacado .info { padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 16px; }
-  .destacado h3 { font: 400 34px/1.1 "Fraunces", serif; }
-  .pill { align-self: flex-start; display: inline-block; font: 400 12px "JetBrains Mono", monospace; color: var(--oro); border: 1px solid color-mix(in srgb, var(--oro) 40%, transparent); padding: 4px 10px; border-radius: 999px; }
-  .info p { color: var(--suave); }
-  ul.puntos { padding-left: 18px; color: var(--suave); display: grid; gap: 6px; }
-  ul.puntos li::marker { color: var(--oro); }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
-  .tags span { font-size: 13px; padding: 5px 11px; border-radius: 8px; background: var(--fondo-2); border: 1px solid var(--borde); }
-  .enlaces { display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; }
-  .enlaces a { color: var(--texto); text-decoration: none; border-bottom: 1px solid var(--oro); padding-bottom: 2px; }
-  .enlaces a:hover { color: var(--oro-2); }
+  .captura:hover { border-color: color-mix(in srgb, var(--acento) 60%, transparent); }
+  .captura img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-  /* Rejilla */
-  .rejilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  @media (max-width: 760px) { .rejilla { grid-template-columns: 1fr; } }
-  .tarjeta {
-    border: 1px solid var(--borde); border-radius: var(--radio); background: var(--tarjeta);
-    overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s;
+  /* Más proyectos y habilidades */
+  .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+  .mini a { display: block; padding: 18px; border: 1px solid var(--borde); border-radius: 14px; text-decoration: none; background: #ffffff06; transition: border-color .2s, transform .2s; }
+  .mini a:hover { border-color: var(--acento); transform: translateY(-3px); }
+  .mini b { display: block; font: 700 18px "Syne", sans-serif; margin-bottom: 4px; }
+  .mini span { color: var(--suave); font-size: 14px; line-height: 1.45; display: block; }
+  .habilidades { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 22px; background: var(--borde); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; }
+  .habilidades div { background: #0a0c13e6; padding: 16px 18px; }
+  .habilidades h3 { font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--acento); margin-bottom: 6px; }
+  .habilidades p { font-size: 15px; line-height: 1.5; }
+
+  footer { margin-top: 70px; color: var(--suave); font-size: 14px; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; }
+
+  /* Aparición al entrar en pantalla */
+  .revela > * { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .revela.visible > * { opacity: 1; transform: none; }
+  .revela.visible > *:nth-child(2) { transition-delay: .08s; }
+  .revela.visible > *:nth-child(3) { transition-delay: .16s; }
+  .revela.visible > *:nth-child(4) { transition-delay: .24s; }
+  .revela.visible > *:nth-child(n+5) { transition-delay: .32s; }
+
+  /* Celular: la figura arriba, el texto en una tarjeta abajo */
+  @media (max-width: 760px) {
+    .sec, .sec[data-lado="centro"] { min-height: 0; display: block; padding: 46svh 0 8vh; }
+    .sec .contenedor { display: block; }
+    .panel, .sec[data-lado="centro"] .panel {
+      max-width: none; text-align: left; padding: 24px 20px; border-radius: 20px; border: 1px solid var(--borde);
+      background: color-mix(in srgb, var(--fondo) 74%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .sec[data-lado="centro"] .acciones { justify-content: flex-start; }
+    .sec.hero { padding-top: 44svh; }
+    .sec.hero .panel { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
+    .datos { gap: 14px 28px; margin-top: 36px; }
+    .datos div { min-width: 40%; }
+    .mini, .habilidades { grid-template-columns: 1fr; }
+    h2 { font-size: min(8.6vw, 44px); }
+    #contacto h2 { font-size: min(7.4vw, 40px); }
+    h1 { font-size: min(11vw, 56px); }
+    footer { justify-content: flex-start; margin-top: 40px; }
   }
-  .tarjeta:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--oro) 55%, var(--borde)); }
-  .tarjeta .media { aspect-ratio: 16/10; background: var(--fondo-2); overflow: hidden; position: relative; }
-  .tarjeta .media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .tarjeta .cuerpo { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-  .tarjeta h3 { font: 400 25px/1.15 "Fraunces", serif; }
-  .tarjeta p { color: var(--suave); font-size: 16px; }
 
-  /* Portadas generadas (sin captura) */
-  .portada { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
-  .portada.sismo { background: radial-gradient(circle at 30% 40%, #3a1d14, #12131c 70%); }
-  .portada.sismo svg { width: 92%; }
-  .portada.caps { background: radial-gradient(circle at 50% 35%, #2a2f45, #0d0f16 70%); }
-  .portada.caps b { font: 600 clamp(38px, 6vw, 56px) "Fraunces", serif; letter-spacing: 6px; color: #f3efe6; }
-  .portada.caps small { position: absolute; bottom: 18px; font: 400 12px "JetBrains Mono", monospace; color: var(--oro-2); letter-spacing: 2px; }
-  .portada.codigo { background: #0e121c; font: 400 13px/1.7 "JetBrains Mono", monospace; color: #8b93a7; padding: 22px; place-items: start; }
-  .portada.codigo i { color: var(--oro-2); font-style: normal; }
-  .portada.codigo u { color: #7fb4ff; text-decoration: none; }
-  .nuevo { position: absolute; top: 14px; left: 14px; background: var(--oro); color: #14100a; font: 600 11px "JetBrains Mono", monospace; padding: 4px 9px; border-radius: 6px; letter-spacing: 1px; }
-
-  /* Habilidades */
-  .habilidades { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--borde); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
-  .habilidades div { background: var(--tarjeta); padding: 28px; }
-  .habilidades h4 { font: 400 13px "JetBrains Mono", monospace; color: var(--oro); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
-  .habilidades p { color: var(--texto); }
-
-  /* Contacto */
-  .contacto { text-align: center; padding: 120px 0; border-top: 1px solid var(--borde); }
-  .contacto h2 { max-width: 16ch; margin: 18px auto 26px; }
-  .contacto .acciones { justify-content: center; }
-  footer { padding: 30px 0 40px; color: var(--suave); font-size: 14px; border-top: 1px solid var(--borde); }
-  footer .contenedor { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-
-  /* Aparición al hacer scroll */
-  .aparece { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-  .aparece.visible { opacity: 1; transform: none; }
-
-  @media (max-width: 860px) {
-    .destacado { grid-template-columns: 1fr; }
-    .destacado .media { min-height: 240px; aspect-ratio: 16/10; }
-  }
   @media (prefers-reduced-motion: reduce) {
+    :root { transition: none; }
     html { scroll-behavior: auto; }
-    .aparece { opacity: 1; transform: none; transition: none; }
-    .tarjeta, .boton, .destacado .media img { transition: none; }
+    .revela > * { opacity: 1; transform: none; transition: none; }
+    .desliza i { animation: none; }
+    .captura, .boton, .mini a { transition: none; }
   }
 </style>
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div class="velo"></div>
 
 <header class="barra">
   <div class="contenedor">
-    <a class="logo" href="#">Henry <span>R.</span></a>
-    <nav>
-      <a href="#proyectos">Proyectos</a>
-      <a class="ocultable" href="#habilidades">Habilidades</a>
+    <a class="logo" href="#inicio">Henry <span>R.</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#apolo">Proyectos</a>
+      <a class="ocultable" href="#mas">Habilidades</a>
       <a href="#contacto">Contacto</a>
-      <button class="tema" id="tema" aria-label="Cambiar entre tema claro y oscuro">◐</button>
+      <a class="gh" href="https://github.com/H1RodriguezQ" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="contenedor">
-      <span class="etiqueta">Ingeniero de Software · Bucaramanga, Colombia</span>
+<nav class="indice" aria-label="Secciones" id="indice"></nav>
+
+<main id="contenido">
+  <section class="sec hero" id="inicio" data-lado="izq" data-acento="#e0b25a" data-nombre="Inicio">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">Ingeniero de Software · Bucaramanga</span>
       <h1>Construyo apps que la gente <em>de verdad</em> usa.</h1>
       <p class="lead">Soy Henry Rodríguez Quintero, de la Universidad de Santander (UDES). Hago apps móviles con Flutter y Firebase, sitios web y análisis de datos con aprendizaje automático. Todo lo que ves aquí está publicado y documentado.</p>
       <div class="acciones">
-        <a class="boton principal" href="#proyectos">Ver proyectos ↓</a>
-        <a class="boton" href="https://github.com/H1RodriguezQ" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="boton principal" href="#apolo">Ver proyectos ↓</a>
+        <a class="boton" href="#contacto">Contacto</a>
       </div>
       <div class="datos">
         <div><b>7</b><span>proyectos publicados</span></div>
         <div><b>3</b><span>sitios en producción</span></div>
         <div><b>51</b><span>pruebas automáticas en Apolo</span></div>
       </div>
-    </div>
+      <div class="desliza" aria-hidden="true"><i></i>Desliza y mira cómo cambia</div>
+    </div></div>
   </section>
 
-  <section id="proyectos">
-    <div class="contenedor">
-      <div class="titulo-seccion aparece">
-        <h2>Proyectos <em>destacados</em></h2>
-        <p>De la idea a producción: diseño, código, pruebas y despliegue.</p>
+  <section class="sec" id="apolo" data-lado="der" data-acento="#e0b25a" data-nombre="Apolo UDES">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">01 · Proyecto de grado</span>
+      <h2>Apolo <em>UDES</em></h2>
+      <p>Control de acceso con código QR para las ceremonias de grado de la Universidad de Santander.</p>
+      <ul class="puntos">
+        <li>El graduando registra a sus invitados y cada uno recibe un QR de un solo uso por correo.</li>
+        <li>Los operadores escanean en la entrada con tablets; las transacciones de Firestore evitan dobles ingresos.</li>
+        <li>Reglas de seguridad probadas, pruebas de carga, análisis STRIDE e integración continua.</li>
+      </ul>
+      <a class="captura" href="https://apolo-udes.web.app" target="_blank" rel="noopener" aria-label="Abrir Apolo UDES">
+        <img src="img/apolo.webp" alt="Pantalla de inicio de sesión de Apolo UDES" width="960" height="600" loading="lazy" decoding="async">
+      </a>
+      <div class="tags"><span>Flutter</span><span>Firebase</span><span>Firestore</span><span>Apps Script</span><span>CI</span></div>
+      <div class="enlaces">
+        <a href="https://apolo-udes.web.app" target="_blank" rel="noopener">Sitio ↗</a>
+        <a href="https://github.com/H1RodriguezQ/Apolo_Udes" target="_blank" rel="noopener">Código ↗</a>
       </div>
-
-      <article class="destacado aparece">
-        <div class="media">
-          <img src="img/apolo.jpg" alt="Pantalla de inicio de sesión de Apolo UDES" loading="lazy">
-          <img class="movil" src="img/apolo-invitacion.jpg" alt="Invitación con código QR en el celular" loading="lazy">
-        </div>
-        <div class="info">
-          <span class="pill">Proyecto de grado</span>
-          <h3>Apolo UDES</h3>
-          <p>Control de acceso con código QR para las ceremonias de grado de la Universidad de Santander.</p>
-          <ul class="puntos">
-            <li>El graduando registra a sus invitados y cada uno recibe un QR de un solo uso por correo.</li>
-            <li>Los operadores escanean en la entrada con tablets; las transacciones de Firestore evitan dobles ingresos.</li>
-            <li>Reglas de seguridad probadas, pruebas de carga, análisis STRIDE e integración continua.</li>
-          </ul>
-          <div class="tags"><span>Flutter</span><span>Firebase</span><span>Firestore</span><span>Apps Script</span><span>CI</span></div>
-          <div class="enlaces">
-            <a href="https://apolo-udes.web.app" target="_blank" rel="noopener">Sitio ↗</a>
-            <a href="https://github.com/H1RodriguezQ/Apolo_Udes" target="_blank" rel="noopener">Código ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="destacado aparece">
-        <div class="media"><img src="img/tauros.jpg" alt="Página de Tauros Barbería con los barberos disponibles" loading="lazy"></div>
-        <div class="info">
-          <span class="pill">Aplicación web</span>
-          <h3>Tauros Barbería</h3>
-          <p>Agendamiento de citas en línea para una barbería de Bucaramanga.</p>
-          <ul class="puntos">
-            <li>El cliente elige barbero y ve en tiempo real las horas libres.</li>
-            <li>Panel de administración para barberos, horarios, servicios y la agenda del día.</li>
-          </ul>
-          <div class="tags"><span>JavaScript</span><span>Vercel</span><span>Diseño responsive</span></div>
-          <div class="enlaces">
-            <a href="https://tauros-barberia-app.vercel.app" target="_blank" rel="noopener">Sitio ↗</a>
-            <a href="https://github.com/H1RodriguezQ/tauros-barberia-app" target="_blank" rel="noopener">Código ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="rejilla">
-        <article class="tarjeta aparece">
-          <div class="media">
-            <div class="portada sismo" aria-hidden="true">
-              <svg viewBox="0 0 400 120"><polyline fill="none" stroke="#f0cf86" stroke-width="2" points="0,60 40,60 55,58 70,62 90,60 110,60 120,40 128,92 136,18 146,104 156,30 166,84 176,50 186,66 200,60 240,60 252,52 262,70 272,60 400,60"/></svg>
-            </div>
-          </div>
-          <div class="cuerpo">
-            <h3>Riesgo sísmico de Santander</h3>
-            <p>Clasifica el riesgo sísmico de cada municipio con datos oficiales del SGC, DANE y UNGRD, y prioriza la atención con aprendizaje por refuerzo.</p>
-            <div class="tags"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>Streamlit</span></div>
-            <div class="enlaces"><a href="https://github.com/H1RodriguezQ/sismos-santander" target="_blank" rel="noopener">Código ↗</a></div>
-          </div>
-        </article>
-
-        <article class="tarjeta aparece">
-          <div class="media"><img src="img/ahorcado.jpg" alt="Juego El Ahorcado de las capitales" loading="lazy"></div>
-          <div class="cuerpo">
-            <h3>El Ahorcado de las capitales</h3>
-            <p>Juego educativo con las 32 capitales de Colombia, por regiones y niveles, con modo progresivo y tema oscuro.</p>
-            <div class="tags"><span>JavaScript</span><span>Vercel</span></div>
-            <div class="enlaces">
-              <a href="https://ahorcadocapitales.vercel.app" target="_blank" rel="noopener">Jugar ↗</a>
-              <a href="https://github.com/H1RodriguezQ/Ahorcado-capitales" target="_blank" rel="noopener">Código ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="tarjeta aparece">
-          <div class="media">
-            <div class="portada caps" aria-hidden="true"><b>CAPS</b><small>EXPERIENCIA 3D</small></div>
-            <span class="nuevo">NUEVO</span>
-          </div>
-          <div class="cuerpo">
-            <h3>CAPS Store</h3>
-            <p>Tienda en línea de gorras con carrito, favoritos, filtros y checkout. Ahora con una página de producto en 3D que gira al hacer scroll.</p>
-            <div class="tags"><span>HTML</span><span>JavaScript</span><span>Three.js</span><span>GSAP</span></div>
-            <div class="enlaces">
-              <a href="caps-3d/">Ver en 3D ↗</a>
-              <a href="https://github.com/H1RodriguezQ/TiendasGorras" target="_blank" rel="noopener">Código ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="tarjeta aparece">
-          <div class="media">
-            <div class="portada codigo" aria-hidden="true"><div><i>def</i> <u>newton_raphson</u>(f, df, x0):<br>&nbsp;&nbsp;x = x0<br>&nbsp;&nbsp;<i>while</i> <i>True</i>:<br>&nbsp;&nbsp;&nbsp;&nbsp;x1 = x - f(x) / df(x)<br>&nbsp;&nbsp;&nbsp;&nbsp;<i>if</i> abs(x1 - x) &lt; 0.001:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>return</i> x1<br>&nbsp;&nbsp;&nbsp;&nbsp;x = x1</div></div>
-          </div>
-          <div class="cuerpo">
-            <h3>Newton-Raphson y CRUD</h3>
-            <p>Métodos numéricos en Python con verificación en GeoGebra, y una app web para registrar estudiantes con validación y almacenamiento local.</p>
-            <div class="tags"><span>Python</span><span>JavaScript</span><span>DOM</span></div>
-            <div class="enlaces">
-              <a href="https://github.com/H1RodriguezQ/newton-raphson" target="_blank" rel="noopener">Newton ↗</a>
-              <a href="https://github.com/H1RodriguezQ/crud-estudiantes" target="_blank" rel="noopener">CRUD ↗</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
+    </div></div>
   </section>
 
-  <section id="habilidades">
-    <div class="contenedor">
-      <div class="titulo-seccion aparece"><h2>Con qué <em>trabajo</em></h2></div>
-      <div class="habilidades aparece">
-        <div><h4>Lenguajes</h4><p>Dart, JavaScript (ES6+), Python, HTML5, CSS3</p></div>
-        <div><h4>Móvil y web</h4><p>Flutter, Bootstrap 5, Three.js, GSAP, Streamlit</p></div>
-        <div><h4>Datos e IA</h4><p>scikit-learn, XGBoost, aprendizaje por refuerzo (Gymnasium), Folium</p></div>
-        <div><h4>Nube y calidad</h4><p>Firebase, Vercel, Google Apps Script, Git, GitHub Actions, pruebas automáticas</p></div>
+  <section class="sec" id="tauros" data-lado="izq" data-acento="#e5484d" data-nombre="Tauros Barbería">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">02 · Aplicación web</span>
+      <h2>Tauros <em>Barbería</em></h2>
+      <p>Agendamiento de citas en línea para una barbería de Bucaramanga. El cliente elige barbero y ve en tiempo real las horas libres; el panel de administración maneja barberos, horarios, servicios y la agenda del día.</p>
+      <a class="captura" href="https://tauros-barberia-app.vercel.app" target="_blank" rel="noopener" aria-label="Abrir Tauros Barbería">
+        <img src="img/tauros.webp" alt="Página de Tauros Barbería con los barberos disponibles" width="960" height="600" loading="lazy" decoding="async">
+      </a>
+      <div class="tags"><span>JavaScript</span><span>Vercel</span><span>Diseño responsive</span></div>
+      <div class="enlaces">
+        <a href="https://tauros-barberia-app.vercel.app" target="_blank" rel="noopener">Sitio ↗</a>
+        <a href="https://github.com/H1RodriguezQ/tauros-barberia-app" target="_blank" rel="noopener">Código ↗</a>
       </div>
-    </div>
+    </div></div>
   </section>
 
-  <section class="contacto" id="contacto">
-    <div class="contenedor aparece">
-      <span class="etiqueta">Disponible para prácticas y primer empleo</span>
+  <section class="sec" id="sismos" data-lado="der" data-acento="#ff7a3d" data-nombre="Riesgo sísmico">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">03 · Ciencia de datos</span>
+      <h2>Riesgo sísmico de <em>Santander</em></h2>
+      <p>Clasifica el riesgo sísmico de cada municipio con datos oficiales del SGC, DANE y UNGRD, y prioriza la atención con aprendizaje por refuerzo.</p>
+      <div class="tags"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>Streamlit</span></div>
+      <div class="enlaces"><a href="https://github.com/H1RodriguezQ/sismos-santander" target="_blank" rel="noopener">Código ↗</a></div>
+    </div></div>
+  </section>
+
+  <section class="sec" id="ahorcado" data-lado="izq" data-acento="#5b8cff" data-nombre="El Ahorcado">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">04 · Juego educativo</span>
+      <h2>El Ahorcado de las <em>capitales</em></h2>
+      <p>Juego con las 32 capitales de Colombia, por regiones y niveles, con modo progresivo y tema oscuro.</p>
+      <a class="captura" href="https://ahorcadocapitales.vercel.app" target="_blank" rel="noopener" aria-label="Jugar El Ahorcado de las capitales">
+        <img src="img/ahorcado.webp" alt="Juego El Ahorcado de las capitales" width="960" height="600" loading="lazy" decoding="async">
+      </a>
+      <div class="tags"><span>JavaScript</span><span>Vercel</span></div>
+      <div class="enlaces">
+        <a href="https://ahorcadocapitales.vercel.app" target="_blank" rel="noopener">Jugar ↗</a>
+        <a href="https://github.com/H1RodriguezQ/Ahorcado-capitales" target="_blank" rel="noopener">Código ↗</a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sec" id="caps" data-lado="der" data-acento="#9b8cff" data-nombre="CAPS Store">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">05 · Tienda en línea</span>
+      <h2>CAPS <em>Store</em></h2>
+      <p>Tienda de gorras con carrito, favoritos, filtros y checkout. Tiene además una página de producto en 3D: la gorra está hecha con código, gira y cambia de color al hacer scroll.</p>
+      <div class="tags"><span>HTML</span><span>JavaScript</span><span>Three.js</span><span>GSAP</span></div>
+      <div class="acciones">
+        <a class="boton principal" href="caps-3d/">Ver la gorra en 3D →</a>
+        <a class="boton" href="https://github.com/H1RodriguezQ/TiendasGorras" target="_blank" rel="noopener">Código ↗</a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sec" id="mas" data-lado="izq" data-acento="#4fd1c5" data-nombre="Habilidades">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">06 · Con qué trabajo</span>
+      <h2>Más proyectos y <em>herramientas</em></h2>
+      <div class="mini">
+        <a href="https://github.com/H1RodriguezQ/newton-raphson" target="_blank" rel="noopener"><b>Newton-Raphson ↗</b><span>Métodos numéricos en Python con verificación en GeoGebra.</span></a>
+        <a href="https://github.com/H1RodriguezQ/crud-estudiantes" target="_blank" rel="noopener"><b>CRUD Estudiantes ↗</b><span>App web para registrar estudiantes con validación y almacenamiento local.</span></a>
+      </div>
+      <div class="habilidades">
+        <div><h3>Lenguajes</h3><p>Dart, JavaScript (ES6+), Python, HTML5, CSS3</p></div>
+        <div><h3>Móvil y web</h3><p>Flutter, Bootstrap 5, Three.js, GSAP, Streamlit</p></div>
+        <div><h3>Datos e IA</h3><p>scikit-learn, XGBoost, aprendizaje por refuerzo (Gymnasium), Folium</p></div>
+        <div><h3>Nube y calidad</h3><p>Firebase, Vercel, Apps Script, Git, GitHub Actions, pruebas automáticas</p></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sec" id="contacto" data-lado="centro" data-acento="#e0b25a" data-nombre="Contacto">
+    <div class="contenedor"><div class="panel revela">
+      <span class="num">Disponible para prácticas y primer empleo</span>
       <h2>¿Construimos algo <em>juntos</em>?</h2>
       <div class="acciones">
         <!-- Agregar correo y LinkedIn cuando Henry los confirme -->
         <a class="boton principal" href="https://github.com/H1RodriguezQ" target="_blank" rel="noopener">Escríbeme en GitHub ↗</a>
       </div>
-    </div>
+      <footer>
+        <span>© 2026 Henry Rodríguez Quintero</span>
+        <span>Hecho a mano con Three.js</span>
+      </footer>
+    </div></div>
   </section>
 </main>
 
-<footer>
-  <div class="contenedor">
-    <span>© 2026 Henry Rodríguez Quintero</span>
-    <span>Hecho a mano, publicado en Vercel</span>
-  </div>
-</footer>
-
 <script>
-  // Tema claro/oscuro (se recuerda en este navegador)
-  const raiz = document.documentElement;
-  try { const t = localStorage.getItem('tema'); if (t) raiz.dataset.tema = t; } catch (e) {}
-  document.getElementById('tema').addEventListener('click', () => {
-    raiz.dataset.tema = raiz.dataset.tema === 'claro' ? 'oscuro' : 'claro';
-    try { localStorage.setItem('tema', raiz.dataset.tema); } catch (e) {}
-  });
+  // Textos que aparecen al entrar en pantalla (funciona aunque falle el 3D)
+  (function () {
+    const els = document.querySelectorAll('.revela');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('visible')); return; }
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    }), { threshold: 0.08 });
+    els.forEach(e => obs.observe(e));
+  })();
+</script>
 
-  // Aparición suave al entrar en pantalla
-  const obs = new IntersectionObserver((entradas) => {
-    entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.aparece').forEach(el => obs.observe(el));
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const secciones = [...document.querySelectorAll('.sec')];
+const raiz = document.documentElement;
+
+// ---------- Índice lateral y color de acento por sección ----------
+const indice = document.getElementById('indice');
+secciones.forEach(s => {
+  const a = document.createElement('a');
+  a.href = '#' + s.id; a.innerHTML = '<span>' + s.dataset.nombre + '</span>';
+  a.title = s.dataset.nombre; indice.appendChild(a);
+});
+const puntosIndice = [...indice.children];
+let activa = -1;
+function marcarActiva(i) {
+  if (i === activa) return;
+  activa = i;
+  raiz.style.setProperty('--acento', secciones[i].dataset.acento);
+  puntosIndice.forEach((a, k) => a.classList.toggle('activo', k === i));
+}
+
+// ---------- Capturas que se inclinan con el mouse ----------
+if (!reducir && matchMedia('(hover: hover)').matches) {
+  document.querySelectorAll('.captura').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
+  });
+}
+
+// ---------- Escena ----------
+const canvas = document.getElementById('escena');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
+} catch (e) {
+  document.body.classList.add('sin-3d');
+}
+
+if (renderer) iniciar();
+
+function iniciar() {
+const movil = innerWidth < 760;
+const N = movil ? 4200 : 9000;
+const pr = Math.min(devicePixelRatio || 1, movil ? 1.6 : 1.75);
+renderer.setPixelRatio(pr);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+camera.position.set(0, 0, 9);
+
+// Aleatorio con semilla: las figuras salen iguales en cada visita
+let semilla = 20251205;
+const rnd = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+const col = new THREE.Color();
+function nuevaForma(ext, giro) { return { pos: new Float32Array(N * 3), col: new Float32Array(N * 3), ext, giro }; }
+function poner(f, i, x, y, z, hex, brillo = 1) {
+  f.pos[i * 3] = x; f.pos[i * 3 + 1] = y; f.pos[i * 3 + 2] = z;
+  col.set(hex).multiplyScalar(brillo * (0.8 + rnd() * 0.4));
+  f.col[i * 3] = col.r; f.col[i * 3 + 1] = col.g; f.col[i * 3 + 2] = col.b;
+}
+function rotar(f, rx, ry, rz) {
+  const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz)), v = new THREE.Vector3();
+  for (let i = 0; i < N; i++) { v.fromArray(f.pos, i * 3).applyMatrix4(m); v.toArray(f.pos, i * 3); }
+  return f;
+}
+// Mezcla el orden de los puntos para que cada transición sea un remolino
+function barajar(f) {
+  for (let i = N - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    for (let k = 0; k < 3; k++) {
+      let t = f.pos[i * 3 + k]; f.pos[i * 3 + k] = f.pos[j * 3 + k]; f.pos[j * 3 + k] = t;
+      t = f.col[i * 3 + k]; f.col[i * 3 + k] = f.col[j * 3 + k]; f.col[j * 3 + k] = t;
+    }
+  }
+  return f;
+}
+
+// 0. Esfera (inicio)
+function esfera() {
+  const f = nuevaForma(2.1, 0.12);
+  for (let i = 0; i < N; i++) {
+    const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), th = i * 2.399963;
+    const R = i % 7 === 0 ? 2 * Math.cbrt(rnd()) * 0.92 : 2 * (1 + (rnd() - 0.5) * 0.03);
+    const mezcla = (y + 1) / 2;
+    poner(f, i, Math.cos(th) * r * R, y * R, Math.sin(th) * r * R, mezcla > 0.5 ? '#f3d28c' : '#e0b25a', i % 7 === 0 ? 0.6 : 1);
+  }
+  return f;
+}
+// 1. Código QR (Apolo)
+function qr() {
+  const f = nuevaForma(1.95, 0), n = 25, lado = 3.6, s = lado / n, activas = [];
+  const enBuscador = (x, y) => [[0, 0], [n - 7, 0], [0, n - 7]].find(([a, b]) => x >= a && x < a + 7 && y >= b && y < b + 7);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const b = enBuscador(x, y);
+    let on, oro = false;
+    if (b) { const dx = x - b[0], dy = y - b[1]; on = dx === 0 || dy === 0 || dx === 6 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4); oro = true; }
+    else if (x === 6 || y === 6) on = (x + y) % 2 === 0;
+    else if ((x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9)) on = false;
+    else on = rnd() < 0.48;
+    if (on) activas.push([x, y, oro]);
+  }
+  for (let i = 0; i < N; i++) {
+    const [x, y, oro] = activas[Math.floor(rnd() * activas.length)];
+    poner(f, i, (x + rnd()) * s - lado / 2, lado / 2 - (y + rnd()) * s, (rnd() - 0.5) * 0.16, oro ? '#f0c56a' : '#f4efe4', oro ? 1.05 : 0.85);
+  }
+  return rotar(f, 0.12, -0.38, 0.04);
+}
+// 2. Poste de barbería (Tauros)
+function poste() {
+  const f = nuevaForma(2.1, 0.7), h = 3.8, r = 0.66;
+  for (let i = 0; i < N; i++) {
+    if (i % 11 === 0) { // tapas metálicas
+      const arriba = rnd() < 0.5, a = rnd() * Math.PI * 2, rr = 0.85 * Math.sqrt(rnd());
+      poner(f, i, Math.cos(a) * rr, (arriba ? 1 : -1) * (h / 2 + 0.12 + rnd() * 0.18), Math.sin(a) * rr, '#e0b25a');
+      continue;
+    }
+    const a = rnd() * Math.PI * 2, y = (rnd() - 0.5) * h;
+    const t = ((a / (Math.PI * 2)) * 2 + y * 0.42) % 1, franja = (t + 1) % 1;
+    const c = franja < 0.33 ? '#ff3b4a' : franja < 0.66 ? '#f6f2ea' : '#3f6dff';
+    poner(f, i, Math.cos(a) * r, y, Math.sin(a) * r, c, c === '#f6f2ea' ? 0.75 : 1);
+  }
+  return rotar(f, 0, 0, 0.18);
+}
+// 3. Onda sísmica (Sismos)
+function sismo() {
+  const f = nuevaForma(2.7, 0);
+  for (let i = 0; i < N; i++) {
+    const x = (rnd() - 0.5) * 5.4, z = (rnd() - 0.5) * 3.6;
+    const d = Math.hypot(x - 0.5, z + 0.2);
+    const y = 0.62 * Math.sin(d * 5.2) * Math.exp(-d * 0.62) + (rnd() - 0.5) * 0.03;
+    const c = y > 0.2 ? '#ff4d2e' : y > 0.02 ? '#ff9a3d' : y > -0.15 ? '#c9874a' : '#3b4f8f';
+    poner(f, i, x, y, z, c, y > 0.2 ? 1.1 : 0.9);
+  }
+  return rotar(f, 0.55, -0.3, 0);
+}
+// 4. Globo con capitales (Ahorcado)
+function globo() {
+  const f = nuevaForma(2.0, 0.22), R = 1.9;
+  const capitales = Array.from({ length: 32 }, () => [(-4 + rnd() * 16) * Math.PI / 180, (-79 + rnd() * 13) * Math.PI / 180]);
+  for (let i = 0; i < N; i++) {
+    let lat, lon, c = '#5b8cff', b = 0.9, rr = R;
+    const u = rnd();
+    if (u < 0.36) { lon = Math.floor(rnd() * 14) / 14 * Math.PI * 2; lat = (rnd() - 0.5) * Math.PI; }
+    else if (u < 0.7) { lat = (Math.floor(rnd() * 7) - 3) * (Math.PI / 9); lon = rnd() * Math.PI * 2; }
+    else if (u < 0.86) { lat = Math.asin(rnd() * 2 - 1); lon = rnd() * Math.PI * 2; b = 0.45; c = '#8fb0ff'; }
+    else { const k = capitales[Math.floor(rnd() * 32)]; lat = k[0] + (rnd() - 0.5) * 0.05; lon = k[1] + (rnd() - 0.5) * 0.05; c = '#ffd27a'; b = 1.25; rr = R * 1.02; }
+    poner(f, i, rr * Math.cos(lat) * Math.sin(lon), rr * Math.sin(lat), rr * Math.cos(lat) * Math.cos(lon), c, b);
+  }
+  return rotar(f, 0.2, 0, -0.12);
+}
+// 5. Gorra (CAPS)
+function gorra() {
+  const f = nuevaForma(2.0, 0.42), E = [1.0, 0.82, 1.08], S = 1.5;
+  for (let i = 0; i < N; i++) {
+    const u = rnd();
+    let x, y, z, c = '#7b6cff', b = 0.9;
+    if (u < 0.58) { // corona
+      const th = Math.acos(rnd()), fi = rnd() * Math.PI * 2;
+      x = Math.sin(th) * Math.cos(fi) * E[0]; y = Math.cos(th) * E[1]; z = Math.sin(th) * Math.sin(fi) * E[2];
+      c = '#8a7dff';
+    } else if (u < 0.68) { // costuras doradas de 6 paneles
+      const fi = Math.floor(rnd() * 6) / 6 * Math.PI * 2 + Math.PI / 6, th = rnd() * Math.PI / 2;
+      x = Math.sin(th) * Math.cos(fi) * E[0] * 1.01; y = Math.cos(th) * E[1] * 1.01; z = Math.sin(th) * Math.sin(fi) * E[2] * 1.01;
+      c = '#f0c56a'; b = 1.15;
+    } else if (u < 0.73) { // banda
+      const fi = rnd() * Math.PI * 2; x = Math.cos(fi) * E[0]; y = 0.02; z = Math.sin(fi) * E[2]; c = '#f0c56a';
+    } else { // visera
+      const xv = (rnd() * 2 - 1) * 0.98, base = E[2] * Math.sqrt(1 - xv * xv);
+      const fuera = base + 0.95 * Math.pow(1 - xv * xv, 0.7);
+      x = xv; z = base * 0.92 + (fuera - base * 0.92) * rnd(); y = 0.02 - 0.16 * xv * xv + (rnd() - 0.5) * 0.03;
+      c = '#c3bbff'; b = 0.8;
+    }
+    poner(f, i, x * S, y * S - 0.45, z * S - 0.35, c, b);
+  }
+  return rotar(f, 0.32, 0, 0);
+}
+// 6. Galaxia (habilidades)
+function galaxia() {
+  const f = nuevaForma(2.5, 0.16);
+  for (let i = 0; i < N; i++) {
+    const brazo = i % 3, r = Math.pow(rnd(), 0.65) * 2.5;
+    const a = brazo * (Math.PI * 2 / 3) + r * 1.7 + (rnd() - 0.5) * (0.5 - r * 0.08);
+    const y = (rnd() - 0.5) * 0.3 * (1 - r / 2.6);
+    const c = r < 0.5 ? '#fff1c9' : r < 1.3 ? '#4fd1c5' : '#5b7cff';
+    poner(f, i, Math.cos(a) * r, y, Math.sin(a) * r, c, r < 0.5 ? 1.2 : 0.9);
+  }
+  return rotar(f, 0.95, 0, 0.2);
+}
+// 7. Nombre (contacto), muestreado de un texto dibujado en un lienzo
+function nombre() {
+  const f = nuevaForma(2.7, 0), W = 1000, H = 260, lz = document.createElement('canvas');
+  lz.width = W; lz.height = H;
+  const c = lz.getContext('2d');
+  c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  let tam = 210; c.font = `800 ${tam}px Syne, "Arial Black", sans-serif`;
+  const ancho = c.measureText('HENRY').width; if (ancho > W * 0.94) { tam = Math.floor(tam * W * 0.94 / ancho); c.font = `800 ${tam}px Syne, "Arial Black", sans-serif`; }
+  c.fillText('HENRY', W / 2, H / 2 + 6);
+  const datos = c.getImageData(0, 0, W, H).data, pix = [];
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (datos[(y * W + x) * 4 + 3] > 128) pix.push(x, y);
+  const total = pix.length / 2;
+  for (let i = 0; i < N; i++) {
+    const k = Math.floor(rnd() * total) * 2, x = pix[k] + rnd() * 2, y = pix[k + 1] + rnd() * 2;
+    const t = x / W;
+    poner(f, i, (t - 0.5) * 5.4, -(y / H - 0.5) * 1.4, (rnd() - 0.5) * 0.3, t < 0.5 ? '#e0b25a' : '#f6e2b0', 1);
+  }
+  return f;
+}
+
+// Nube inicial de la que salen las partículas
+function nube() {
+  const f = nuevaForma(6, 0);
+  for (let i = 0; i < N; i++) {
+    const a = rnd() * Math.PI * 2, b = Math.acos(rnd() * 2 - 1), r = 5 + rnd() * 5;
+    poner(f, i, r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a) - 4, '#e0b25a', 0.3);
+  }
+  return f;
+}
+
+const fuenteLista = Promise.race([document.fonts.load('800 210px Syne'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
+
+// ---------- Partículas ----------
+const geo = new THREE.BufferGeometry();
+const posicion = new Float32Array(N * 3), color = new Float32Array(N * 3);
+geo.setAttribute('position', new THREE.BufferAttribute(posicion, 3).setUsage(THREE.DynamicDrawUsage));
+geo.setAttribute('aColor', new THREE.BufferAttribute(color, 3).setUsage(THREE.DynamicDrawUsage));
+const material = new THREE.ShaderMaterial({
+  uniforms: { uSize: { value: (movil ? 30 : 26) * pr } },
+  vertexShader: `
+    attribute vec3 aColor; uniform float uSize; varying vec3 vColor; varying float vProf;
+    void main() {
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = uSize / -mv.z;
+      vColor = aColor; vProf = smoothstep(12.0, 6.0, -mv.z);
+    }`,
+  fragmentShader: `
+    varying vec3 vColor; varying float vProf;
+    void main() {
+      float d = length(gl_PointCoord - 0.5);
+      float a = smoothstep(0.5, 0.05, d);
+      gl_FragColor = vec4(vColor, a * (0.35 + 0.55 * vProf));
+    }`,
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+});
+const puntos = new THREE.Points(geo, material);
+puntos.frustumCulled = false;
+const grupo = new THREE.Group(); grupo.add(puntos); scene.add(grupo);
+
+// Dirección de dispersión de cada punto durante la transición
+const disp = new Float32Array(N * 3);
+for (let i = 0; i < N; i++) {
+  const a = rnd() * Math.PI * 2, b = Math.acos(rnd() * 2 - 1), m = 0.6 + rnd() * 1.4;
+  disp[i * 3] = Math.sin(b) * Math.cos(a) * m; disp[i * 3 + 1] = Math.cos(b) * m; disp[i * 3 + 2] = Math.sin(b) * Math.sin(a) * m;
+}
+
+let formas = null, inicio = null;
+fuenteLista.then(() => {
+  formas = [esfera(), qr(), poste(), sismo(), globo(), gorra(), galaxia(), nombre()].map(barajar);
+  inicio = barajar(nube());
+  t0 = performance.now();
+  medir();
+  requestAnimationFrame(cuadro);
+});
+
+// ---------- Tamaño y posiciones ----------
+let medioAlto = 1, medioAncho = 1, centros = [];
+function ajustar() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  medioAlto = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+  medioAncho = medioAlto * camera.aspect;
+  medir();
+}
+function medir() {
+  centros = secciones.map(s => { const r = s.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
+}
+addEventListener('resize', ajustar); ajustar();
+new ResizeObserver(medir).observe(document.querySelector('main'));
+
+// Dónde va la figura en cada sección: del lado contrario al texto
+function lugar(i) {
+  const s = secciones[i], f = formas[i], estrecho = innerWidth < 760;
+  if (estrecho) return { x: 0, y: medioAlto * 0.42, s: Math.min(1, (medioAncho * 0.86) / f.ext, (medioAlto * 0.4) / f.ext) };
+  const lado = s.dataset.lado;
+  if (lado === 'centro') return { x: 0, y: medioAlto * 0.3, s: Math.min(1, (medioAncho * 0.78) / f.ext) };
+  const signo = lado === 'izq' ? 1 : -1;
+  return { x: signo * medioAncho * 0.48, y: 0, s: Math.min(1.05, (medioAncho * 0.42) / f.ext, (medioAlto * 0.78) / f.ext) };
+}
+
+// Etapa según el scroll: 0 = inicio, 1 = Apolo, … con pausa en cada sección
+function etapaScroll() {
+  const v = scrollY + innerHeight / 2;
+  if (v <= centros[0]) return 0;
+  for (let i = 0; i < centros.length - 1; i++) {
+    if (v <= centros[i + 1]) return i + (v - centros[i]) / (centros[i + 1] - centros[i]);
+  }
+  return centros.length - 1;
+}
+
+// ---------- Mouse ----------
+const raton = { x: 0, y: 0, mx: 0, my: 0, activo: false };
+if (!reducir) {
+  addEventListener('pointermove', e => {
+    raton.x = (e.clientX / innerWidth) * 2 - 1; raton.y = -(e.clientY / innerHeight) * 2 + 1; raton.activo = true;
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { raton.activo = false; });
+}
+
+// ---------- Animación ----------
+const suave = t => t * t * (3 - 2 * t);
+let etapa = 0, t0 = 0, previo = performance.now();
+const pos = { x: 0, y: 0, s: 1 };
+let primeraVez = true;
+
+function cuadro(ahora) {
+  const dt = Math.min(0.05, (ahora - previo) / 1000); previo = ahora;
+  const tiempo = reducir ? 0 : ahora / 1000;
+
+  const meta = etapaScroll();
+  etapa = reducir || primeraVez ? meta : etapa + (meta - etapa) * Math.min(1, dt * 5);
+  const i = Math.min(formas.length - 1, Math.floor(etapa));
+  const j = Math.min(formas.length - 1, i + 1);
+  let t = etapa - i;
+  t = suave(Math.min(1, Math.max(0, (t - 0.2) / 0.6))); // la figura se queda quieta mientras lees
+  if (reducir) t = t < 0.5 ? 0 : 1;
+  marcarActiva(Math.round(etapa));
+
+  // Posición y escala del grupo
+  const la = lugar(i), lb = lugar(j);
+  const meta2 = { x: la.x + (lb.x - la.x) * t, y: la.y + (lb.y - la.y) * t, s: la.s + (lb.s - la.s) * t };
+  const k = primeraVez || reducir ? 1 : Math.min(1, dt * 6);
+  pos.x += (meta2.x - pos.x) * k; pos.y += (meta2.y - pos.y) * k; pos.s += (meta2.s - pos.s) * k;
+  grupo.position.set(pos.x, pos.y, 0); grupo.scale.setScalar(pos.s);
+  primeraVez = false;
+
+  // Inclinación con el mouse
+  raton.mx += ((raton.activo ? raton.x : 0) - raton.mx) * Math.min(1, dt * 3);
+  raton.my += ((raton.activo ? raton.y : 0) - raton.my) * Math.min(1, dt * 3);
+  grupo.rotation.y = raton.mx * 0.35; grupo.rotation.x = -raton.my * 0.2;
+
+  // Punto del mouse en las coordenadas de la figura
+  const lx = (raton.mx * medioAncho - pos.x) / pos.s, ly = (raton.my * medioAlto - pos.y) / pos.s;
+  const radio = 0.95, radio2 = radio * radio, empuje = raton.activo ? 0.75 : 0;
+
+  const A = formas[i], B = formas[j];
+  const angA = A.giro ? tiempo * A.giro : Math.sin(tiempo * 0.5) * 0.22;
+  const angB = B.giro ? tiempo * B.giro : Math.sin(tiempo * 0.5) * 0.22;
+  const ca = Math.cos(angA), sa = Math.sin(angA), cb = Math.cos(angB), sb = Math.sin(angB);
+  const remolino = reducir ? 0 : Math.sin(Math.PI * t) * 1.1;
+  const intro = reducir ? 1 : Math.min(1, (ahora - t0) / 2200);
+  const ei = 1 - Math.pow(1 - intro, 3);
+  const P = A.pos, Q = B.pos, CA = A.col, CB = B.col, I = inicio.pos;
+  const ondula = reducir ? 0 : 0.018;
+
+  for (let n = 0; n < N; n++) {
+    const o = n * 3;
+    const ax = P[o] * ca + P[o + 2] * sa, az = -P[o] * sa + P[o + 2] * ca;
+    const bx = Q[o] * cb + Q[o + 2] * sb, bz = -Q[o] * sb + Q[o + 2] * cb;
+    let x = ax + (bx - ax) * t + disp[o] * remolino;
+    let y = P[o + 1] + (Q[o + 1] - P[o + 1]) * t + disp[o + 1] * remolino + Math.sin(tiempo * 1.6 + n) * ondula;
+    let z = az + (bz - az) * t + disp[o + 2] * remolino;
+    if (empuje) {
+      const dx = x - lx, dy = y - ly, d2 = dx * dx + dy * dy;
+      if (d2 < radio2) {
+        const d = Math.sqrt(d2) + 1e-4, fz = (1 - d / radio); const f = fz * fz * empuje;
+        x += dx / d * f; y += dy / d * f; z += f * 0.6;
+      }
+    }
+    if (ei < 1) { x = I[o] + (x - I[o]) * ei; y = I[o + 1] + (y - I[o + 1]) * ei; z = I[o + 2] + (z - I[o + 2]) * ei; }
+    posicion[o] = x; posicion[o + 1] = y; posicion[o + 2] = z;
+    color[o] = CA[o] + (CB[o] - CA[o]) * t;
+    color[o + 1] = CA[o + 1] + (CB[o + 1] - CA[o + 1]) * t;
+    color[o + 2] = CA[o + 2] + (CB[o + 2] - CA[o + 2]) * t;
+  }
+  geo.attributes.position.needsUpdate = true;
+  geo.attributes.aColor.needsUpdate = true;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(cuadro);
+}
+}
 </script>
 </body>
 </html>
