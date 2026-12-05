@@ -105,7 +105,9 @@
   .contacto-lead { margin: -4px auto 0; }
   button.boton { font: inherit; color: var(--texto); background: none; cursor: pointer; }
   .correo-texto { margin-top: 16px; font-size: 14px; color: var(--suave); letter-spacing: .3px; }
-  .correo-texto.copiado { color: var(--acento); }
+  .correo-texto .copiado { color: var(--acento); }
+  .correo-texto a { color: var(--texto); text-decoration: none; border-bottom: 1px solid var(--acento); }
+  .correo-texto a:hover { color: var(--acento); }
   .datos { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 54px; padding-top: 24px; border-top: 1px solid var(--borde); }
   .datos b { display: block; font: 800 36px/1.1 "Syne", sans-serif; }
   .datos span { color: var(--suave); font-size: 14px; }
@@ -454,7 +456,7 @@
         <a class="boton" href="https://www.linkedin.com/in/henry-rodr%C3%ADguez-95492b268/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="boton" href="https://github.com/H1RodriguezQ" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-      <p class="correo-texto" id="correo-texto">quinterohenry1580 [arroba] gmail.com</p>
+      <p class="correo-texto"><span id="correo-texto">quinterohenry1580 [arroba] gmail.com</span> · <a id="correo-gmail" href="#contacto" target="_blank" rel="noopener">abrir en Gmail ↗</a></p>
       <footer>
         <span>© 2026 Henry Rodríguez Quintero</span>
         <span>Hecho a mano con Three.js</span>
@@ -468,7 +470,10 @@
   (function () {
     const b = document.getElementById('correo-boton'), copiar = document.getElementById('correo-copiar'), texto = document.getElementById('correo-texto');
     const correo = b.dataset.u + '@' + b.dataset.d;
-    b.href = 'mailto:' + correo + '?subject=' + encodeURIComponent('Hola Henry, vi tu portafolio');
+    const asunto = encodeURIComponent('Hola Henry, vi tu portafolio');
+    b.href = 'mailto:' + correo + '?subject=' + asunto;
+    // Si el computador no tiene app de correo, este abre el mensaje en Gmail web
+    document.getElementById('correo-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(correo) + '&su=' + asunto;
     texto.textContent = correo;
     copiar.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(correo); }
