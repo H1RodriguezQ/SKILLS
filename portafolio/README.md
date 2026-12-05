@@ -26,7 +26,7 @@ Un portafolio en 3D donde miles de partículas cambian de forma según el proyec
 ## ✦ Mira cómo se transforma
 
 <div align="center">
-<img src="docs/demo.webp" alt="Recorrido del sitio: al hacer scroll las partículas pasan de esfera a código QR, poste de barbería, onda sísmica, globo, gorra, burbuja de chat, cinco galaxias y el nombre HENRY" width="100%">
+<img src="docs/demo.webp" alt="Recorrido del sitio: al hacer scroll las partículas pasan de esfera a código QR, poste de barbería, onda sísmica, mapamundi, gorra, burbuja de chat, cinco galaxias y el nombre HENRY" width="100%">
 </div>
 
 Mueve el mouse y las partículas se apartan. Baja con el scroll y se deshacen en un remolino para formar la figura del siguiente proyecto. Cada sección cambia también el color del sitio.
@@ -41,7 +41,7 @@ Mueve el mouse y las partículas se apartan. Baja con el scroll y se deshacen en
     <td align="center" width="25%"><img src="docs/formas/sismos.webp" alt="Onda sísmica naranja"><br><b>Onda sísmica</b><br><sub>Riesgo sísmico</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/formas/ahorcado.webp" alt="Globo terráqueo con puntos dorados"><br><b>Globo con capitales</b><br><sub>El Ahorcado</sub></td>
+    <td align="center"><img src="docs/formas/ahorcado.webp" alt="Mapamundi de partículas con Colombia en amarillo, azul y rojo"><br><b>Mapamundi con Colombia</b><br><sub>El Ahorcado</sub></td>
     <td align="center"><img src="docs/formas/caps.webp" alt="Gorra de seis paneles"><br><b>Gorra</b><br><sub>CAPS Store</sub></td>
     <td align="center"><img src="docs/formas/klipsale.webp" alt="Burbuja de chat con un check verde"><br><b>Pedido confirmado</b><br><sub>Klipsale</sub></td>
     <td align="center"><img src="docs/formas/contacto.webp" alt="La palabra HENRY hecha de partículas"><br><b>HENRY</b><br><sub>Contacto</sub></td>

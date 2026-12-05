@@ -681,20 +681,48 @@ function sismo() {
   f.up = new THREE.Vector3(0, 1, 0).applyEuler(new THREE.Euler(0.55, -0.3, 0)).toArray();
   return f;
 }
-// 4. Globo con capitales (Ahorcado)
+// 4. Mapamundi con Colombia en los colores de su bandera (Ahorcado)
+// Máscaras de tierra hechas con world-atlas (datos de Natural Earth, dominio público)
+const MUNDO = { W: 240, H: 120, lon0: -180, lat1: 90, paso: 1.5, b64: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADofwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj/n////2MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/++f///x8AACABgGkAAOABAAAAAAAAAAAAAAAAWPw//v///wMAAD8AAAAAAAA4AAAAAAAAAAAAAAAHAMAB/P///w8AAAwAAAAAAAgwAAAAAAAAAAAAAAC8cxgDAP7//wcAAAAAAIAHAMD/DwD0AAAAAAAAAOACAAAAAPz//wcAAAAAAGAAAPz/AQAAAAAAAAAAAOA/Y7UDAPD/vwEAAAAAABjAwP//9z9AAAAA/P////////////////////////////////////9/APj/A0/8X4PkB9j//wAAAPA/AADj/v///////wc9/P///////////////////wcAnBMAAgAAAAAAAAAAyP///////////////////wFAOABAAQAAAAAAAAAA5////////////////////8GBBwAAAAAAAAAAAAAAAOD//////8sCH8AfAAwAwL////////////////9/APz//////wNxDIAPAAAI8M////////////////8fAPjf/////wHwAwAOAAAA+M///////////////+ADAPAB+P///wHwMwAAAAAA+A////////////9/YhgAAIAC4P///wPgfwAAAAAQABf///////////8fAB4AACAAAP///x/ofwAAAAAwYMb///////////8PAB8AAAQAgP7////5/wEAAABMwOD///////////8DAA8AAAAAAPz////5/wcAAADs8P////////////8/AAcAAAAAAPj////7/wMAAADi+f////////////+/AAEAAAAAAPj/////jwAAAAAw/v////////////+/gAAAAAAAAOD/////Gw4AAACA//////////////8fAAAAAAAAAOD/////HxAAAACA//////////////8fAAAAAAAAAOD/////PwAAAACA//9P/vj///////8PAAAAAAAAAOD/////EwAAAACA//wHfPz////////HAAAAAAAAAOD/////AQAAAAD8g/EH8Pj////////gAAAAAAAAAOD///9/AAAAAAD8Aebn+fH//////z8AAAAAAAAAAOD///9/AAAAAAD8AGD+//H//////xpgAAAAAAAAAMD///8/AAAAAAD8AMT8//H/////fzggAAAAAAAAAID///8fAAAAAAAQdADs//v//////zE4AAAAAAAAAID///8fAAAAAACwfwBD/////////zA/AAAAAAAAAAD+//8HAAAAAAD4fwAA/////////0AHAAAAAAAAAAD8//8DAAAAAAD8/2OA/////////4EAAAAAAAAAAADo//8DAAAAAAD+/+///////////wEAAAAAAAAAAAD4/xkCAAAAAAD+//////z//////wEAAAAAAAAAAADYfwACAAAAAID///8///n//////wAAAAAAAAAAAACgfwAGAAAAAMD///9//8H//////wAAAAAAAAAAAAAgfwAAAAAAAMD///9//jPg////fwAAAAAAAAAAAAAAfgAAAAAAAOD//////H/A////PwEAAAAAAAAAAAAAfAAIAAAAAOD//////f/A/+//BwAAAAAAAAAAAAAAfDBwAAAAAOD/////+X8A/sN/AAAAAAAAAAAAAAAA+DgAAwAAAOD/////+T8A/oA/AwAAAAAAAAAAAAAA4B8AAAAAAOD/////8x8AfoB/AAMAAAAAAAAAAAAAgPwAAAAAAOD/////8wcAPgD+AAEAAAAAAAAAAAAAAPgBAAAAAOD/////7wEAHAD+AQEAAAAAAAAAAAAAAMAAAAAAAOD/////PwAAHAD8AQAAAAAAAAAAAAAAAICAAgAAAOD/////HwMAGADgAQ4AAAAAAAAAAAAAAADBfgAAAID//////wMAOABAAAAAAAAAAAAAAAAAAADy/wAAAID//////wEAKAAEAAwAAAAAAAAAAAAAAADw/wEAAAD//////wEAYAAIAAgAAAAAAAAAAAAAAADw/x8AAAB88P///wAAAIAZ4AAAAAAAAAAAAAAAAADg/z8AAAAAwP///wAAAAAbMAAAAAAAAAAAAAAAAADw/z8AAAAAgP//PwAAAAAWfCAAAAAAAAAAAAAAAAD4/z8AAAAAwP//HwAAAAAMficAAAAAAAAAAAAAAAD8//8BAAAAwP//DwAAAAAYPiAFAAAAAAAAAAAAAAD8//8DAAAAwP//BwAAAAA8vgEZAAAAAAAAAAAAAAD8//8/AAAAgP//BwAAAABwMBL+AAAAAAAAAAAAAAD8////AAAAAP//BwAAAABgAADwAQAAAAAAAAAAAAD4////AQAAAP//AwAAAADAAADiAwAAAAAAAAAAAAD4////AQAAAP7/AwAAAAAAHATwBgAAAAAAAAAAAADw////AAAAAP7/AwAAAAAAAAQADAAAAAAAAAAAAADw//9/AAAAAP7/BwAAAAAAAIAAAAAAAAAAAAAAAADg//9/AAAAAP7/BwAAAAAAAICHAAAAAAAAAAAAAADg//8/AAAAAP//BwEAAAAAANDHAAAAAAAAAAAAAADA//8/AAAAAP//hwMAAAAAAPjHAQAAAAAAAAAAAAAA//8/AAAAAP//4QEAAAAAAP7fAQAAAAAAAAAAAAAA/v8/AAAAAP//4AEAAAAAAP7/AwAAAAAAAAAAAAAA/v8fAAAAAP5/wEAAAAAAgP//BwAAAAAAAAAAAAAA/v8fAAAAAP7/4AAAAAAA4P//D0AAAAAAAAAAAAAA/v8DAAAAAPz/4AAAAAAA8P//HwAAAAAAAAAAAAAA/v8AAAAAAPx/YAAAAAAA8P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA+P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA8P//PwAAAAAAAAAAAAAA/38AAAAAAPgfAAAAAAAA4P//PwAAAAAAAAAAAAAA/z8AAAAAAPAPAAAAAAAA4P//PwAAAAAAAAAAAAAA/x8AAAAAAPAHAAAAAAAA4B/+PwAAAAAAAAAAAAAA/w8AAAAAAPABAAAAAAAA4AP0HwAAAAAAAAAAAAAA/wMAAAAAAAAAAAAAAAAAAADwDwAIAAAAAAAAAACA/wMAAAAAAAAAAAAAAAAAAADgDwAQAAAAAAAAAACA/wEAAAAAAAAAAAAAAAAAAADAAgBwAAAAAAAAAACAfwAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAACAHwAAAAAAAAAAAAAAAAAAAAAABwAQAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAABgAMAAAAAAAAAACADwAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAACABwAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAAADADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAD0AAPD/Htw/AAAAAAAAAAAAAAAAGAAAAAAAAAAA8P9/4P//////AwAAAAAAAAAAAAAAPwAAAAAAAADA/f8/+P///////wcAAAAAAAAAAAAAewAAAAAK//////8///////////8AAAAAAAAACAAA+AAAAMD///////////////////8BAAAAAEAo8P//fwAAAMD//////////////////z8AAAAA////////HwAAAP///////////////////w8AAICB//////8fAAAA/P///////////////////x8AAAj///////8MBMAD/////////////////////x8AAADw//////8fgPAD8P///////////////////wMAAAD+////////DwDw/////////////////////w8AwIP/////////f/7///////////////////////8AAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' };
+const COLOMBIA = { W: 63, H: 85, lon0: -79.2, lat1: 12.6, paso: 0.2, b64: 'AAAAAAAAAAAAAAAAeAAAAAAAAAA+AAAAAAAAAB8AAAAAAADwAQAAAAAAAHwAAAAAAACYHwAAAAAAAPwHAAAAAABg/wEAAAAAAPx/AAAAAAAA/z8AAAAAAID/DwAAAAAAwP8HAAAAAADg/wMAAAAAAPD/AQAAAAAA+H8AAAAAAAD/HwAAAAAAwP9/AAAAAADw/z8AAAAAAPz/PwAAAAAg//8fAAAAALD//x8AAAAA8P//DwAAAAD4//8HAAAAAP7//wMAAADA////AQAAAOD///8BAAAA8P///wEAAADw/////wMAAPj/////AQAA+P////8BAAD8/////wEAAP7//////wcA////////AYD///////8AwP//////fwDg//////8fAPD//////w8A+P//////BwD4//////8DAP7//////wEA////////AID//////38AAP//////fwDA//////8/APD//////z8A+P//////HwD+//////8HAP///////wHA////////AfT///////8B/////////4H///////+/wP///////4v4//////8BQPj//////wAA+P////9/ACD4/////z8AAPD//////wAA4P////9fAADg/////wMAAMD5////AQAAAPj///8AAAAA0P//fwAAAADA//8/AAAAAID//38AAAAAwP//PwAAAADg//8fAAAAAMD//x8AAAAAgP//DwAAAADA//8HAAAAAMD//wMAAAAAwP//AAAAAADg/38AAAAAAOAjPwAAAAAAAAAeAAAAAAAAAAwAAAAAAAAAAwAAAAAAAIABAAAAAAAA4AAAAAAAAAB4AAAAAAAAADwAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAA==' };
+function celdas(m) {
+  const bin = atob(m.b64), out = [];
+  for (let k = 0; k < m.W * m.H; k++) if ((bin.charCodeAt(k >> 3) >> (k & 7)) & 1) out.push(k);
+  m.bin = bin; return out;
+}
+function enMascara(m, lon, lat) {
+  const i = Math.floor((lon - m.lon0) / m.paso), j = Math.floor((m.lat1 - lat) / m.paso);
+  if (i < 0 || j < 0 || i >= m.W || j >= m.H) return false;
+  const k = j * m.W + i; return ((m.bin.charCodeAt(k >> 3) >> (k & 7)) & 1) === 1;
+}
 function globo() {
-  const f = nuevaForma(2.0, 0.22), R = 1.9;
-  const capitales = Array.from({ length: 32 }, () => [(-4 + rnd() * 16) * Math.PI / 180, (-79 + rnd() * 13) * Math.PI / 180]);
+  const f = nuevaForma(2.0, 0), R = 1.9, tierra = celdas(MUNDO), co = celdas(COLOMBIA);
+  const giroLon = 74 * Math.PI / 180; // Colombia de frente
+  const xyz = (lon, lat, r) => {
+    const l = lon * Math.PI / 180 + giroLon, p = lat * Math.PI / 180;
+    return [r * Math.cos(p) * Math.sin(l), r * Math.sin(p), r * Math.cos(p) * Math.cos(l)];
+  };
   for (let i = 0; i < N; i++) {
-    let lat, lon, c = '#5b8cff', b = 0.9, rr = R;
     const u = rnd();
-    if (u < 0.36) { lon = Math.floor(rnd() * 14) / 14 * Math.PI * 2; lat = (rnd() - 0.5) * Math.PI; }
-    else if (u < 0.7) { lat = (Math.floor(rnd() * 7) - 3) * (Math.PI / 9); lon = rnd() * Math.PI * 2; }
-    else if (u < 0.86) { lat = Math.asin(rnd() * 2 - 1); lon = rnd() * Math.PI * 2; b = 0.45; c = '#8fb0ff'; }
-    else { const k = capitales[Math.floor(rnd() * 32)]; lat = k[0] + (rnd() - 0.5) * 0.05; lon = k[1] + (rnd() - 0.5) * 0.05; c = '#ffd27a'; b = 1.25; rr = R * 1.02; }
-    poner(f, i, rr * Math.cos(lat) * Math.sin(lon), rr * Math.sin(lat), rr * Math.cos(lat) * Math.cos(lon), c, b);
+    let lon, lat, r = R, c, b;
+    if (u < 0.24) { // Colombia: amarillo arriba, azul y rojo abajo, como la bandera
+      const k = co[Math.floor(rnd() * co.length)];
+      lon = COLOMBIA.lon0 + (k % COLOMBIA.W + rnd()) * COLOMBIA.paso; lat = COLOMBIA.lat1 - (Math.floor(k / COLOMBIA.W) + rnd()) * COLOMBIA.paso;
+      c = lat > 4.15 ? '#ffd21f' : lat > -0.05 ? '#2f6bff' : '#ff2b3b'; b = 1.25; r = R * 1.025;
+    } else if (u < 0.9) { // continentes
+      do {
+        const k = tierra[Math.floor(rnd() * tierra.length)];
+        lon = MUNDO.lon0 + (k % MUNDO.W + rnd()) * MUNDO.paso; lat = MUNDO.lat1 - (Math.floor(k / MUNDO.W) + rnd()) * MUNDO.paso;
+      } while (enMascara(COLOMBIA, lon, lat) || lat < -58 || rnd() > Math.cos(lat * Math.PI / 180)); // reparte según el área real; sin Antártida
+      c = '#c3d3ff'; b = 1.15;
+    } else { // océano tenue para que se vea la esfera
+      lat = Math.asin(rnd() * 2 - 1) * 180 / Math.PI; lon = rnd() * 360 - 180;
+      c = '#2a46a8'; b = 0.22;
+    }
+    const [x, y, z] = xyz(lon, lat, r);
+    poner(f, i, x, y, z, c, z < 0 ? b * 0.12 : b); // la cara de atrás casi no se ve: se lee como un globo sólido
   }
-  return rotar(f, 0.2, 0, -0.12);
+  return rotar(f, 0.12, 0, 0);
 }
 // 5. Gorra (CAPS)
 function gorra() {
