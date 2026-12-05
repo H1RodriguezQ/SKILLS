@@ -1,6 +1,6 @@
 # Portafolio
 
-- **Repo:** por ahora dentro de SKILLS en la carpeta `portafolio/` (2026-12-05). Cuando Henry cree el repo `portafolio`, moverlo allá. GitHub no deja crear repos desde sesiones en la nube.
+- **Repo:** https://github.com/H1RodriguezQ/portafolio (creado 2026-12-05 por Henry con `gh repo create` desde su PC). Queda una copia vieja en SKILLS/portafolio/ hasta publicar; luego se borra. Chat dedicado: sesión "Portafolio de Henry".
 - **Tipo:** sitio personal estático (HTML/CSS/JS), para hoja de vida y postulaciones
 - **Tecnologías:** HTML, CSS, JavaScript; Three.js 0.160 + GSAP 3.12.5 ScrollTrigger (página 3D)
 - **Estado:** hecho y probado en navegador (sin errores, sin scroll horizontal en celular); falta publicar en Vercel
