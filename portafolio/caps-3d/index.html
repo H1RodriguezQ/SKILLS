@@ -79,7 +79,7 @@
 
 <header>
   <a class="marca" href="#">CAPS</a>
-  <a class="volver" href="../">← Portafolio</a>
+  <a class="volver" href="../index.html">← Portafolio</a>
 </header>
 
 <main>
@@ -124,7 +124,7 @@
       <h2>Classic Six</h2>
       <div class="precio">$89.900</div>
       <a class="boton" href="https://github.com/H1RodriguezQ/TiendasGorras" target="_blank" rel="noopener">Ver la tienda ↗</a>
-      <a class="boton sec" href="../">Portafolio</a>
+      <a class="boton sec" href="../index.html">Portafolio</a>
     </div>
   </section>
 </main>
@@ -238,7 +238,7 @@ sombra.rotation.x = -Math.PI / 2; sombra.position.y = -1.05; scene.add(sombra);
 function ajustar() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h;
-  camera.position.z = w < 760 ? 9.5 : 7; // en celular un poco más lejos
+  camera.position.z = w < 760 ? 12 : 7; // en celular un poco más lejos
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', ajustar); ajustar();
@@ -278,7 +278,7 @@ const estados = {
 };
 function aplicar(e) {
   pivote.position.x = movil() ? 0 : e.x;
-  pivote.position.y = movil() ? e.y + 0.75 : e.y;
+  pivote.position.y = movil() ? e.y + 1.05 : e.y;
   pivote.rotation.x = e.rx; pivote.rotation.y = e.ry; pivote.scale.setScalar(e.s);
 }
 const actual = { ...estados.p1 };
