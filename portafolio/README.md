@@ -146,6 +146,7 @@ También funciona con **GitHub Pages**: *Settings → Pages → Deploy from a br
 **¿Construimos algo juntos?**
 
 [![GitHub](https://img.shields.io/badge/GitHub-H1RodriguezQ-07080d?style=for-the-badge&logo=github&logoColor=e0b25a)](https://github.com/H1RodriguezQ)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Henry_Rodríguez-07080d?style=for-the-badge&logo=linkedin&logoColor=e0b25a)](https://www.linkedin.com/in/henry-rodr%C3%ADguez-95492b268/)
 
 <sub>Hecho a mano con Three.js · Bucaramanga, 2026</sub>
 

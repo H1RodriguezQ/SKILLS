@@ -11,6 +11,7 @@ Todo lo que ves aquí está publicado y documentado.
 
 [![Portafolio](https://img.shields.io/badge/Mi_portafolio_3D-e0b25a?style=for-the-badge&logo=threedotjs&logoColor=07080d)](https://h1rodriguezq.github.io/portafolio/)
 [![Correo](https://img.shields.io/badge/quinterohenry1580@gmail.com-07080d?style=for-the-badge&logo=gmail&logoColor=e0b25a)](mailto:quinterohenry1580@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-07080d?style=for-the-badge&logo=linkedin&logoColor=e0b25a)](https://www.linkedin.com/in/henry-rodr%C3%ADguez-95492b268/)
 
 </div>
 
@@ -77,6 +78,6 @@ Todo lo que ves aquí está publicado y documentado.
 
 **Disponible para prácticas y primer empleo.** ¿Construimos algo juntos?
 
-[✉ quinterohenry1580@gmail.com](mailto:quinterohenry1580@gmail.com) · [Portafolio](https://h1rodriguezq.github.io/portafolio/)
+[✉ quinterohenry1580@gmail.com](mailto:quinterohenry1580@gmail.com) · [LinkedIn](https://www.linkedin.com/in/henry-rodr%C3%ADguez-95492b268/) · [Portafolio](https://h1rodriguezq.github.io/portafolio/)
 
 </div>
