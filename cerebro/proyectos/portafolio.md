@@ -19,3 +19,5 @@
 - 2026-12-05 Celular: la figura arriba y el texto en tarjetas con desenfoque. Movimiento reducido: sin intro, sin giro, sin remolino ni mouse (cambio directo de figura). Sin WebGL: fondo con degradado y el contenido se lee igual.
 - 2026-12-05 Capturas pasadas a WebP 960 px (de ~350 KB a ~80 KB). Probado en Playwright: 1366 px y 390 px, sin errores, sin scroll horizontal, ~60 fps.
 
+- 2026-12-05 Henry dijo que en local "no se veía nada". Causa probable: los textos empiezan invisibles (animación de aparición) y dependían del JavaScript. Arreglo: se ocultan solo si `<html>` tiene la clase `js` + seguro de 2 s. Abrir con doble clic en `index.html` (file://) también funciona (probado).
+- 2026-12-05 README rehecho con banner, recorrido animado (`docs/demo.webp`, WebP animado de 2,9 MB: el GIF pesaba 19 MB), galería de las 8 figuras, tabla de proyectos, diagrama mermaid y pasos de local/Vercel. Las imágenes se generan con Playwright (video del recorrido → ffmpeg libwebp, 640 px, 12 fps, calidad 40).

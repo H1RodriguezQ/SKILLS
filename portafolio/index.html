@@ -11,6 +11,7 @@
 <meta property="og:description" content="Apps, sitios web y datos. Un portafolio en 3D hecho a mano con Three.js.">
 <meta property="og:image" content="img/apolo-invitacion.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%23e0b25a'%3EH%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -140,8 +141,8 @@
   footer { margin-top: 70px; color: var(--suave); font-size: 14px; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; }
 
   /* Aparición al entrar en pantalla */
-  .revela > * { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-  .revela.visible > * { opacity: 1; transform: none; }
+  .js .revela > * { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .revela.visible > * { opacity: 1; transform: none; }
   .revela.visible > *:nth-child(2) { transition-delay: .08s; }
   .revela.visible > *:nth-child(3) { transition-delay: .16s; }
   .revela.visible > *:nth-child(4) { transition-delay: .24s; }
@@ -170,7 +171,7 @@
   @media (prefers-reduced-motion: reduce) {
     :root { transition: none; }
     html { scroll-behavior: auto; }
-    .revela > * { opacity: 1; transform: none; transition: none; }
+    .js .revela > * { opacity: 1; transform: none; transition: none; }
     .desliza i { animation: none; }
     .captura, .boton, .mini a { transition: none; }
   }
@@ -332,6 +333,8 @@
       if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
     }), { threshold: 0.08 });
     els.forEach(e => obs.observe(e));
+    // Seguro: si algo falla, a los 2 s todo queda visible
+    setTimeout(() => els.forEach(e => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('visible'); }), 2000);
   })();
 </script>
 
