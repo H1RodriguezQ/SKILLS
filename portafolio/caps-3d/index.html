@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPS Store · Experiencia 3D</title>
+<meta name="description" content="La gorra de CAPS Store en 3D: gira, cambia de color y muestra sus detalles al hacer scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+  :root { --fondo: #0d0f16; --texto: #f3efe6; --suave: #a3a8b5; --acento: #d4a94f; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--fondo); color: var(--texto); }
+  body { font: 400 17px/1.6 "Space Grotesk", system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  #escena { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+  .fondo-luz {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(60vmax 60vmax at 50% 45%, var(--luz, #2b3150) 0%, transparent 60%), var(--fondo);
+    transition: background .6s;
+  }
+
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+    padding: 18px clamp(16px, 4vw, 40px); font-size: 14px;
+  }
+  header .marca { font: 400 22px "Anton", sans-serif; letter-spacing: 3px; text-decoration: none; }
+  header a.volver { text-decoration: none; color: var(--suave); border: 1px solid #ffffff22; padding: 8px 14px; border-radius: 999px; backdrop-filter: blur(8px); }
+  header a.volver:hover { color: var(--texto); border-color: var(--acento); }
+
+  main { position: relative; z-index: 2; pointer-events: none; }
+  .paso { min-height: 100vh; display: flex; align-items: center; padding: 0 clamp(16px, 6vw, 90px); }
+  .paso.der { justify-content: flex-end; }
+  .paso.centro { justify-content: center; align-items: flex-end; padding-bottom: 12vh; text-align: center; }
+  .texto { max-width: 420px; pointer-events: auto; }
+  .num { font: 400 13px "JetBrains Mono", monospace; color: var(--acento); letter-spacing: 2px; }
+  h1 { font: 400 clamp(64px, 14vw, 190px)/.9 "Anton", sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+  h2 { font: 400 clamp(40px, 6vw, 72px)/1 "Anton", sans-serif; text-transform: uppercase; letter-spacing: 1px; margin: 10px 0 14px; }
+  p { color: var(--suave); }
+  .bajar { margin-top: 26px; font: 400 13px "JetBrains Mono", monospace; color: var(--suave); letter-spacing: 2px; }
+  .bajar::after { content: " ↓"; display: inline-block; animation: rebote 1.6s infinite; }
+  @keyframes rebote { 50% { transform: translateY(5px); } }
+
+  .colores { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+  .colores button {
+    width: 46px; height: 46px; border-radius: 50%; border: 2px solid #ffffff33; cursor: pointer;
+    background: var(--c); transition: transform .2s, border-color .2s;
+  }
+  .colores button[aria-pressed="true"] { border-color: var(--texto); transform: scale(1.12); }
+  .colores button:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+  .nombre-color { margin-top: 12px; font: 400 14px "JetBrains Mono", monospace; color: var(--texto); }
+
+  .precio { font: 400 54px "Anton", sans-serif; color: var(--texto); margin: 8px 0 18px; }
+  .boton {
+    display: inline-flex; gap: 10px; align-items: center; padding: 15px 26px; border-radius: 999px;
+    background: var(--acento); color: #15110a; font-weight: 600; text-decoration: none; transition: transform .2s;
+  }
+  .boton:hover { transform: translateY(-2px); }
+  .boton.sec { background: transparent; color: var(--texto); border: 1px solid #ffffff33; margin-left: 8px; }
+
+  .progreso { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--acento); width: 0; z-index: 6; }
+  .cargando { position: fixed; inset: 0; display: grid; place-items: center; z-index: 4; font: 400 13px "JetBrains Mono", monospace; color: var(--suave); letter-spacing: 2px; }
+
+  /* En celular el texto va abajo y la gorra arriba */
+  @media (max-width: 760px) {
+    .paso, .paso.der { align-items: flex-end; justify-content: flex-start; padding-bottom: 12vh; }
+    .texto { background: linear-gradient(transparent, #0d0f16dd 30%); padding-top: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bajar::after { animation: none; } }
+</style>
+</head>
+<body>
+<div class="fondo-luz" id="luz"></div>
+<canvas id="escena" aria-label="Gorra de CAPS Store en 3D" role="img"></canvas>
+<div class="cargando" id="cargando">CARGANDO 3D…</div>
+<div class="progreso" id="progreso"></div>
+
+<header>
+  <a class="marca" href="#">CAPS</a>
+  <a class="volver" href="../">← Portafolio</a>
+</header>
+
+<main>
+  <section class="paso" id="p1">
+    <div class="texto">
+      <span class="num">CAPS STORE · DROP 01</span>
+      <h1>Classic<br>Six</h1>
+      <p>La gorra en 360°. Baja para verla por dentro, por arriba y en todos sus colores.</p>
+      <div class="bajar">BAJA</div>
+    </div>
+  </section>
+
+  <section class="paso der" id="p2">
+    <div class="texto">
+      <span class="num">01 / CORONA</span>
+      <h2>Seis paneles</h2>
+      <p>Corona estructurada de seis paneles con costuras reforzadas y ojales de ventilación bordados.</p>
+    </div>
+  </section>
+
+  <section class="paso" id="p3">
+    <div class="texto">
+      <span class="num">02 / VISERA</span>
+      <h2>Curva de fábrica</h2>
+      <p>Visera precurvada que mantiene su forma. Lista para usar desde el primer día.</p>
+    </div>
+  </section>
+
+  <section class="paso der" id="p4">
+    <div class="texto">
+      <span class="num">03 / COLOR</span>
+      <h2>Elige el tuyo</h2>
+      <p>Cuatro colores, el mismo ajuste.</p>
+      <div class="colores" id="colores" role="group" aria-label="Color de la gorra"></div>
+      <div class="nombre-color" id="nombre-color"></div>
+    </div>
+  </section>
+
+  <section class="paso centro" id="p5">
+    <div class="texto">
+      <span class="num">04 / TUYA</span>
+      <h2>Classic Six</h2>
+      <div class="precio">$89.900</div>
+      <a class="boton" href="https://github.com/H1RodriguezQ/TiendasGorras" target="_blank" rel="noopener">Ver la tienda ↗</a>
+      <a class="boton sec" href="../">Portafolio</a>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const COLORES = [
+  { nombre: 'Negro carbón', hex: '#1d1f24', luz: '#2b3150', visera: '#141519' },
+  { nombre: 'Azul marino', hex: '#1f3a6e', luz: '#1d3b7a', visera: '#162a52' },
+  { nombre: 'Arena', hex: '#c9b48a', luz: '#6b5a33', visera: '#a8946c' },
+  { nombre: 'Rojo vino', hex: '#7a1f2b', luz: '#5c1a26', visera: '#5e1720' },
+];
+const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Escena ----------
+const canvas = document.getElementById('escena');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+camera.position.set(0, 0.6, 7);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x20232e, 1.1));
+const luzClave = new THREE.DirectionalLight(0xffffff, 2.4); luzClave.position.set(3, 4, 5); scene.add(luzClave);
+const luzBorde = new THREE.DirectionalLight(0xffd9a0, 1.6); luzBorde.position.set(-4, 2, -3); scene.add(luzBorde);
+
+// ---------- Gorra (hecha con formas, sin modelos externos) ----------
+const gorra = new THREE.Group();
+const telaMat = new THREE.MeshStandardMaterial({ color: COLORES[0].hex, roughness: 0.85, side: THREE.DoubleSide });
+const viseraMat = new THREE.MeshStandardMaterial({ color: COLORES[0].visera, roughness: 0.8, side: THREE.DoubleSide });
+const costuraMat = new THREE.MeshStandardMaterial({ color: 0xd4a94f, roughness: 0.6 });
+const interiorMat = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.95, side: THREE.BackSide });
+
+const R = 1, ESC = new THREE.Vector3(1, 0.82, 1.08);
+// Corona: media esfera achatada
+const coronaGeo = new THREE.SphereGeometry(R, 96, 48, 0, Math.PI * 2, 0, Math.PI / 2);
+const corona = new THREE.Mesh(coronaGeo, telaMat); corona.scale.copy(ESC); gorra.add(corona);
+const interior = new THREE.Mesh(coronaGeo, interiorMat); interior.scale.copy(ESC).multiplyScalar(0.985); gorra.add(interior);
+
+// Costuras de los 6 paneles (curvas sobre la corona)
+for (let k = 0; k < 6; k++) {
+  const fi = (k / 6) * Math.PI * 2 + Math.PI / 6;
+  const pts = [];
+  for (let i = 0; i <= 40; i++) {
+    const t = (i / 40) * (Math.PI / 2);
+    pts.push(new THREE.Vector3(Math.sin(t) * Math.cos(fi) * ESC.x, Math.cos(t) * ESC.y, Math.sin(t) * Math.sin(fi) * ESC.z).multiplyScalar(1.004));
+  }
+  gorra.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.007, 6), costuraMat));
+  // Ojal de ventilación en la mitad de cada panel
+  const fo = fi + Math.PI / 6, to = 0.62;
+  const pos = new THREE.Vector3(Math.sin(to) * Math.cos(fo) * ESC.x, Math.cos(to) * ESC.y, Math.sin(to) * Math.sin(fo) * ESC.z);
+  const ojal = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.009, 8, 20), costuraMat);
+  ojal.position.copy(pos.multiplyScalar(1.006)); ojal.lookAt(pos.clone().multiplyScalar(2)); gorra.add(ojal);
+}
+
+// Botón superior
+const boton = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 16), telaMat);
+boton.scale.set(1, 0.45, 1); boton.position.y = ESC.y + 0.01; gorra.add(boton);
+
+// Banda inferior
+const banda = new THREE.Mesh(new THREE.TorusGeometry(1, 0.018, 8, 96), costuraMat);
+banda.rotation.x = Math.PI / 2; banda.scale.set(ESC.x, ESC.z, 1); banda.position.y = 0.02; gorra.add(banda);
+
+// Visera: forma de media luna, extruida y curvada
+const forma = new THREE.Shape();
+const ancho = 1.02, largo = 0.95;
+forma.moveTo(-ancho, 0);
+forma.bezierCurveTo(-ancho, largo * 0.9, ancho, largo * 0.9, ancho, 0);
+forma.bezierCurveTo(ancho * 0.6, 0.22, -ancho * 0.6, 0.22, -ancho, 0);
+const viseraGeo = new THREE.ExtrudeGeometry(forma, { depth: 0.035, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 3, curveSegments: 48 });
+viseraGeo.rotateX(Math.PI / 2);
+const p = viseraGeo.attributes.position;
+for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setY(i, p.getY(i) - 0.2 * x * x); } // curva lateral
+viseraGeo.computeVertexNormals();
+const visera = new THREE.Mesh(viseraGeo, viseraMat);
+visera.position.set(0, 0.07, 0.7); visera.rotation.x = 0.04; gorra.add(visera);
+// Costura del borde de la visera
+const bordePts = forma.getPoints(80).map(v => new THREE.Vector3(v.x * 0.93, 0.014 - 0.2 * (v.x * 0.93) ** 2, v.y * 0.93));
+const borde = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bordePts, true), 160, 0.006, 6), costuraMat);
+borde.position.copy(visera.position); borde.rotation.copy(visera.rotation); gorra.add(borde);
+
+// Logo bordado al frente (textura dibujada en un canvas)
+const lienzo = document.createElement('canvas'); lienzo.width = 512; lienzo.height = 256;
+const c = lienzo.getContext('2d');
+c.fillStyle = '#d4a94f'; c.font = '700 150px Impact, Anton, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+c.fillText('CAPS', 256, 136);
+const logoTex = new THREE.CanvasTexture(lienzo); logoTex.colorSpace = THREE.SRGBColorSpace;
+const logoGeo = new THREE.SphereGeometry(1.003, 48, 24, Math.PI / 2 - 0.42, 0.84, 0.72, 0.42);
+const logo = new THREE.Mesh(logoGeo, new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, roughness: 0.5 }));
+logo.scale.copy(ESC); gorra.add(logo); // phi = π/2 apunta al frente (+Z), donde está la visera
+
+gorra.position.y = -0.35;
+const pivote = new THREE.Group(); pivote.add(gorra); scene.add(pivote);
+
+// Sombra suave en el piso
+const sombraLienzo = document.createElement('canvas'); sombraLienzo.width = sombraLienzo.height = 128;
+const sc = sombraLienzo.getContext('2d'); const g = sc.createRadialGradient(64, 64, 0, 64, 64, 64);
+g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); sc.fillStyle = g; sc.fillRect(0, 0, 128, 128);
+const sombra = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sombraLienzo), transparent: true, depthWrite: false }));
+sombra.rotation.x = -Math.PI / 2; sombra.position.y = -1.05; scene.add(sombra);
+
+// ---------- Tamaño ----------
+function ajustar() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.position.z = w < 760 ? 9.5 : 7; // en celular un poco más lejos
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', ajustar); ajustar();
+
+// ---------- Color ----------
+const contColores = document.getElementById('colores');
+const nombreColor = document.getElementById('nombre-color');
+let colorActual = 0;
+function ponerColor(i, animar = true) {
+  colorActual = i;
+  const col = COLORES[i];
+  const dur = animar && !reducir ? 0.6 : 0;
+  gsap.to(telaMat.color, { ...new THREE.Color(col.hex), duration: dur });
+  gsap.to(viseraMat.color, { ...new THREE.Color(col.visera), duration: dur });
+  document.getElementById('luz').style.setProperty('--luz', col.luz);
+  nombreColor.textContent = col.nombre;
+  contColores.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+}
+COLORES.forEach((col, i) => {
+  const b = document.createElement('button');
+  b.style.setProperty('--c', col.hex); b.setAttribute('aria-label', col.nombre);
+  b.addEventListener('click', () => ponerColor(i));
+  contColores.appendChild(b);
+});
+ponerColor(0, false);
+
+// ---------- Recorrido con scroll ----------
+gsap.registerPlugin(ScrollTrigger);
+const movil = () => window.innerWidth < 760;
+// Posición de la gorra por paso: x lateral (opuesta al texto), giros, escala
+const estados = {
+  p1: { x: 1.2, y: 0.0, rx: 0.18, ry: -0.6, s: 1.15 },
+  p2: { x: -1.25, y: -0.05, rx: 0.95, ry: 0.4, s: 1.05 },   // vista desde arriba: los 6 paneles
+  p3: { x: 1.3, y: 0.05, rx: 0.32, ry: 1.05, s: 1.15 }, // tres cuartos: la curva de la visera
+  p4: { x: -1.2, y: 0.0, rx: 0.2, ry: -0.35, s: 1.1 },
+  p5: { x: 0, y: 1.05, rx: 0.22, ry: Math.PI * 2 - 0.5, s: 0.72 },
+};
+function aplicar(e) {
+  pivote.position.x = movil() ? 0 : e.x;
+  pivote.position.y = movil() ? e.y + 0.75 : e.y;
+  pivote.rotation.x = e.rx; pivote.rotation.y = e.ry; pivote.scale.setScalar(e.s);
+}
+const actual = { ...estados.p1 };
+aplicar(actual);
+
+if (!reducir) {
+  const tl = gsap.timeline({
+    defaults: { ease: 'power1.inOut' },
+    scrollTrigger: { trigger: 'main', start: 'top top', end: 'bottom bottom', scrub: 1,
+      onUpdate: s => { document.getElementById('progreso').style.width = (s.progress * 100) + '%'; } },
+    onUpdate: () => aplicar(actual),
+  });
+  ['p2', 'p3', 'p4', 'p5'].forEach(k => tl.to(actual, { ...estados[k], duration: 1 }));
+  // Los textos entran suaves
+  gsap.utils.toArray('.texto').forEach(t => gsap.from(t, { opacity: 0, y: 40, duration: 0.8, scrollTrigger: { trigger: t, start: 'top 80%' } }));
+  // El color cambia solo mientras se cruza el paso 4
+  ScrollTrigger.create({ trigger: '#p4', start: 'top center', end: 'bottom center',
+    onUpdate: s => { const i = Math.min(COLORES.length - 1, Math.floor(s.progress * COLORES.length)); if (i !== colorActual) ponerColor(i); } });
+}
+
+// ---------- Animación ----------
+const reloj = new THREE.Clock();
+function cuadro() {
+  const t = reloj.getElapsedTime();
+  if (!reducir) gorra.position.y = -0.35 + Math.sin(t * 1.2) * 0.04; // flota suave
+  renderer.render(scene, camera);
+  requestAnimationFrame(cuadro);
+}
+cuadro();
+document.getElementById('cargando').remove();
+</script>
+</body>
+</html>

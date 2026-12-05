@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henry Rodríguez Quintero · Ingeniero de Software</title>
+<meta name="description" content="Portafolio de Henry Rodríguez Quintero, Ingeniero de Software (UDES, Bucaramanga). Apps móviles con Flutter y Firebase, sitios web y ciencia de datos.">
+<meta property="og:title" content="Henry Rodríguez Quintero · Ingeniero de Software">
+<meta property="og:description" content="Apps, sitios web y datos. Todos los proyectos publicados y documentados.">
+<meta property="og:image" content="img/apolo-invitacion.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #0c0f17;
+    --fondo-2: #131826;
+    --tarjeta: #171d2c;
+    --borde: #262e42;
+    --texto: #e9e6df;
+    --suave: #9aa0ad;
+    --oro: #d4a94f;
+    --oro-2: #f0cf86;
+    --azul: #4f7cff;
+    --radio: 18px;
+    --ancho: 1120px;
+  }
+  :root[data-tema="claro"] {
+    --fondo: #f6f3ec;
+    --fondo-2: #efeadf;
+    --tarjeta: #ffffff;
+    --borde: #e0d9c8;
+    --texto: #1b1e27;
+    --suave: #5d6270;
+    --oro: #a8761b;
+    --oro-2: #8a5f12;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--fondo);
+    color: var(--texto);
+    font: 400 17px/1.6 "Space Grotesk", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .contenedor { width: min(var(--ancho), 100% - 32px); margin-inline: auto; }
+
+  /* Barra */
+  header.barra {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--fondo) 78%, transparent);
+    border-bottom: 1px solid var(--borde);
+  }
+  .barra .contenedor { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .logo { font: 600 18px "Fraunces", serif; text-decoration: none; letter-spacing: .2px; }
+  .logo span { color: var(--oro); }
+  nav { display: flex; gap: 22px; align-items: center; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--suave); transition: color .2s; }
+  nav a:hover { color: var(--texto); }
+  .tema { background: none; border: 1px solid var(--borde); color: var(--texto); border-radius: 999px; width: 36px; height: 36px; cursor: pointer; font-size: 16px; }
+  @media (max-width: 640px) { nav a.ocultable { display: none; } }
+
+  /* Hero */
+  .hero { position: relative; padding: clamp(72px, 12vw, 140px) 0 80px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--oro) 26%, transparent), transparent 62%);
+    filter: blur(10px); pointer-events: none;
+  }
+  .etiqueta { display: inline-flex; gap: 8px; align-items: center; font: 400 13px "JetBrains Mono", monospace; color: var(--oro); letter-spacing: .5px; text-transform: uppercase; }
+  .etiqueta::before { content: ""; width: 28px; height: 1px; background: var(--oro); }
+  h1 {
+    font: 400 clamp(44px, 8vw, 96px)/1 "Fraunces", serif; letter-spacing: -1.5px;
+    margin: 22px 0 26px; max-width: 14ch;
+  }
+  h1 em { font-style: italic; color: var(--oro-2); }
+  .hero p.lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--suave); max-width: 56ch; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .boton {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px;
+    text-decoration: none; font-weight: 500; border: 1px solid var(--borde); transition: transform .2s, background .2s, border-color .2s;
+  }
+  .boton:hover { transform: translateY(-2px); border-color: var(--oro); }
+  .boton.principal { background: var(--oro); color: #14100a; border-color: var(--oro); }
+  .boton.principal:hover { background: var(--oro-2); }
+  .datos { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--borde); }
+  .datos b { display: block; font: 400 34px "Fraunces", serif; color: var(--texto); }
+  .datos span { color: var(--suave); font-size: 14px; }
+
+  /* Secciones */
+  section { padding: 90px 0; }
+  .titulo-seccion { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
+  h2 { font: 400 clamp(32px, 5vw, 52px)/1.05 "Fraunces", serif; letter-spacing: -.8px; }
+  h2 em { font-style: italic; color: var(--oro-2); }
+  .titulo-seccion p { color: var(--suave); max-width: 40ch; }
+
+  /* Proyecto destacado */
+  .destacado {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; border: 1px solid var(--borde);
+    border-radius: var(--radio); overflow: hidden; background: var(--tarjeta); margin-bottom: 24px;
+  }
+  .destacado .media { position: relative; background: var(--fondo-2); min-height: 340px; overflow: hidden; }
+  .destacado .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s; }
+  .destacado:hover .media img { transform: scale(1.03); }
+  .destacado .media .movil {
+    position: absolute; right: 6%; bottom: -12%; width: 34%; border-radius: 14px; border: 6px solid #0b0d12;
+    box-shadow: 0 30px 60px -20px #000c; object-fit: cover; height: auto; inset: auto 6% -10% auto;
+  }
+  .destacado .info { padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 16px; }
+  .destacado h3 { font: 400 34px/1.1 "Fraunces", serif; }
+  .pill { align-self: flex-start; display: inline-block; font: 400 12px "JetBrains Mono", monospace; color: var(--oro); border: 1px solid color-mix(in srgb, var(--oro) 40%, transparent); padding: 4px 10px; border-radius: 999px; }
+  .info p { color: var(--suave); }
+  ul.puntos { padding-left: 18px; color: var(--suave); display: grid; gap: 6px; }
+  ul.puntos li::marker { color: var(--oro); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+  .tags span { font-size: 13px; padding: 5px 11px; border-radius: 8px; background: var(--fondo-2); border: 1px solid var(--borde); }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; }
+  .enlaces a { color: var(--texto); text-decoration: none; border-bottom: 1px solid var(--oro); padding-bottom: 2px; }
+  .enlaces a:hover { color: var(--oro-2); }
+
+  /* Rejilla */
+  .rejilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 760px) { .rejilla { grid-template-columns: 1fr; } }
+  .tarjeta {
+    border: 1px solid var(--borde); border-radius: var(--radio); background: var(--tarjeta);
+    overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s;
+  }
+  .tarjeta:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--oro) 55%, var(--borde)); }
+  .tarjeta .media { aspect-ratio: 16/10; background: var(--fondo-2); overflow: hidden; position: relative; }
+  .tarjeta .media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .tarjeta .cuerpo { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .tarjeta h3 { font: 400 25px/1.15 "Fraunces", serif; }
+  .tarjeta p { color: var(--suave); font-size: 16px; }
+
+  /* Portadas generadas (sin captura) */
+  .portada { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+  .portada.sismo { background: radial-gradient(circle at 30% 40%, #3a1d14, #12131c 70%); }
+  .portada.sismo svg { width: 92%; }
+  .portada.caps { background: radial-gradient(circle at 50% 35%, #2a2f45, #0d0f16 70%); }
+  .portada.caps b { font: 600 clamp(38px, 6vw, 56px) "Fraunces", serif; letter-spacing: 6px; color: #f3efe6; }
+  .portada.caps small { position: absolute; bottom: 18px; font: 400 12px "JetBrains Mono", monospace; color: var(--oro-2); letter-spacing: 2px; }
+  .portada.codigo { background: #0e121c; font: 400 13px/1.7 "JetBrains Mono", monospace; color: #8b93a7; padding: 22px; place-items: start; }
+  .portada.codigo i { color: var(--oro-2); font-style: normal; }
+  .portada.codigo u { color: #7fb4ff; text-decoration: none; }
+  .nuevo { position: absolute; top: 14px; left: 14px; background: var(--oro); color: #14100a; font: 600 11px "JetBrains Mono", monospace; padding: 4px 9px; border-radius: 6px; letter-spacing: 1px; }
+
+  /* Habilidades */
+  .habilidades { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--borde); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
+  .habilidades div { background: var(--tarjeta); padding: 28px; }
+  .habilidades h4 { font: 400 13px "JetBrains Mono", monospace; color: var(--oro); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .habilidades p { color: var(--texto); }
+
+  /* Contacto */
+  .contacto { text-align: center; padding: 120px 0; border-top: 1px solid var(--borde); }
+  .contacto h2 { max-width: 16ch; margin: 18px auto 26px; }
+  .contacto .acciones { justify-content: center; }
+  footer { padding: 30px 0 40px; color: var(--suave); font-size: 14px; border-top: 1px solid var(--borde); }
+  footer .contenedor { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* Aparición al hacer scroll */
+  .aparece { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .aparece.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .destacado { grid-template-columns: 1fr; }
+    .destacado .media { min-height: 240px; aspect-ratio: 16/10; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .aparece { opacity: 1; transform: none; transition: none; }
+    .tarjeta, .boton, .destacado .media img { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="logo" href="#">Henry <span>R.</span></a>
+    <nav>
+      <a href="#proyectos">Proyectos</a>
+      <a class="ocultable" href="#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+      <button class="tema" id="tema" aria-label="Cambiar entre tema claro y oscuro">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="contenedor">
+      <span class="etiqueta">Ingeniero de Software · Bucaramanga, Colombia</span>
+      <h1>Construyo apps que la gente <em>de verdad</em> usa.</h1>
+      <p class="lead">Soy Henry Rodríguez Quintero, de la Universidad de Santander (UDES). Hago apps móviles con Flutter y Firebase, sitios web y análisis de datos con aprendizaje automático. Todo lo que ves aquí está publicado y documentado.</p>
+      <div class="acciones">
+        <a class="boton principal" href="#proyectos">Ver proyectos ↓</a>
+        <a class="boton" href="https://github.com/H1RodriguezQ" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="datos">
+        <div><b>7</b><span>proyectos publicados</span></div>
+        <div><b>3</b><span>sitios en producción</span></div>
+        <div><b>51</b><span>pruebas automáticas en Apolo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="contenedor">
+      <div class="titulo-seccion aparece">
+        <h2>Proyectos <em>destacados</em></h2>
+        <p>De la idea a producción: diseño, código, pruebas y despliegue.</p>
+      </div>
+
+      <article class="destacado aparece">
+        <div class="media">
+          <img src="img/apolo.jpg" alt="Pantalla de inicio de sesión de Apolo UDES" loading="lazy">
+          <img class="movil" src="img/apolo-invitacion.jpg" alt="Invitación con código QR en el celular" loading="lazy">
+        </div>
+        <div class="info">
+          <span class="pill">Proyecto de grado</span>
+          <h3>Apolo UDES</h3>
+          <p>Control de acceso con código QR para las ceremonias de grado de la Universidad de Santander.</p>
+          <ul class="puntos">
+            <li>El graduando registra a sus invitados y cada uno recibe un QR de un solo uso por correo.</li>
+            <li>Los operadores escanean en la entrada con tablets; las transacciones de Firestore evitan dobles ingresos.</li>
+            <li>Reglas de seguridad probadas, pruebas de carga, análisis STRIDE e integración continua.</li>
+          </ul>
+          <div class="tags"><span>Flutter</span><span>Firebase</span><span>Firestore</span><span>Apps Script</span><span>CI</span></div>
+          <div class="enlaces">
+            <a href="https://apolo-udes.web.app" target="_blank" rel="noopener">Sitio ↗</a>
+            <a href="https://github.com/H1RodriguezQ/Apolo_Udes" target="_blank" rel="noopener">Código ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="destacado aparece">
+        <div class="media"><img src="img/tauros.jpg" alt="Página de Tauros Barbería con los barberos disponibles" loading="lazy"></div>
+        <div class="info">
+          <span class="pill">Aplicación web</span>
+          <h3>Tauros Barbería</h3>
+          <p>Agendamiento de citas en línea para una barbería de Bucaramanga.</p>
+          <ul class="puntos">
+            <li>El cliente elige barbero y ve en tiempo real las horas libres.</li>
+            <li>Panel de administración para barberos, horarios, servicios y la agenda del día.</li>
+          </ul>
+          <div class="tags"><span>JavaScript</span><span>Vercel</span><span>Diseño responsive</span></div>
+          <div class="enlaces">
+            <a href="https://tauros-barberia-app.vercel.app" target="_blank" rel="noopener">Sitio ↗</a>
+            <a href="https://github.com/H1RodriguezQ/tauros-barberia-app" target="_blank" rel="noopener">Código ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="rejilla">
+        <article class="tarjeta aparece">
+          <div class="media">
+            <div class="portada sismo" aria-hidden="true">
+              <svg viewBox="0 0 400 120"><polyline fill="none" stroke="#f0cf86" stroke-width="2" points="0,60 40,60 55,58 70,62 90,60 110,60 120,40 128,92 136,18 146,104 156,30 166,84 176,50 186,66 200,60 240,60 252,52 262,70 272,60 400,60"/></svg>
+            </div>
+          </div>
+          <div class="cuerpo">
+            <h3>Riesgo sísmico de Santander</h3>
+            <p>Clasifica el riesgo sísmico de cada municipio con datos oficiales del SGC, DANE y UNGRD, y prioriza la atención con aprendizaje por refuerzo.</p>
+            <div class="tags"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>Streamlit</span></div>
+            <div class="enlaces"><a href="https://github.com/H1RodriguezQ/sismos-santander" target="_blank" rel="noopener">Código ↗</a></div>
+          </div>
+        </article>
+
+        <article class="tarjeta aparece">
+          <div class="media"><img src="img/ahorcado.jpg" alt="Juego El Ahorcado de las capitales" loading="lazy"></div>
+          <div class="cuerpo">
+            <h3>El Ahorcado de las capitales</h3>
+            <p>Juego educativo con las 32 capitales de Colombia, por regiones y niveles, con modo progresivo y tema oscuro.</p>
+            <div class="tags"><span>JavaScript</span><span>Vercel</span></div>
+            <div class="enlaces">
+              <a href="https://ahorcadocapitales.vercel.app" target="_blank" rel="noopener">Jugar ↗</a>
+              <a href="https://github.com/H1RodriguezQ/Ahorcado-capitales" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tarjeta aparece">
+          <div class="media">
+            <div class="portada caps" aria-hidden="true"><b>CAPS</b><small>EXPERIENCIA 3D</small></div>
+            <span class="nuevo">NUEVO</span>
+          </div>
+          <div class="cuerpo">
+            <h3>CAPS Store</h3>
+            <p>Tienda en línea de gorras con carrito, favoritos, filtros y checkout. Ahora con una página de producto en 3D que gira al hacer scroll.</p>
+            <div class="tags"><span>HTML</span><span>JavaScript</span><span>Three.js</span><span>GSAP</span></div>
+            <div class="enlaces">
+              <a href="caps-3d/">Ver en 3D ↗</a>
+              <a href="https://github.com/H1RodriguezQ/TiendasGorras" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tarjeta aparece">
+          <div class="media">
+            <div class="portada codigo" aria-hidden="true"><div><i>def</i> <u>newton_raphson</u>(f, df, x0):<br>&nbsp;&nbsp;x = x0<br>&nbsp;&nbsp;<i>while</i> <i>True</i>:<br>&nbsp;&nbsp;&nbsp;&nbsp;x1 = x - f(x) / df(x)<br>&nbsp;&nbsp;&nbsp;&nbsp;<i>if</i> abs(x1 - x) &lt; 0.001:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>return</i> x1<br>&nbsp;&nbsp;&nbsp;&nbsp;x = x1</div></div>
+          </div>
+          <div class="cuerpo">
+            <h3>Newton-Raphson y CRUD</h3>
+            <p>Métodos numéricos en Python con verificación en GeoGebra, y una app web para registrar estudiantes con validación y almacenamiento local.</p>
+            <div class="tags"><span>Python</span><span>JavaScript</span><span>DOM</span></div>
+            <div class="enlaces">
+              <a href="https://github.com/H1RodriguezQ/newton-raphson" target="_blank" rel="noopener">Newton ↗</a>
+              <a href="https://github.com/H1RodriguezQ/crud-estudiantes" target="_blank" rel="noopener">CRUD ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="contenedor">
+      <div class="titulo-seccion aparece"><h2>Con qué <em>trabajo</em></h2></div>
+      <div class="habilidades aparece">
+        <div><h4>Lenguajes</h4><p>Dart, JavaScript (ES6+), Python, HTML5, CSS3</p></div>
+        <div><h4>Móvil y web</h4><p>Flutter, Bootstrap 5, Three.js, GSAP, Streamlit</p></div>
+        <div><h4>Datos e IA</h4><p>scikit-learn, XGBoost, aprendizaje por refuerzo (Gymnasium), Folium</p></div>
+        <div><h4>Nube y calidad</h4><p>Firebase, Vercel, Google Apps Script, Git, GitHub Actions, pruebas automáticas</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="contenedor aparece">
+      <span class="etiqueta">Disponible para prácticas y primer empleo</span>
+      <h2>¿Construimos algo <em>juntos</em>?</h2>
+      <div class="acciones">
+        <!-- Agregar correo y LinkedIn cuando Henry los confirme -->
+        <a class="boton principal" href="https://github.com/H1RodriguezQ" target="_blank" rel="noopener">Escríbeme en GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <span>© 2026 Henry Rodríguez Quintero</span>
+    <span>Hecho a mano, publicado en Vercel</span>
+  </div>
+</footer>
+
+<script>
+  // Tema claro/oscuro (se recuerda en este navegador)
+  const raiz = document.documentElement;
+  try { const t = localStorage.getItem('tema'); if (t) raiz.dataset.tema = t; } catch (e) {}
+  document.getElementById('tema').addEventListener('click', () => {
+    raiz.dataset.tema = raiz.dataset.tema === 'claro' ? 'oscuro' : 'claro';
+    try { localStorage.setItem('tema', raiz.dataset.tema); } catch (e) {}
+  });
+
+  // Aparición suave al entrar en pantalla
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.aparece').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
