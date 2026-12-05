@@ -102,6 +102,10 @@
   .boton:hover { transform: translateY(-2px); border-color: var(--acento); }
   .boton.principal { background: var(--acento); color: #120e06; border-color: var(--acento); }
 
+  .contacto-lead { margin: -4px auto 0; }
+  button.boton { font: inherit; color: var(--texto); background: none; cursor: pointer; }
+  .correo-texto { margin-top: 16px; font-size: 14px; color: var(--suave); letter-spacing: .3px; }
+  .correo-texto.copiado { color: var(--acento); }
   .datos { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 54px; padding-top: 24px; border-top: 1px solid var(--borde); }
   .datos b { display: block; font: 800 36px/1.1 "Syne", sans-serif; }
   .datos span { color: var(--suave); font-size: 14px; }
@@ -443,10 +447,14 @@
     <div class="contenedor"><div class="panel revela">
       <span class="num">Disponible para prácticas y primer empleo</span>
       <h2>¿Construimos algo <em>juntos</em>?</h2>
+      <p class="lead contacto-lead">Escríbeme por correo o revisa todo mi código en GitHub.</p>
       <div class="acciones">
-        <!-- Agregar correo y LinkedIn cuando Henry los confirme -->
-        <a class="boton principal" href="https://github.com/H1RodriguezQ" target="_blank" rel="noopener">Escríbeme en GitHub ↗</a>
+        <a class="boton principal" id="correo-boton" href="#contacto" data-u="quinterohenry1580" data-d="gmail.com">✉ Escríbeme</a>
+        <button type="button" class="boton" id="correo-copiar">Copiar correo</button>
+        <a class="boton" href="https://github.com/H1RodriguezQ" target="_blank" rel="noopener">GitHub ↗</a>
+        <!-- LinkedIn: agregar cuando Henry pase el enlace -->
       </div>
+      <p class="correo-texto" id="correo-texto">quinterohenry1580 [arroba] gmail.com</p>
       <footer>
         <span>© 2026 Henry Rodríguez Quintero</span>
         <span>Hecho a mano con Three.js</span>
@@ -456,6 +464,20 @@
 </main>
 
 <script>
+  // Correo armado con JavaScript para que los robots de spam no lo lean del HTML
+  (function () {
+    const b = document.getElementById('correo-boton'), copiar = document.getElementById('correo-copiar'), texto = document.getElementById('correo-texto');
+    const correo = b.dataset.u + '@' + b.dataset.d;
+    b.href = 'mailto:' + correo + '?subject=' + encodeURIComponent('Hola Henry, vi tu portafolio');
+    texto.textContent = correo;
+    copiar.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(correo); }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(texto); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+      copiar.textContent = '¡Copiado!'; texto.classList.add('copiado');
+      setTimeout(() => { copiar.textContent = 'Copiar correo'; texto.classList.remove('copiado'); }, 2000);
+    });
+  })();
+
   // Textos que aparecen al entrar en pantalla (funciona aunque falle el 3D)
   (function () {
     const els = document.querySelectorAll('.revela');
@@ -887,7 +909,7 @@ function lugar(i) {
     : { x: 0, y: medioAlto * 0.3, s: Math.min(medioAncho * 0.72, medioAlto * 1.25) / f.ext };
   if (estrecho) return { x: 0, y: medioAlto * 0.42, s: Math.min(1, (medioAncho * 0.86) / f.ext, (medioAlto * 0.4) / f.ext) };
   const lado = s.dataset.lado;
-  if (lado === 'centro') return { x: 0, y: medioAlto * 0.3, s: Math.min(1, (medioAncho * 0.78) / f.ext) };
+  if (lado === 'centro') return { x: 0, y: medioAlto * 0.52, s: Math.min(0.85, (medioAncho * 0.6) / f.ext) };
   const signo = lado === 'izq' ? 1 : -1;
   return { x: signo * medioAncho * 0.48, y: 0, s: Math.min(1.05, (medioAncho * 0.42) / f.ext, (medioAlto * 0.78) / f.ext) };
 }
