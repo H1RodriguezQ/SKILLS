@@ -45,6 +45,11 @@ Henley blanca + jean Zara Flare Fit + botas texanas café + cinturón de cuero.
 - **Fórmula:** arriba liso y pegado, abajo bootcut relajado que cae sobre la bota, y la bota café como único acento. Para alguien de contraste alto: jean oscuro con camiseta blanca, o jean claro con camiseta negra.
 - En Colombia (06-dic): H&M CO no tiene el Relaxed Bootcut (solo Slim Bootcut negro, casi sin tallas). Bershka: bootcut negro $229.000, botín cowboy $399.000–$479.000.
 
+## Seth López (@seth.lopez) y Pool House New York (@poolhousenewyork) — americana vintage
+- Seth: camiseta vintage lavada (gris o negra con estampado gastado), corta hasta el cinturón y algo boxy + cinturón ancho de cuero negro con hebilla plateada (a veces con tachas) + jean oscuro. Bigote y pelo rizado despeinado.
+- Pool House "Tokyo Bootcut II": jean índigo crudo (raw, Cone Mills 15 oz, bragueta de botones), bootcut ancho que cae sobre un zapato de cuero negro brillante (mocasín o bota).
+- **Fórmula:** camiseta simple que termina en el cinturón + cinturón grueso negro con plata + índigo crudo ancho + cuero negro brillante. Copia barata en Colombia: camiseta H&M + Baggy azul oscuro H&M + mocasín fruncido y cinturón ancho Bershka.
+
 ## Otros en ShopMy (moda masculina)
 - @theguyslist: polo tejida, mocasines, lino de verano, citas (más preppy).
 - @milescreates: prendas de la semana, opciones económicas.
