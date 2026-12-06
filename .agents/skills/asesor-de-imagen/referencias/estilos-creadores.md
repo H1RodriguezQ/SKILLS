@@ -20,6 +20,17 @@ Looks reales de sus colecciones:
 ## Alejandro Urdaneta — vaquero minimalista
 Henley blanca + jean Zara Flare Fit + botas texanas café + cinturón de cuero.
 
+## What My Boyfriend Wore (shopmy.us/shop/wmbw) — clásico moderno, "verse caro gastando poco"
+- **Destacar con sutileza:** camisa de rayas marino + mocasín de ante con borlas café + cinturón y corbata café + chino arena ancho y entallado abajo + camisa de denim.
+- **Vestir barato, verse caro:** blazer de pata de gallo camel + pantalón de pinzas de tiro alto + mocasín penny negro + oxford clásica + camiseta sin mangas acanalada debajo.
+- **Una base, 15 outfits:** camisa de denim claro + chino arena ancho.
+- **Su jean ideal:** recto con algo de entalle abajo (Zara, G-Star Dakota, selvedge japonés).
+- **Fórmula:** tiro alto con pinzas, mocasín de cuero, un solo patrón (rayas o pata de gallo) y cinturón a juego con el zapato.
+
+## Otros en ShopMy (moda masculina)
+- @theguyslist: polo tejida, mocasines, lino de verano, citas (más preppy).
+- @milescreates: prendas de la semana, opciones económicas.
+
 ## Pistas de creadores parecidos (sin verificar, revisar en TikTok)
 - @hudsonstuffy: flare + botas + camiseta ajustada, aire setentero.
 - @mxxthomas: rock de los 70 + western de Nashville.
