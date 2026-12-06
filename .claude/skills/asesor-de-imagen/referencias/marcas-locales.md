@@ -15,6 +15,7 @@ Todas tienen tienda en línea. "Shopify" significa que `/products.json` da los p
 | Undergold | Medellín | undergoldapparel.com (Shopify) | camiseta $350.000, jean wide $580.000 | streetwear caro |
 | Lizantto | Colombia | Shopify | Chelsea de cuero $249.900 | hecho en Colombia |
 | Salon Mixté | Cali | salonmixte.com (Shopify) | polo navy con cremallera en liquidación $90.000; camisetas boxy $184.500–$205.000, jeans $229.500–$325.000 | independiente, estampados de teatro; envío gratis desde $400.000 |
+| Seven Seven | cadena (Grupo Pash) | sevenseven.com (Salesforce: categorías como /camisetas-para-hombre, leer con get_page_text) | camisetas $59.900–$139.900, jeans $179.900–$199.900; en dic -20 % | casi todo relaxed u oversize y lavados claros |
 | Pat Primo | cadena | patprimo.com | henley en oferta $31.960 | |
 
 Descartadas: Balbony (la tienda es de Perú), Broth3rs (revende Chevignon y Levi's), Bumerang Jeans
