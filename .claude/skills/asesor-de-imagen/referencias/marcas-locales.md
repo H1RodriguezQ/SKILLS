@@ -14,6 +14,7 @@ Todas tienen tienda en línea. "Shopify" significa que `/products.json` da los p
 | Whitman | Bogotá | whitmanstore.com.co (Shopify) | rayas $229.000, mocasín $499.000 | caro |
 | Undergold | Medellín | undergoldapparel.com (Shopify) | camiseta $350.000, jean wide $580.000 | streetwear caro |
 | Lizantto | Colombia | Shopify | Chelsea de cuero $249.900 | hecho en Colombia |
+| Salon Mixté | Cali | salonmixte.com (Shopify) | polo navy con cremallera en liquidación $90.000; camisetas boxy $184.500–$205.000, jeans $229.500–$325.000 | independiente, estampados de teatro; envío gratis desde $400.000 |
 | Pat Primo | cadena | patprimo.com | henley en oferta $31.960 | |
 
 Descartadas: Balbony (la tienda es de Perú), Broth3rs (revende Chevignon y Levi's), Bumerang Jeans
