@@ -80,6 +80,8 @@ y de la rodilla?
 4. Entrega una tabla con prenda, tienda, precio y enlace, y el total por look.
    - Si pide verlo: descarga cada `og:image` con curl (cambia `&amp;` por `&`) a
      `privado/pintas/img/` y arma `privado/pintas/pintas.html` con las fotos agrupadas por look.
+     Incrusta las fotos en base64 dentro del HTML: si no, al enviarlo con SendUserFile no se ven.
+   - Revisa la fecha límite: Temu/Shein tardan 15–25 días hábiles en diciembre.
      Mira las imágenes antes: el color de la foto puede no ser el que recomiendas (avísalo) y el
      "azul lavado" suele ser muy claro.
 5. Avisa siempre que precios, tallas y stock se deben confirmar antes de comprar.
