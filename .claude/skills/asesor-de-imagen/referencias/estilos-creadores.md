@@ -32,6 +32,14 @@ Henley blanca + jean Zara Flare Fit + botas texanas café + cinturón de cuero.
 - Lo ancho de abajo equilibra hombros anchos; si el cuerpo es delgado, la camiseta debe marcar el torso.
 - En Colombia: camiseta slim rib de GEF ($54.990), camiseta de rayas de GEF ($89.990), jeans straight wide de Bershka ($199.900), Samba OG en adidas.co ($499.950).
 
+## Victor De La O (@victor_delao en Instagram, @victormdelao en TikTok) — "sophisticated streetwear"
+- Look: camiseta blanca de manga larga, cuello redondo, pegada como segunda piel + jean índigo crudo (rígido, sin lavar) muy ancho, con botones a la vista y costura girada, cayendo sobre el zapato.
+- **Fórmula:** arriba ajustado y liso, abajo muy ancho y oscuro. Contraste blanco contra índigo.
+
+## Menza Velotta (TikTok) — retro de los 70 con toque de lujo
+- Look: polo de manga larga ajustado gris con cuello y tapeta de denim en contraste + jean recto de tiro alto azul claro, largo hasta el piso + botas de punta en metalizado o piel de serpiente + bolso grande de cuero de cocodrilo + reloj plateado.
+- **Fórmula:** polo ajustado con un detalle en contraste + jean recto largo + zapato protagonista + bolso. Para alguien de contraste alto, cambia el gris y el azul claro por tonos más oscuros.
+
 ## Otros en ShopMy (moda masculina)
 - @theguyslist: polo tejida, mocasines, lino de verano, citas (más preppy).
 - @milescreates: prendas de la semana, opciones económicas.
