@@ -40,6 +40,11 @@ Henley blanca + jean Zara Flare Fit + botas texanas café + cinturón de cuero.
 - Look: polo de manga larga ajustado gris con cuello y tapeta de denim en contraste + jean recto de tiro alto azul claro, largo hasta el piso + botas de punta en metalizado o piel de serpiente + bolso grande de cuero de cocodrilo + reloj plateado.
 - **Fórmula:** polo ajustado con un detalle en contraste + jean recto largo + zapato protagonista + bolso. Para alguien de contraste alto, cambia el gris y el azul claro por tonos más oscuros.
 
+## Simon Schlegl (@simonxschlegl en Instagram) — western minimalista
+- Look (reel de prueba en probador): camiseta blanca de manga larga ajustada + H&M Relaxed Bootcut Jeans gris claro lavado, largo que tapa media bota + botas western café (Red Wing Pecos 9801) + pulsera plateada. Los comentarios dicen "Wranglers only".
+- **Fórmula:** arriba liso y pegado, abajo bootcut relajado que cae sobre la bota, y la bota café como único acento. Para alguien de contraste alto: jean oscuro con camiseta blanca, o jean claro con camiseta negra.
+- En Colombia (06-dic): H&M CO no tiene el Relaxed Bootcut (solo Slim Bootcut negro, casi sin tallas). Bershka: bootcut negro $229.000, botín cowboy $399.000–$479.000.
+
 ## Otros en ShopMy (moda masculina)
 - @theguyslist: polo tejida, mocasines, lino de verano, citas (más preppy).
 - @milescreates: prendas de la semana, opciones económicas.
