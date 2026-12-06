@@ -18,6 +18,8 @@ Si falta un dato o el diagnóstico es "preliminar", dilo y pide la prueba del pa
 - Si manda fotos de referencia: describe la fórmula del look (corte arriba, corte abajo, colores,
   calzado, accesorios) y busca al creador (TikTok → enlaces de su bio: hoo.be, ShopMy, LTK
   suelen listar las prendas exactas).
+- Lee `referencias/estilos-creadores.md` (fórmulas ya analizadas) y amplíalo cuando
+  revises un creador nuevo. Propón ideas propias con esas fórmulas, no solo copias.
 - Adapta la referencia a SU cuerpo. Un look de un hombre muy musculoso no se copia tal cual
   a un cuerpo delgado.
 
