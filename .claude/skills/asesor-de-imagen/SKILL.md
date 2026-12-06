@@ -88,9 +88,16 @@ y de la rodilla?
    - Marcas colombianas en Shopify (Lizantto, Axspen, GEF…): `fetch('/collections/<x>/products.json?limit=250')`
      da nombre, precio y tallas disponibles. Pat Primo: precio de oferta en el ld+json.
    - GEF (Shopify): buscar con `/search/suggest.json?q=<texto>&resources[type]=product`.
-   - H&M Colombia muestra "Down for maintenance" en el navegador del app.
-   - Temu, Shein y Mercado Libre piden iniciar sesión o captcha: no se pueden revisar; dale a
-     Henry los términos de búsqueda y qué mirar (tela, reseñas con fotos, tabla de medidas en cm).
+   - H&M Colombia está en **`co.hm.com`** (VTEX). `www2.hm.com/es_co` sale "Down for maintenance".
+     Buscar: `/api/catalog_system/pub/products/search?ft=<texto>&_from=0&_to=49` y filtrar las que
+     tengan "hombre" en las categorías. El color está en el nombre de la imagen (`---Negro---H-M-CO`).
+     Es lo más barato: camiseta Slim Fit a $29.900 y Loose Jeans a $149.900.
+   - Bosi (`bosi.com.co`, VTEX) vende mocasines de cuero con descuento. Vélez sirve igual.
+   - Marcas locales verificadas: `referencias/marcas-locales.md`. Para buscar más, en una pestaña
+     de google.com: `fetch('/search?q=...')` y lee los `a h3`. Prueba `/products.json` en cada sitio.
+   - Temu se puede revisar en el Chrome de Henry (Claude in Chrome) si él tiene la sesión abierta.
+     La foto principal puede ser de otro color que el que buscas: mírala antes. Shein y Mercado
+     Libre piden captcha o inicio de sesión.
 4. Entrega una tabla con prenda, tienda, precio y enlace, y el total por look.
    - Si pide verlo: descarga cada `og:image` con curl (cambia `&amp;` por `&`) a
      `privado/pintas/img/` y arma `privado/pintas/pintas.html` con las fotos agrupadas por look.
