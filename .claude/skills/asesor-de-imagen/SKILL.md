@@ -61,6 +61,16 @@ y de la rodilla?
 - Detalles: metal según estación, barba, pelo y perfume cuando se trata de un evento.
 - Da la variante de la otra estación si la colorimetría sigue siendo preliminar.
 
+## 4b. Pelo, barba y maquillaje (siempre inclúyelo; Henry lo pidió)
+- Corte según la forma de la cara: si es alargada, nada de altura arriba ni degradado alto;
+  textura o flequillo hacia adelante y algo de volumen a los lados.
+- Productos para su tipo de pelo (rizo: crema de rizos y spray de sal, secar con difusor).
+- Barba: barba de pocos días si define la mandíbula.
+- Maquillaje natural estilo coreano: skincare, protector solar, corrector puntual, gel de cejas
+  transparente, bálsamo de labios y polvo o papel matificante para el calor. Tono de base neutro,
+  probado en la mandíbula con luz de día.
+- Fechas: corte 3–5 días antes del evento; reservar barbero con tiempo en diciembre.
+
 ## 5. Buscar y comprar en Colombia
 1. **WebSearch** casi nunca trae Bershka Colombia. Usa el **navegador** (mcp__Claude_Browser):
    - Bershka: `https://www.bershka.com/co/h-man.html` → Jeans (`/co/hombre/ropa/jeans-n3676.html`,
