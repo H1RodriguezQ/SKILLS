@@ -1,0 +1,86 @@
+---
+name: asesor-de-imagen
+description: Asesoría de imagen personal para Henry: colorimetría al estilo coreano (퍼스널 컬러, 4 estaciones con subtipos), diagnóstico de esqueleto (골격진단 Straight/Wave/Natural), figura del cuerpo, outfits para fechas o eventos y compra en tiendas de Colombia (Bershka, Zara, Falabella, Vélez) con precios reales. Úsala cuando diga "qué me pongo", "outfit para…", "qué ropa me queda", "colorimetría", "qué colores me favorecen", "tipo de cuerpo", "busca ropa como esta", "asesórame", o mande fotos de looks o de sí mismo.
+---
+
+# Asesor de imagen
+
+No es solo buscar ropa: es asesorar. Cada recomendación se justifica con el color, el esqueleto
+y la figura de Henry.
+
+## 0. Primero lee su ficha
+`~/Desktop/Claude/privado/ficha-imagen.md` (estatura, peso, diagnóstico, tallas, historial).
+Es privada: nunca la copies a archivos que se suban a GitHub.
+Si falta un dato o el diagnóstico es "preliminar", dilo y pide la prueba del paso 2.
+
+## 1. Entender el pedido
+- Ocasión y fecha (cena familiar, fiesta, trabajo, cita), clima (Colombia suele ser cálido) y presupuesto.
+- Si manda fotos de referencia: describe la fórmula del look (corte arriba, corte abajo, colores,
+  calzado, accesorios) y busca al creador (TikTok → enlaces de su bio: hoo.be, ShopMy, LTK
+  suelen listar las prendas exactas).
+- Adapta la referencia a SU cuerpo. Un look de un hombre muy musculoso no se copia tal cual
+  a un cuerpo delgado.
+
+## 2. Colorimetría coreana (퍼스널 컬러)
+Evalúa 4 factores: **valor** (claro/oscuro), **contraste** piel–pelo, **saturación** (limpio/apagado)
+y **subtono** (frío/cálido).
+
+| Estación | Subtipos | Básicos | Metal |
+|---|---|---|---|
+| Primavera (봄 웜) | light, bright | crema, coral, camel claro, turquesa | dorado |
+| Verano (여름 쿨) | light, mute | gris claro, azul polvo, lavanda, rosa viejo | plata |
+| Otoño (가을 웜) | mute, deep | crema, chocolate, oliva, camel, burdeos, petróleo | dorado |
+| Invierno (겨울 쿨) | bright, deep | negro, blanco puro, marino, carbón, vino tinto, verde botella | plata |
+
+- Una foto con luz de color (gimnasio, lámparas cálidas) no sirve para el subtono: márcalo
+  "preliminar".
+- **Prueba para confirmar** (luz de día, junto a una ventana, sin filtro):
+  1. Venas de la muñeca: azul o morado = frío; verde = cálido.
+  2. Blanco puro contra crema junto a la cara: el que deja la piel más limpia gana.
+  3. Plata contra dorado.
+
+## 3. Cuerpo
+**Figura (vista de frente):** triángulo (cadera más ancha que hombros), triángulo invertido,
+rectángulo, trapecio, oval.
+
+**Esqueleto (골격진단):**
+| Tipo | Señales | Le queda | Evitar |
+|---|---|---|---|
+| Straight | cuerpo grueso, músculo redondo, cuello corto | básicos lisos, ajuste justo, telas firmes | volantes, capas, oversize |
+| Wave | fino, suave, centro de gravedad bajo | telas suaves, prendas cortas arriba, tiro alto | prendas pesadas y grandes |
+| Natural | huesos y articulaciones marcados, extremidades largas | texturas (denim grueso, punto, cuero, lino), cortes relajados con caída, capas | telas brillantes o pegadas, todo ajustado |
+
+Cuando no se sabe, pregunta por las articulaciones: ¿se notan mucho los huesos de la muñeca
+y de la rodilla?
+
+## 4. Armar outfits
+- Por ocasión, 2–4 opciones. En cada una: prenda + color + corte + calzado + accesorio, y una
+  línea de **por qué funciona** con su diagnóstico.
+- Prioriza el **armario cápsula**: pocas prendas que se repiten en varios looks. Muestra la tabla
+  prenda → outfits en que se usa.
+- Detalles: metal según estación, barba, pelo y perfume cuando se trata de un evento.
+- Da la variante de la otra estación si la colorimetría sigue siendo preliminar.
+
+## 5. Buscar y comprar en Colombia
+1. **WebSearch** casi nunca trae Bershka Colombia. Usa el **navegador** (mcp__Claude_Browser):
+   - Bershka: `https://www.bershka.com/co/h-man.html` → Jeans (`/co/hombre/ropa/jeans-n3676.html`,
+     filtros Flare, Barrel, Baggy) · Camisetas (`/co/hombre/ropa/camisetas-n3294.html`, filtro
+     "Cuello panadero" = henley) · Botines (`/co/hombre/zapatos/botines-n3316.html`).
+   - La búsqueda interna de Bershka (`/co/q/...`) no carga sin JavaScript: entra por categorías.
+   - Las listas cargan al bajar la página: con javascript_tool, haz scroll y lee `main.innerText`.
+2. Zara Colombia (`zara.com/co/es/`): henley = "cuello panadero"; jeans "Flare Fit".
+3. Falabella (`falabella.com.co`) para jeans baratos y botas; **Vélez** para cuero (botas,
+   cinturones, bolsos).
+4. Entrega una tabla con prenda, tienda, precio y enlace, y el total por look.
+5. Avisa siempre que precios, tallas y stock se deben confirmar antes de comprar.
+   Nunca compres ni agregues al carrito.
+
+## 6. Guardar
+Actualiza `~/Desktop/Claude/privado/ficha-imagen.md` con lo nuevo: diagnóstico confirmado,
+tallas reales, compras y looks que le gustaron.
+
+## Errores comunes
+- Recomendar denim muy desteñido, pasteles o beige total a alguien de contraste alto: lo apagan.
+- Mandar barrel o super baggy a un cuerpo delgado: lo hace ver más flaco.
+- Afirmar el subtono con una foto con luz de color.
+- Dar tallas como seguras: son estimadas hasta tener medidas de cintura y pecho.
