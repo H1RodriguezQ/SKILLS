@@ -71,7 +71,13 @@ y de la rodilla?
 2. Zara Colombia (`zara.com/co/es/`): henley = "cuello panadero"; jeans "Flare Fit".
 3. Falabella (`falabella.com.co`) para jeans baratos y botas; **Vélez** para cuero (botas,
    cinturones, bolsos).
+   - Datos de cada producto sin abrir la página: con javascript_tool, `fetch(url)` y lee el
+     `<title>`, `"price"` del ld+json, la meta description ("Disponible en <colores>") y `og:image`.
 4. Entrega una tabla con prenda, tienda, precio y enlace, y el total por look.
+   - Si pide verlo: descarga cada `og:image` con curl (cambia `&amp;` por `&`) a
+     `privado/pintas/img/` y arma `privado/pintas/pintas.html` con las fotos agrupadas por look.
+     Mira las imágenes antes: el color de la foto puede no ser el que recomiendas (avísalo) y el
+     "azul lavado" suele ser muy claro.
 5. Avisa siempre que precios, tallas y stock se deben confirmar antes de comprar.
    Nunca compres ni agregues al carrito.
 
@@ -80,6 +86,8 @@ Actualiza `~/Desktop/Claude/privado/ficha-imagen.md` con lo nuevo: diagnóstico 
 tallas reales, compras y looks que le gustaron.
 
 ## Errores comunes
+- Asumir que ya tiene una prenda porque sale en sus fotos. Las fotos son para ver cómo se ve:
+  cada look va completo para comprar (arriba, abajo, zapatos, cinturón) con total.
 - Recomendar denim muy desteñido, pasteles o beige total a alguien de contraste alto: lo apagan.
 - Mandar barrel o super baggy a un cuerpo delgado: lo hace ver más flaco.
 - Afirmar el subtono con una foto con luz de color.
