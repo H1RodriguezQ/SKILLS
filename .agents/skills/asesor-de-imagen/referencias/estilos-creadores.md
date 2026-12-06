@@ -27,6 +27,11 @@ Henley blanca + jean Zara Flare Fit + botas texanas café + cinturón de cuero.
 - **Su jean ideal:** recto con algo de entalle abajo (Zara, G-Star Dakota, selvedge japonés).
 - **Fórmula:** tiro alto con pinzas, mocasín de cuero, un solo patrón (rayas o pata de gallo) y cinturón a juego con el zapato.
 
+## Casual coreano en Pinterest (Glowcodex, Fashion Adda)
+- **Fórmula:** camiseta ajustada en hombros, que termina en la cadera (ringer con cuello de contraste, o rayas marino) + jean recto ancho, tiro alto, que cae sobre el zapato + mocasín negro o Samba negro + reloj plateado y lentes. Pelo rizado y despeinado con flequillo.
+- Lo ancho de abajo equilibra hombros anchos; si el cuerpo es delgado, la camiseta debe marcar el torso.
+- En Colombia: camiseta slim rib de GEF ($54.990), camiseta de rayas de GEF ($89.990), jeans straight wide de Bershka ($199.900), Samba OG en adidas.co ($499.950).
+
 ## Otros en ShopMy (moda masculina)
 - @theguyslist: polo tejida, mocasines, lino de verano, citas (más preppy).
 - @milescreates: prendas de la semana, opciones económicas.
