@@ -87,6 +87,8 @@ y de la rodilla?
      `<title>`, `"price"` del ld+json, la meta description ("Disponible en <colores>") y `og:image`.
    - Marcas colombianas en Shopify (Lizantto, Axspen, GEF…): `fetch('/collections/<x>/products.json?limit=250')`
      da nombre, precio y tallas disponibles. Pat Primo: precio de oferta en el ld+json.
+   - GEF (Shopify): buscar con `/search/suggest.json?q=<texto>&resources[type]=product`.
+   - H&M Colombia muestra "Down for maintenance" en el navegador del app.
    - Temu, Shein y Mercado Libre piden iniciar sesión o captcha: no se pueden revisar; dale a
      Henry los términos de búsqueda y qué mirar (tela, reseñas con fotos, tabla de medidas en cm).
 4. Entrega una tabla con prenda, tienda, precio y enlace, y el total por look.
