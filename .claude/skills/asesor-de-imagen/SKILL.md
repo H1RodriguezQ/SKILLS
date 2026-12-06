@@ -73,6 +73,10 @@ y de la rodilla?
    cinturones, bolsos).
    - Datos de cada producto sin abrir la página: con javascript_tool, `fetch(url)` y lee el
      `<title>`, `"price"` del ld+json, la meta description ("Disponible en <colores>") y `og:image`.
+   - Marcas colombianas en Shopify (Lizantto, Axspen, GEF…): `fetch('/collections/<x>/products.json?limit=250')`
+     da nombre, precio y tallas disponibles. Pat Primo: precio de oferta en el ld+json.
+   - Temu, Shein y Mercado Libre piden iniciar sesión o captcha: no se pueden revisar; dale a
+     Henry los términos de búsqueda y qué mirar (tela, reseñas con fotos, tabla de medidas en cm).
 4. Entrega una tabla con prenda, tienda, precio y enlace, y el total por look.
    - Si pide verlo: descarga cada `og:image` con curl (cambia `&amp;` por `&`) a
      `privado/pintas/img/` y arma `privado/pintas/pintas.html` con las fotos agrupadas por look.
