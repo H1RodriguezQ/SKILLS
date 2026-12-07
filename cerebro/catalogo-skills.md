@@ -17,6 +17,7 @@ Qué skill usar para cada tipo de tarea. Si no está aquí, usa `find-skills`.
 | `reel-texto-detras` | Reels verticales con palabras neón gigantes detrás de la persona (recorte IA local), subtítulos pequeños, b-roll y cierre con logo (script texto_detras.py) |
 | romper-carcel-vistas | Diagnosticar en qué rango de vistas se atasca un video y qué cambio lo saca; lista de control antes de aprobar guion o demo |
 | comenta-palabra | Táctica «Comenta PALABRA y te lo mando» + texto arriba en dos tonos sobre 3D oscuro (reel jhones.yt1) para disparar comentarios |
+| yt-* (11: yt-script, yt-viral, yt-package, yt-comment, yt-retention, yt-shorts, yt-seo, yt-plan, yt-edit, yt-chapters, yt-audit) | YouTube Agent Skill del reel de jhones.yt1 (Jake Schincariol, MIT). Voz del canal en ~/.claude/youtube/voice.md. yt-viral = «Virality» |
 | `asesor-de-imagen` | Asesoría de imagen: colorimetría coreana, diagnóstico de esqueleto y figura, outfits por ocasión y compra en tiendas de Colombia (Bershka, Zara, Falabella, Vélez). Datos personales en `privado/ficha-imagen.md` |
 | `podcast` | Guion + nota de voz aprobada → podcast MP3 (voz clonada local, música Mixkit, pausas humanas) + video animado editorial + portada |
 
