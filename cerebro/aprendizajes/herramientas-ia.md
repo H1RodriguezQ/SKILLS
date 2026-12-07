@@ -87,3 +87,7 @@ Henry quiere aplicarlas en sus sitios, **siempre gratis**.
 - → Creada la skill `boceto-a-animacion` (plantilla HTML + GSAP local + `render.mjs` que graba a MP4 con Playwright + ffmpeg). Probada: 1080×1920, 16 s, 484 cuadros en ~2 min.
 - Lecciones del grabador: no devolver la timeline de GSAP desde `page.evaluate` (congela); abrir la pestaña ya del tamaño final; no depender de fuentes/CDN de internet al grabar.
 - 3 reels de Facebook del 2026-12-05 (18jEsFxeCp, 19weGU2hgg, 1EQxnicPd8) no se pudieron leer (piden sesión).
+
+## Diseño web profesional con Claude (Migue Baena, 2026-12-07)
+- Reel: https://www.instagram.com/reel/Dd_w5N_icFx/ (@miguebaenaia). Idea: no pedir "hazme una web bonita"; darle a Claude **reglas** (sistema de diseño), **referencias** (webs que gustan) y **herramientas para revisar su propio trabajo** (capturas, accesibilidad, rendimiento). El "setup completo" se pide comentando DISEÑO (llega por DM, no se pudo ver).
+- Mismo autor que "Mejorar el diseño que hace Claude" (arriba). Idea para skill propia `diseno-web-pro`: DESIGN.md por proyecto + extraer estilo de una web de referencia + revisión automática (Playwright en escritorio y celular, axe para accesibilidad, Lighthouse) antes de entregar.
