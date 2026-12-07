@@ -96,3 +96,8 @@ Henry quiere aplicarlas en sus sitios, **siempre gratis**.
 - Reel: https://www.instagram.com/reel/DgfxaHGPb9d/ (@marketingaagency). Dice que Wan 2.2 (Alibaba, código abierto Apache 2.0) "aniquila" a Higgsfield: video con IA gratis en tu PC con ComfyUI, y Claude como "director" (planea escenas, ángulos, luz, cámara). Guía completa por DM comentando CINE.
 - Realidad: gratis y sin créditos, pero necesita **tarjeta gráfica potente** (el propio post dice 24 GB para el modelo 5B; con trucos de ComfyUI baja a ~8–12 GB pero es muy lento) y cada clip de ~5 s tarda minutos. Calidad buena pero por debajo de los mejores modelos de pago. "Aniquilar" es exageración de marketing.
 - Pendiente: saber qué tarjeta gráfica tiene HENRY-PC antes de recomendarlo.
+
+## Editor de video con repos de GitHub (Maurys Álvarez, 2026-12-07)
+- Post: https://www.instagram.com/p/DgXdFpdMLOu/ — "15 repos gratis para convertir a Claude en editor de video" (lista en la imagen; se pide comentando EDITOR). No se pudo leer la imagen.
+- → Creada la skill `editor-video` (auto-editor + faster-whisper + ffmpeg, vía `uv run`). Probada: 13,1 s → 8,1 s sin silencios, subtítulos de 4 palabras, vertical con fondo desenfocado.
+- → Creada la skill `diseno-web-pro` (DESIGN.md + extraer-estilo.mjs + revisar.mjs con axe). Probada en el portafolio: encontró un salto de títulos h2→h4 y un texto < 12 px.
