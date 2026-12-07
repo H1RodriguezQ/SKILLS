@@ -22,7 +22,7 @@ Carpeta del juego (datos): `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities
    Apaga: niebla volumétrica, SSAO, reflejos, SSGI, desenfoque de profundidad y de movimiento, nubes, flujo del agua, MSAA de contornos. Deja FXAA, resolución dinámica FSR al 50 %, sombras 512, detalle 0.25, máx. 512 luces.
    Para deshacer: el mismo comando con `-Restaurar`.
 3. Dile a Henry estos pasos que tiene que hacer él (no se pueden por script):
-   - **Portátil enchufado** y Windows en modo **Máximo rendimiento** (Configuración → Sistema → Energía).
+   - **Portátil enchufado** y Windows en modo **Máximo rendimiento** (Configuración → Sistema → Energía). Ojo: este PC tenía "Mejor eficiencia" al estar enchufado (`ActiveOverlayAcPowerScheme` = 961cc777…). `powercfg /overlaysetactive ded574b5-45a0-4f42-8737-46345c09c238` solo cambia la fuente actual (batería o cargador). Inicio de Windows aligerado el 3 dic; detalles y cómo revertir en `Desktop\Claude\respaldos-pc\LEEME.txt`.
    - **Cerrar todo** antes de jugar: navegador, Claude, Discord. Con 180+ mods el juego se come la RAM.
    - En el juego: Opciones → Gráficos → **Limitar FPS a 30** y **VSync apagado**. Un límite estable se siente mejor que saltos de 20 a 45.
    - Jugar en **Ventana sin bordes / Pantalla completa** a la resolución nativa (1920×1200); la resolución dinámica ya baja la carga.
@@ -31,7 +31,13 @@ Carpeta del juego (datos): `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities
    (Select-String "$env:USERPROFILE\AppData\LocalLow\Colossal Order\Cities Skylines II\Logs\Modding.log" -Pattern '^\s+- .* v[\d\.]+ \(\d+\)' | Select -Expand Line -Unique).Count
    ```
    Si son más de ~80, recomiéndale crear un **playset** liviano en Paradox Mods solo con lo que usa de verdad (mapas y edificios de assets pesan mucho más que los mods de herramientas). Nunca borres mods tú: él decide cuáles quita.
-5. Si sigue lento con ciudad grande: es la CPU simulando (no la gráfica). Bajar la velocidad del juego a ▶ o ▶▶ ayuda más que cualquier gráfico.
+5. **Si pide que se vea mejor / "cine" / realista** (imagen granulada): mismo comando con `-Cine`. Pone TAA (en esta versión el valor es `"TAA"`), resolución mínima 75 %, SSAO, bruma, sombras 2048, mipbias 0. Cuesta FPS y algo de RAM; para volver al rápido, correr sin `-Cine`. Para fotos/videos: Modo foto del juego (profundidad de campo, hora del día).
+6. **Medir FPS y ajustar con datos** (lo que Henry llama "IA que aprende"): `scripts\rendimiento.ps1` espera el juego, graba con PresentMon (Intel, firmado, en `Herramientas\PresentMon`, funciona sin admin) hasta que se cierra y resume FPS medio, el 1 % más lento y si frena CPU o GPU, con recomendación. Lánzalo en segundo plano antes de que juegue; `-Resumen` relee la última sesión. Si frena CPU, no subas ni bajes gráficos: el problema son la simulación y los mods. Compara sesiones antes de cambiar el perfil.
+   - Arranque: `SceneFlow.log` → `GameManager initialized! (N ms)` = tiempo hasta el menú. 3 dic 2026: 622 778 ms (10,4 min) con 164 mods; en el menú, 10 FPS limitado por CPU.
+   - Resolución dinámica automática = `"isAdaptive": true` en `DynamicResolutionScaleSettings` (en el menú: Escala de resolución dinámica → Automática).
+   - 4 dic 2026, perfil Medio + 152 mods: 32 FPS medio, frena CPU. **Se colgó por RAM** (juego 14,3 GB, 0,4 GB libres → "no responde" → escritorio). Los mods activos pesan 30 GB; 5 packs de región = 21 GB, pero a Henry le gustan: no proponer quitarlos. RAM: 8 + 16 GB DDR5-5600.
+8. **RAM ("que la RAM sea inteligente"):** `scripts\modo-juego.ps1` en segundo plano antes de jugar: al abrir el juego cierra Chrome/Edge/ChatGPT/Spotify, y si quedan < 1,5 GB libres vacía la memoria de los otros programas (`EmptyWorkingSet`, el juego no se toca); pita si aun así baja de 0,7 GB (= guardar ya). `-Probar` libera una vez (probado: +2,1 GB). Claude abierto usa ~4,5 GB.
+7. Si sigue lento con ciudad grande: es la CPU simulando (no la gráfica). Bajar la velocidad del juego a ▶ o ▶▶ ayuda más que cualquier gráfico.
 
 ## 2. Si pide "qué error tira" / el mapa sale raro / se cierra / pega un error
 0. **Primero corre el diagnóstico automático** (agrupa errores por mod culpable, CRITICAL arriba, y avisa si el juego está desactualizado para los mods). `-Anterior` revisa la partida de antes:
@@ -56,7 +62,8 @@ Carpeta del juego (datos): `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities
    (`-Activar` para revertir; deja copia `playset_config.json.bak-*`). Si dice "no está en el playset activo", ese mod entra como dependencia de otro: hay que quitar el mod que lo pide o hacerlo desde el menú Playset.
    Luego que abra el juego y corre `diagnosticar.ps1` para confirmar.
 
-## Errores conocidos en este PC (nov 2026)
+## Errores conocidos en este PC (nov–dic 2026)
+- **Se queda en "CARGANDO…" para siempre (6 dic):** los mods se actualizaron solos para la **1.6.4** y en la 1.6.0 ya fallan librerías base: `ExtraLib` (`UIAssetCategoryMerge`), `RoadBuilder` (`CarTypes`), `ExtraDetailingTools` (rompe la interfaz: `selected-info-panel-tabs.tsx was not found`), Traffic y Lumina. El juego sigue vivo (BigCityPerformance.log muestra ~15 fps y velocidad 0) pero la pantalla de carga nunca pasa. Con el juego en 1.6.0 cada actualización de mods rompe más. Salida práctica: **playset nuevo vacío** (Paradox Mods → Playsets → crear) y agregar solo assets/mapas antiguos; desactivar mods sueltos no alcanza porque la nube los reactiva.
 - **Mapa plano = mapa hecho en una versión más nueva.** `Unknown format tag: SignatureBuildingOnMarket` (u otro "Unknown format tag") en `EntityDeserializer`/`LoadGameSystem` = el mapa o la partida se guardó en la 1.6.2 y la 1.6.0 no sabe leerlo → carga sin relieve ni agua. Pasó con **Monte De Garla** (mod 167069). Va seguido de `[CRITICAL] ... Deserialize->PostDeserialize ... NullReferenceException ... ContextFormat.Has` en `AreaResourceSystem`: es la misma causa, no un mod. Solución: usar mapas del juego base o mapas publicados antes de la 1.6.2. Ningún ajuste ni mod lo arregla.
 - **Sincronización con la nube:** el juego compara `modifiedAt` del playset (`playset_config.json`) con `lastSyncedAt` (`playset_sync.json`); si no es más nuevo, baja la versión de la nube y revierte. `mods.ps1` ya pone `modifiedAt` = ahora (arreglado 24 nov). Tras usarlo, confirma con `Modding.log` después de abrir el juego; si se revirtió igual, hacerlo desde el menú Playset.
 - **Causa raíz:** el juego instalado es la **1.6.0f1** (copia en `Documents\2026A\...`, no se actualiza sola) y los mods de Paradox Mods ya piden la **1.6.2f1**. Por eso fallan en cadena. Solución de fondo: tener el juego en la versión actual (la copia oficial de Steam se actualiza sola). No ayudes a conseguir copias no oficiales.

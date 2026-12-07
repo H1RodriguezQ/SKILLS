@@ -2,7 +2,9 @@
 # (Ryzen 7 7735HS + Radeon 680M integrada, 4 GB de video compartido, 20 GB RAM).
 # Uso:  powershell -ExecutionPolicy Bypass -File optimizar.ps1            -> aplica
 #       powershell -ExecutionPolicy Bypass -File optimizar.ps1 -Restaurar -> vuelve a la copia anterior
-param([switch]$Restaurar, [string]$Archivo)  # -Archivo: solo para probar sobre una copia
+#       powershell -ExecutionPolicy Bypass -File optimizar.ps1 -Cine      -> perfil cine (se ve mejor, menos FPS)
+#       powershell -ExecutionPolicy Bypass -File optimizar.ps1 -Medio     -> intermedio (TAA + resolucion automatica)
+param([switch]$Restaurar, [switch]$Cine, [switch]$Medio, [string]$Archivo)  # -Archivo: solo para probar sobre una copia
 $ErrorActionPreference = 'Stop'
 
 $file = if ($Archivo) { $Archivo } else { "$env:USERPROFILE\AppData\LocalLow\Colossal Order\Cities Skylines II\Settings.coc" }
@@ -58,11 +60,39 @@ Set-Val 'LevelOfDetailQualitySettings' 'lodCrossFade' 'false'
 Set-Val 'TextureQualitySettings'       'mipbias' '2'
 Set-Val 'WaterQualitySettings'         'waterflow' 'false'
 
+if ($Medio) {
+    # Perfil medio: el rapido + lo que mas quita grano (TAA) + resolucion automatica. 3 dic: Cine daba GPU 136 ms/cuadro en Hedley.
+    Set-Val 'AntiAliasingQualitySettings'  'antiAliasingMethod' '"TAA"'
+    Set-Val 'DynamicResolutionScaleSettings' 'isAdaptive' 'true'             # sube/baja la resolucion segun FPS
+    Set-Val 'ShadowsQualitySettings'       'directionalShadowResolution' '1024'
+    Set-Val 'LevelOfDetailQualitySettings' 'levelOfDetail' '0.4'
+    Set-Val 'LevelOfDetailQualitySettings' 'maxLightCount' '1024'
+    Set-Val 'TextureQualitySettings'       'mipbias' '1'
+}
+if ($Cine) {
+    # Perfil cine: menos grano y mas profundidad, a costa de FPS. Memoria de mallas moderada (la RAM ya va justa).
+    Set-Val 'AntiAliasingQualitySettings'  'antiAliasingMethod' '"TAA"'      # quita el parpadeo de arboles y bordes
+    Set-Val 'DynamicResolutionScaleSettings' 'minScale' '0.75'               # 50 % = imagen granulada
+    Set-Val 'SSAOQualitySettings'          'enabled' 'true'                  # sombra de contacto: volumen en edificios
+    Set-Val 'FogQualitySettings'           'enabled' 'true'                  # bruma a lo lejos
+    Set-Val 'CloudsQualitySettings'        'distanceCloudsEnabled' 'true'
+    Set-Val 'ShadowsQualitySettings'       'directionalShadowResolution' '2048'
+    Set-Val 'ShadowsQualitySettings'       'terrainCastShadows' 'true'
+    Set-Val 'LevelOfDetailQualitySettings' 'levelOfDetail' '0.6'
+    Set-Val 'LevelOfDetailQualitySettings' 'maxLightCount' '2048'          # luces de noche
+    Set-Val 'LevelOfDetailQualitySettings' 'meshMemoryBudget' '1024'
+    Set-Val 'LevelOfDetailQualitySettings' 'lodCrossFade' 'true'
+    Set-Val 'TextureQualitySettings'       'mipbias' '0'                     # texturas nitidas
+    Set-Val 'WaterQualitySettings'         'waterflow' 'true'
+}
+
 [IO.File]::WriteAllText($file, $txt, (New-Object Text.UTF8Encoding $false))
 
 # Comprobacion: los valores clave quedaron escritos
 $check = [IO.File]::ReadAllText($file)
-foreach ($t in 'SSAO','SSR','Volumetrics','DepthOfField','MotionBlur') {
+$apagados = if ($Cine) { 'SSR','Volumetrics','DepthOfField','MotionBlur' } else { 'SSAO','SSR','Volumetrics','DepthOfField','MotionBlur' }
+if (($Cine -or $Medio) -and $check -notmatch '"antiAliasingMethod": "TAA"') { throw "Fallo el perfil; usa -Restaurar" }
+foreach ($t in $apagados) {
     if ($check -notmatch ('"enabled": false,[^{}]*?"@type": "Game\.Settings\.' + $t)) { throw "Fallo al apagar $t; usa -Restaurar" }
 }
-"Listo. Graficos rapidos aplicados. Copia de seguridad guardada junto a Settings.coc."
+"Listo. Graficos $(if ($Cine) { 'cine' } elseif ($Medio) { 'intermedios' } else { 'rapidos' }) aplicados. Copia de seguridad guardada junto a Settings.coc."
