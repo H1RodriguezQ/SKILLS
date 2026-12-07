@@ -12,3 +12,7 @@
 - (usar la skill `aplicar-skills`)
 
 ## Decisiones y notas
+- 2026-11-29 SQ-017 «Se va la luz» publicado por Henry en YouTube, TikTok e Instagram → NO volver a publicar el borrador que quedó en vidIQ.
+- 2026-11-29 SQ-016 «Noticia incompleta»: demo listo sin la confesión inicial; falta aprobar demo y 3 poses del oso → no decir que el muerto de Cartagena era captor (disputado).
+- 2026-11-29 En SQ-013 hay un dato falso publicado (dos horas; fueron unas 17) → confirmar la corrección en cada red.
+- 2026-12-05 Pólvora (88 pts) quedó como SQ-018 (58 pts): FB 4 s, TikTok 155 → el puntaje sobrestima; el gancho 3D del andén no frena el scroll en FB/TikTok. Próximo: cambiar solo el gancho (cifra gigante + hecho grave desde el cuadro 1).
