@@ -91,3 +91,8 @@ Henry quiere aplicarlas en sus sitios, **siempre gratis**.
 ## Diseño web profesional con Claude (Migue Baena, 2026-12-07)
 - Reel: https://www.instagram.com/reel/Dd_w5N_icFx/ (@miguebaenaia). Idea: no pedir "hazme una web bonita"; darle a Claude **reglas** (sistema de diseño), **referencias** (webs que gustan) y **herramientas para revisar su propio trabajo** (capturas, accesibilidad, rendimiento). El "setup completo" se pide comentando DISEÑO (llega por DM, no se pudo ver).
 - Mismo autor que "Mejorar el diseño que hace Claude" (arriba). Idea para skill propia `diseno-web-pro`: DESIGN.md por proyecto + extraer estilo de una web de referencia + revisión automática (Playwright en escritorio y celular, axe para accesibilidad, Lighthouse) antes de entregar.
+
+## Wan 2.2 + ComfyUI: video con IA local (2026-12-07)
+- Reel: https://www.instagram.com/reel/DgfxaHGPb9d/ (@marketingaagency). Dice que Wan 2.2 (Alibaba, código abierto Apache 2.0) "aniquila" a Higgsfield: video con IA gratis en tu PC con ComfyUI, y Claude como "director" (planea escenas, ángulos, luz, cámara). Guía completa por DM comentando CINE.
+- Realidad: gratis y sin créditos, pero necesita **tarjeta gráfica potente** (el propio post dice 24 GB para el modelo 5B; con trucos de ComfyUI baja a ~8–12 GB pero es muy lento) y cada clip de ~5 s tarda minutos. Calidad buena pero por debajo de los mejores modelos de pago. "Aniquilar" es exageración de marketing.
+- Pendiente: saber qué tarjeta gráfica tiene HENRY-PC antes de recomendarlo.
