@@ -23,6 +23,9 @@ Una ficha por proyecto en [proyectos/](proyectos/).
 | SabiasQue | (local en HENRY-PC) | [sabiasque.md](proyectos/sabiasque.md) |
 | Klipsale (app Shopify) | (local en C:/proyectos/klipsale) | [klipsale.md](proyectos/klipsale.md) |
 
+## Bandeja
+- [enlaces-pendientes.md](enlaces-pendientes.md): enlaces (sobre todo de Facebook) que faltan por revisar desde el PC
+
 ## Aprendizajes
 Lecciones y errores resueltos en [aprendizajes/](aprendizajes/).
 
