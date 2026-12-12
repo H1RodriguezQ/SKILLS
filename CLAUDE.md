@@ -37,7 +37,9 @@ skills/
 │   ├── vidiq-gratis/          ← datos de YouTube gratis (outliers, palabras clave)
 │   ├── boceto-a-animacion/    ← bocetos a mano → animación de interfaz en video
 │   ├── diseno-web-pro/        ← reglas + referencias + revisión de diseño web
-│   └── editor-video/          ← silencios, subtítulos y vertical (gratis)
+│   ├── editor-video/          ← silencios, subtítulos y vertical (gratis)
+│   ├── relevo/                ← pasar el trabajo a otro chat antes del límite
+│   └── ahorrar-tokens/        ← medir y bajar el consumo de tokens
 ├── .agents/skills/            ← mismas skills, formato universal (Cursor, Codex…)
 ├── privado/                   ← datos personales (CV, postulaciones); NO se sube
 ├── plantillas/                ← plantillas para fichas y skills
