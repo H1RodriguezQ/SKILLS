@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saber Pro: práctica</title>
+<meta name="claude:search" content="Cuestionario interactivo de práctica para el examen Saber Pro de Colombia. Se responde tocando burbujas como en una hoja de respuestas, se califica solo y explica el porqué de cada respuesta. Al final da un resumen corto para copiar.">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: profe paciente, directo, sin adornos
+   IDEA: hoja de respuestas del Icfes con burbujas para rellenar
+   PICTURE: la propia hoja: preguntas con burbujas A-D que se rellenan
+   COLOUR and TYPE: papel #fbfbf2, tinta #13242e, burbuja magenta #d6127e; Overpass
+   LAYOUT: una columna tranquila, marcador fijo arriba, resumen al final */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8eef0);--mut:light-dark(#5b6b73,#9fb2bb);--line:light-dark(#d9d6c8,#25404c);--acc:#d6127e;--ok:light-dark(#1d7a46,#5fd38f);--bad:light-dark(#b3261e,#ff8a80);--card:light-dark(#fff,#132a35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--ink);padding:12px max(5vw,16px);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,32px);line-height:1.05;margin:0;font-weight:800}
+#score{font-weight:800;font-size:20px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.tag{font-size:13px;color:var(--mut);margin-bottom:6px}
+.txt{font-style:italic;border-left:3px solid var(--line);padding-left:10px;margin:8px 0}
+.op{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:44px;padding:8px 10px;margin-top:6px;background:none;border:1px solid transparent;border-radius:8px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.op:hover:not(:disabled){border-color:var(--line)}
+.op:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px}
+.op.sel .b{background:var(--acc);border-color:var(--acc);color:#fff}
+.op.good .b{background:var(--ok);border-color:var(--ok);color:#fff}
+.op.wrong .b{background:var(--bad);border-color:var(--bad);color:#fff}
+.op:disabled{cursor:default}
+.exp{margin-top:10px;padding:10px 12px;border-radius:8px;background:light-dark(#f1efe4,#0f222b);font-size:16px}
+.exp b{display:block}
+#fin{display:none;border:2px solid var(--ink);border-radius:10px;padding:18px}
+#fin h2{margin:0 0 8px;font-size:26px}
+#res{width:100%;font:16px Overpass,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);resize:none}
+.btn{min-height:44px;padding:8px 16px;margin:8px 8px 0 0;border:2px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:none;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.op .b{transition:background .15s}}
+</style></head><body>
+<header><h1>TITULO</h1><div id="score">0 / 10</div></header>
+<main><p style="color:var(--mut);margin-top:0">Toca una burbuja. Se califica al instante y te dice por qué. Al final copias el resumen y me lo pegas en el chat.</p>
+<div id="qs"></div>
+<section id="fin"><h2 id="finT"></h2><p>Copia esto y pégamelo en el chat:</p>
+<textarea id="res" rows="3" readonly></textarea>
+<button class="btn" id="copy">Copiar resumen</button><button class="btn alt" id="again">Repetir</button>
+<p id="cmsg" style="color:var(--mut);font-size:14px"></p></section></main>
+<script>{
+const Q=[
+{m:"Lectura crítica",c:"LC",t:"Algunos afirman que las redes sociales nos aíslan. Sin embargo, un estudio mostró que quienes las usan para coordinar encuentros presenciales reportan más amistades cercanas.",p:"Con el «sin embargo», el autor:",o:["Demuestra que las redes siempre mejoran las relaciones","Describe el estudio sin tomar postura","Matiza la afirmación inicial con un caso en que no se cumple","Refuta por completo que las redes aíslen"],r:2,e:"Un solo caso no prueba «siempre» (A) ni refuta «por completo» (D): solo matiza. Trampa típica: palabras absolutas como siempre, nunca, todo."},
+{m:"Lectura crítica",c:"LC",t:"Como la biblioteca abrirá los domingos, los estudiantes sacarán mejores notas.",p:"¿Qué supuesto necesita este argumento?",o:["Que los estudiantes usarán la biblioteca los domingos para estudiar","Que la biblioteca tiene libros nuevos","Que los profesores califican más fácil los lunes","Que los domingos no hay clases"],r:0,e:"Un supuesto es lo que debe ser cierto para que el argumento funcione. Si nadie va a estudiar el domingo, abrir no cambia nada."},
+{m:"Razonamiento cuantitativo",c:"RC",p:"Un celular cuesta $200.000. Le aplican 20% de descuento y luego suman 10% de IVA sobre el precio con descuento. ¿Precio final?",o:["$180.000","$178.000","$160.000","$176.000"],r:3,e:"200.000 × 0,8 = 160.000; 160.000 × 1,1 = 176.000. Trampa: restar 20% y sumar 10% «neto» da 180.000, pero los porcentajes se aplican sobre bases distintas."},
+{m:"Razonamiento cuantitativo",c:"RC",p:"En un grupo de 40 estudiantes, 25 aprueban Matemáticas, 20 aprueban Inglés y 8 no aprueban ninguna. ¿Cuántos aprueban las dos?",o:["5","13","12","15"],r:1,e:"Aprueban al menos una: 40 − 8 = 32. Ambas = 25 + 20 − 32 = 13 (diagrama de Venn: la intersección se cuenta dos veces)."},
+{m:"Competencias ciudadanas",c:"CC",p:"¿Qué mecanismo protege de forma inmediata un derecho fundamental vulnerado?",o:["Acción popular","Derecho de petición","Acción de tutela","Acción de cumplimiento"],r:2,e:"Tutela (art. 86): derechos fundamentales, decisión en 10 días. Popular: derechos colectivos. Cumplimiento: que se cumpla una ley. Petición: pedir información o trámite."},
+{m:"Competencias ciudadanas",c:"CC",p:"Un concejo quiere una vía que atraviesa una reserva natural. Comerciantes la apoyan; ambientalistas se oponen. ¿Qué solución considera los intereses de ambos?",o:["Estudiar un trazado alternativo que conecte el comercio sin afectar la reserva","Construirla sin consultar a nadie","Cancelar el proyecto definitivamente","Hacer una votación solo entre comerciantes"],r:0,e:"El Icfes premia la opción que reconoce a TODAS las partes. B, C y D dejan a un grupo por fuera."},
+{m:"Inglés",c:"IN",p:"She ___ in Bogotá since 2020.",o:["lives","is living","lived","has lived"],r:3,e:"«since» + punto en el tiempo = present perfect (has lived): empezó en el pasado y sigue hoy."},
+{m:"Inglés",c:"IN",t:"NO PARKING – VEHICLES WILL BE TOWED",p:"Este aviso significa:",o:["You can park for free","Your car may be removed if you park here","Only trucks can park here","Parking is paid"],r:1,e:"«Towed» = remolcado por la grúa. Si parqueas, se llevan el carro."},
+{m:"Diseño de software",c:"DS",p:"El requisito «el sistema debe responder en menos de 2 segundos» es:",o:["No funcional","Funcional","Una regla de negocio","Un caso de uso"],r:0,e:"Funcional = QUÉ hace el sistema. No funcional = CÓMO de bien lo hace (rendimiento, seguridad, usabilidad). Tiempo de respuesta es rendimiento."},
+{m:"Diseño de software",c:"DS",p:"Una app debe avisar a varios módulos (facturación, reportes, alertas) cuando cambia el inventario, sin que dependan entre sí. ¿Qué patrón conviene?",o:["Singleton","Adapter","Observer","Factory"],r:2,e:"Observer: un sujeto notifica a muchos suscriptores sin conocerlos. Singleton = una sola instancia; Adapter = compatibilizar interfaces; Factory = crear objetos."}];
+const L="ABCD",box=document.getElementById("qs"),ans={};
+const draw=()=>{box.innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><div class="tag">${i+1} · ${q.m}</div>${q.t?`<div class="txt">${q.t}</div>`:""}<div>${q.p}</div>${q.o.map((o,j)=>`<button class="op" data-q="${i}" data-o="${j}"><span class="b">${L[j]}</span><span>${o}</span></button>`).join("")}<div class="slot"></div></div>`).join("")};
+const pick=(i,j)=>{if(i in ans)return;ans[i]=j;const q=Q[i],el=document.getElementById("q"+i);
+el.querySelectorAll(".op").forEach((b,k)=>{b.disabled=true;if(k===q.r)b.classList.add("good");else if(k===j)b.classList.add("wrong")});
+el.querySelector(".slot").innerHTML=`<div class="exp"><b>${j===q.r?"✓ Correcta":"✗ Era la "+L[q.r]}</b>${q.e}</div>`;upd()};
+const upd=()=>{const n=Object.keys(ans).length,ok=Q.filter((q,i)=>ans[i]===q.r).length;
+document.getElementById("score").textContent=ok+" / "+Q.length;
+if(n<Q.length)return;const bad=Q.map((q,i)=>ans[i]===q.r?"":(i+1)+q.c).filter(Boolean);
+document.getElementById("fin").style.display="block";document.getElementById("finT").textContent=`Sacaste ${ok} de ${Q.length}`;
+document.getElementById("res").value=`PRACTICA ${ok}/${Q.length} · respuestas ${Q.map((q,i)=>(i+1)+L[ans[i]]).join(" ")} · falladas: ${bad.join(" ")||"ninguna"}`;
+document.getElementById("fin").scrollIntoView({behavior:"smooth"})};
+box.addEventListener("click",e=>{const b=e.target.closest(".op");if(b)pick(+b.dataset.q,+b.dataset.o)});
+document.getElementById("copy").addEventListener("click",async()=>{const m=document.getElementById("cmsg");try{await navigator.clipboard.writeText(document.getElementById("res").value);m.textContent="Copiado. Pégalo en el chat."}catch(_){document.getElementById("res").select();m.textContent="Selecciónalo y cópialo a mano."}});
+document.getElementById("again").addEventListener("click",()=>{for(const k in ans)delete ans[k];document.getElementById("fin").style.display="none";draw();upd();scrollTo(0,0)});
+draw();
+}</script></body></html>

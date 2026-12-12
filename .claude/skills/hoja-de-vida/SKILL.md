@@ -61,7 +61,20 @@ Aplica solo los cambios que Henry apruebe.
 
 ## Modo 4: Postular a una oferta
 Para cada oferta elegida:
-1. **Leer la oferta** (enlace o texto) y guardarla en `postulaciones/<fecha-empresa-cargo>/oferta.md`.
+1. **Leer la oferta** (enlace o texto) y guardar el **texto completo** (requisitos y funciones,
+   no un resumen) en `postulaciones/<fecha-empresa-cargo>/oferta.md`: el filtro ATS lo necesita.
+1b. **Filtro ATS (obligatorio, antes de enviar):**
+   `python <esta-skill>/scripts/filtro_ats.py oferta.md cv.yaml --maestro ../../cv-maestro.yaml`
+   - `FALTA … está en el CV maestro` → agrégala al CV adaptado con la misma palabra de la oferta.
+   - `FALTA … no está en tu CV maestro` → no la inventes; si es OBLIGATORIA, el veredicto es
+     NO POSTULAR (díselo a Henry).
+   - Revisa a mano los requisitos excluyentes que lista (semestre, aval, contrato SENA, ciudad).
+   - Solo envía con veredicto `LISTO PARA ENVIAR` y ≥ 70% de palabras clave.
+   - Si la oferta pide una habilidad que el script no reconoce, agrégala al diccionario `HABILIDADES`.
+1c. **Qué quieren que destaque:** escribe en `oferta.md` una tabla "Lo que buscan → prueba en el CV"
+   con las 3-5 cosas que más pesan en la oferta (habilidades, funciones, actitudes) y, para cada una,
+   el proyecto/experiencia real de Henry que lo demuestra. Si no hay prueba real para algo
+   obligatorio → no postular. Esas 3-5 cosas van primero en perfil, habilidades y viñetas del CV.
 2. **Analizar coincidencia:** requisitos obligatorios vs. deseables; cuáles cumple Henry según
    el CV maestro; palabras clave que usa la oferta. Si no cumple lo obligatorio, díselo antes de seguir.
 3. **CV adaptado:** copia `cv-maestro.yaml` a `cv.yaml` y:

@@ -16,7 +16,7 @@ Publicaciones que Henry guardó. Revisadas el 2026-11-13.
 - Qué es: colección de 500+ casos de uso de agentes de IA por industria (salud, finanzas,
   educación, retail…) con enlaces a implementaciones open source y un curso de CrewAI + MCP.
 - 2026-11-13 Sí está en GitHub (actualizado 2026-11). NO trae skills (ningún SKILL.md): la carpeta `agents/` tiene 21 agentes de ejemplo (investigación web, revisión de código, preguntas sobre PDF, SQL, correos, CV, ofertas de trabajo, redes sociales…) → sirve de inspiración para crear skills con `crear-skill`, no para instalar.
-- 2026-11-13 Clonado en `Desktop/500-AI-Agents-Projects`, sin instalar. Los agentes usan la API de OpenAI (de pago) → Henry eligió no usarlos; pedirle a Claude el informe directamente.
+- 2026-11-13 Clonado en `Desktop/Proyectos/500-AI-Agents-Projects`, sin instalar. Los agentes usan la API de OpenAI (de pago) → Henry eligió no usarlos; pedirle a Claude el informe directamente.
 
 ## Buzzy + Claude Code (webs interactivas premium)
 - Fuente: Facebook, Web by Varis (colaboración pagada con Buzzy Now) — https://www.facebook.com/share/v/1FBCNzHCax/
@@ -87,3 +87,30 @@ Henry quiere aplicarlas en sus sitios, **siempre gratis**.
 - → Creada la skill `boceto-a-animacion` (plantilla HTML + GSAP local + `render.mjs` que graba a MP4 con Playwright + ffmpeg). Probada: 1080×1920, 16 s, 484 cuadros en ~2 min.
 - Lecciones del grabador: no devolver la timeline de GSAP desde `page.evaluate` (congela); abrir la pestaña ya del tamaño final; no depender de fuentes/CDN de internet al grabar.
 - 3 reels de Facebook del 2026-12-05 (18jEsFxeCp, 19weGU2hgg, 1EQxnicPd8) no se pudieron leer (piden sesión).
+
+## Diseño web profesional con Claude (Migue Baena, 2026-12-07)
+- Reel: https://www.instagram.com/reel/Dd_w5N_icFx/ (@miguebaenaia). Idea: no pedir "hazme una web bonita"; darle a Claude **reglas** (sistema de diseño), **referencias** (webs que gustan) y **herramientas para revisar su propio trabajo** (capturas, accesibilidad, rendimiento). El "setup completo" se pide comentando DISEÑO (llega por DM, no se pudo ver).
+- Mismo autor que "Mejorar el diseño que hace Claude" (arriba). Idea para skill propia `diseno-web-pro`: DESIGN.md por proyecto + extraer estilo de una web de referencia + revisión automática (Playwright en escritorio y celular, axe para accesibilidad, Lighthouse) antes de entregar.
+
+## Wan 2.2 + ComfyUI: video con IA local (2026-12-07)
+- Reel: https://www.instagram.com/reel/DgfxaHGPb9d/ (@marketingaagency). Dice que Wan 2.2 (Alibaba, código abierto Apache 2.0) "aniquila" a Higgsfield: video con IA gratis en tu PC con ComfyUI, y Claude como "director" (planea escenas, ángulos, luz, cámara). Guía completa por DM comentando CINE.
+- Realidad: gratis y sin créditos, pero necesita **tarjeta gráfica potente** (el propio post dice 24 GB para el modelo 5B; con trucos de ComfyUI baja a ~8–12 GB pero es muy lento) y cada clip de ~5 s tarda minutos. Calidad buena pero por debajo de los mejores modelos de pago. "Aniquilar" es exageración de marketing.
+- HENRY-PC tiene gráfica AMD integrada → no sirve para esto en local (2026-12-12).
+
+## Editor de video con repos de GitHub (Maurys Álvarez, 2026-12-07)
+- Post: https://www.instagram.com/p/DgXdFpdMLOu/ — "15 repos gratis para convertir a Claude en editor de video" (lista en la imagen; se pide comentando EDITOR). No se pudo leer la imagen.
+- → Creada la skill `editor-video` (auto-editor + faster-whisper + ffmpeg, vía `uv run`). Probada: 13,1 s → 8,1 s sin silencios, subtítulos de 4 palabras, vertical con fondo desenfocado.
+- → Creada la skill `diseno-web-pro` (DESIGN.md + extraer-estilo.mjs + revisar.mjs con axe). Probada en el portafolio: encontró un salto de títulos h2→h4 y un texto < 12 px.
+
+## FreeLLMAPI: seguir en Claude Code al llegar al límite (Mark Marketing, 2026-12-12)
+- Reel: https://www.facebook.com/share/r/1CttdeMf4N/ — repo: https://github.com/tashfeenahmed/freellmapi (MIT, ~64.700 estrellas). No hace falta comentar LIMITE.
+- Qué es: programa en el PC que junta las cuotas gratis de 87 proveedores (Gemini, Groq, Cerebras, Mistral…) y salta al siguiente cuando uno se agota. Hay que crear cuenta y clave en cada proveedor.
+- Realidad: **no da más Claude**. Dentro de Claude Code responde otro modelo gratis, más flojo. Su README: sin modelos de punta, sin garantía, solo para experimentar. Los 10.100 M de tokens son la suma teórica de todos los proveedores.
+- Cuidado: el código y los mensajes pasan por esos proveedores; no usarlo con claves, datos de clientes (Klipsale, Tauros) ni la hoja de vida.
+- Para probar: app de Microsoft Store (firmada). Usar `npx freellmapi launch` (no guarda la clave en archivos) y no `setup-claude`, que modifica la configuración de Claude Code.
+- Estado: visto, no instalado ni probado.
+
+## Consumo de tokens de Claude Code (2026-12-12)
+- Un chat vacío arrancaba con ~92.000 tokens. Causa: 40 plugins sin usar y los conectores de claude.ai (Higgsfield, vidIQ y Notion son los más pesados) → apagados los que nunca se usaron; skill `ahorrar-tokens` para medir y volver a prender.
+- `small-business` (Shopify) quedó encendido solo en `C:\proyectos\klipsale`. Respaldo de la configuración: `respaldos-pc/settings-claude-2026-12-12.json`.
+- Lo que más gasta son los chats larguísimos (cientos de respuestas con 300.000+ tokens) → un tema por chat, `/compact` o skill `relevo`.

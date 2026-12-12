@@ -65,3 +65,9 @@ Henley blanca + jean Zara Flare Fit + botas texanas café + cinturón de cuero.
 - Saca la **fórmula** (base + caída + zapato protagonista + acento), no la prenda exacta.
 - Cambia el color del acento al de la estación de la persona: para profundo/invierno, vino, granate o rojo cereza oscuro.
 - Para clima cálido: lino, jorts formales y manga corta tejida en vez de shearling.
+
+## David (@apxlineo en Instagram, Santiago de Chile, 59,8 mil) — minimalista negro, blanco y gris
+Revisado el 2026-12-06 (perfil completo). Mezcla moda, belleza y fe.
+- **Uniforme:** pantalón de pinzas ancho y largo hasta el piso (gris o negro) + arriba algo simple en negro o blanco (esqueleto blanco, camisa negra, camisa blanca de lino abierta) + mocasín o derby negro grueso + bolso grande de cuero negro + gafas negras rectangulares + anillos plateados.
+- **Variantes:** blazer café u oliva oversize con camiseta negra, cinturón de cuero y jean recto claro; chaquetas de cuero negras (racer con rayas, oversize); ringer blanca con ribete negro; chaqueta amarilla con jean oscuro y bolso cruzado.
+- **Fórmula:** paleta neutra (negro, blanco, gris, café, denim), arriba pegado o simple y abajo ancho y largo, cuero negro en zapato y bolso, gafas siempre. El color aparece solo en una prenda.

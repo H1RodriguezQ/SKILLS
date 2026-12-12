@@ -16,3 +16,7 @@ Tres proyectos open source que Henry guardó el 2026-11-13. Todos gratis.
 ## Skill creada
 - 2026-11-13 Se creó la skill `hoja-de-vida` (RenderCV). Datos reales en `privado/hoja-de-vida/` (no se sube a GitHub).
 - 2026-11-13 RenderCV 2.8 instalado en HENRY-PC (Python 3.14). Usar `python -m rendercv`, no `rendercv` solo → el comando suelto no está en el PATH.
+
+## Filtro ATS propio (2026-12-06)
+- `hoja-de-vida/scripts/filtro_ats.py oferta.md cv.yaml --maestro cv-maestro.yaml`: compara habilidades de la oferta con el CV, separa obligatorias/deseables y dice si falta algo que sí está en el maestro (agregar) o que Henry no tiene (no inventar). Veredicto: LISTO / AJUSTAR / NO POSTULAR.
+- Guardar la oferta COMPLETA en oferta.md; con resúmenes el filtro no encuentra palabras clave.

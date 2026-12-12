@@ -1,0 +1,44 @@
+---
+name: ahorrar-tokens
+description: Baja el consumo de tokens de Claude Code. Mide qué chats gastan más, encuentra plugins y conectores encendidos que Henry no usa y los apaga (se pueden volver a prender). Úsala cuando diga "gasto muchos tokens", "se me acaba rápido el límite", "ahorra tokens", "baja el consumo", "modo ahorro", "optimiza Claude", o "apaga/prende Higgsfield, vidIQ, Notion…".
+---
+
+# Ahorrar tokens
+
+En cada respuesta Claude vuelve a leer toda la conversación. Por eso el gasto es, más o menos,
+**tamaño del chat × número de respuestas**. Se ataca por dos lados: arrancar liviano y no alargar chats.
+
+Script: `~/.claude/skills/ahorrar-tokens/scripts/ahorro.py` (solo Python, no gasta tokens).
+
+## 1. Medir
+`python ~/.claude/skills/ahorrar-tokens/scripts/ahorro.py`
+
+Muestra los chats que más gastan, con cuánto arrancaron, y los plugins y conectores encendidos con sus usos.
+
+## 2. Apagar lo que no se usa
+- Plugin: `claude plugin disable <id>` · volver: `claude plugin enable <id>`
+- Conector de claude.ai: `python …/ahorro.py apagar "Higgsfield"` · volver: `… prender "Higgsfield"`
+- Antes de apagar, busca el nombre en `~/Desktop/Claude/cerebro/proyectos/`. Lo que sí se usa no se
+  apaga sin preguntar. Dile a Henry qué apagaste y cómo volverlo a prender.
+- Los cambios se ven completos al abrir un chat nuevo. El aviso "blocked by enterprise policy" sale por
+  este ajuste (`deniedMcpServers`), no por una empresa.
+- Si un plugin solo sirve en un proyecto, apágalo en general y préndelo en
+  `<proyecto>/.claude/settings.local.json` con `enabledPlugins`.
+
+## 3. Modo ahorro (mientras trabajas)
+- Busca con Grep y lee solo las líneas necesarias; no releas archivos que ya están en el chat.
+- Recorta salidas largas (`head`, `tail`, filtros). Evita capturas si el texto de la página basta.
+- Agrupa comandos independientes en una sola respuesta.
+- No lances subagentes ni flujos de varios agentes si Henry no los pide.
+- Responde corto y no repitas código que ya está en el archivo.
+
+## 4. Hábitos para recordarle a Henry
+- Un tema por chat. Tema nuevo, chat nuevo (`/clear`); si hay que llevar contexto, usa la skill `relevo`.
+- `/compact` cuando el chat se alargue y siga en el mismo tema. `/context` muestra qué lo llena.
+- Sonnet (`/model`) para tareas sencillas; Opus para lo difícil.
+- Juntar los pedidos en un solo mensaje.
+
+## Comprobar
+Abre un chat nuevo, escribe algo corto y vuelve a medir: la columna "arranque" debe bajar.
+Referencia del 2026-12-12 (chat vacío): de unos 92.000 tokens a menos de 70.000. Varía algunos miles
+según qué conectores alcancen a conectar.

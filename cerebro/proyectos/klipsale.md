@@ -48,3 +48,5 @@ node --test app/orders.server.test.ts    # pruebas de la lógica de pedidos
 - 2026-11-17 Tiendas de desarrollo: Shopify limita orderCreate a pocos pedidos por minuto ("Too many attempts"); esperar ~65 s entre pedidos en pruebas.
 - 2026-11-17 Semáforo de riesgo (app/risk.server.ts + risk-data.server.ts): historial Shopify por customer_id del payload (sin read_customers) + Klipsale por phoneHash + order.risk.recommendation. Umbral valor alto fijo 200.000 COP (pendiente: promedio por tienda).
 - 2026-11-17 Resultado de pedidos (app/outcome.server.ts): COD marcado pagado = entregado (transportadoras CO no avisan entrega); cancelado tras despachar = devuelto. Panel muestra % devolución. Semáforo usa 2× promedio de la tienda con 20+ pedidos. Siguiente: pesos por señal por tienda cuando haya semanas de datos.
+
+- 2026-11-18 Henry pide mantener el mismo diseño Apple/Liquid Glass en todas las pantallas de Klipsale, incluido Resumen y Desempeño. Azul #1638A6 y amarillo #F5C400. Vidrio en controles y encabezados, datos en superficies legibles. Conservar esta dirección visual en cambios futuros.

@@ -4,3 +4,8 @@ Thumbs.db
 
 # Datos personales (hoja de vida, postulaciones): nunca a GitHub
 privado/
+
+# Privado: el repo es publico
+cerebro/chats/
+respaldos-pc/
+cerebro/memoria-de-claude.md

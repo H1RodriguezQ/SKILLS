@@ -7,6 +7,7 @@ Qué skill usar para cada tipo de tarea. Si no está aquí, usa `find-skills`.
 |---|---|
 | `cerebro` | Leer y guardar memoria (preferencias, decisiones, aprendizajes) |
 | `crear-skill` | Convertir una tarea repetida en una skill nueva |
+| `saber-pro` | Profesor de Saber Pro: prácticas que se califican solas, cuadernillos Icfes y progreso por módulo |
 | `cities-skylines-2` | Que Cities Skylines 2 corra rápido y diagnosticar errores de mods (scripts optimizar/diagnosticar) |
 | `aplicar-skills` | Instalar en un proyecto solo las skills que le sirven |
 | `find-skills` | Buscar e instalar skills del ecosistema (skills.sh) |
@@ -14,11 +15,15 @@ Qué skill usar para cada tipo de tarea. Si no está aquí, usa `find-skills`.
 | `youtube-agent` | Estrategia del canal de YouTube: ideas con evidencia (vidIQ), guiones, SEO y aprendizaje de lo publicado. Adaptada de nova-youtube-agent (MIT) |
 | `vidiq-gratis` | Alternativa gratis a vidIQ: outliers de canales, palabras clave del autocompletado de YouTube, ficha y transcripción de videos (yt-dlp, sin claves) |
 | `boceto-a-animacion` | Bocetos a mano → animación de interfaz (UI motion) → video MP4, con el boceto en la esquina. HTML + GSAP + navegador + ffmpeg, gratis |
+| `diseno-web-pro` | Webs profesionales: DESIGN.md (reglas) + extraer estilo de webs de referencia + revisión automática (capturas computador/celular, errores, scroll horizontal, accesibilidad axe) |
+| `editor-video` | Edita videos gratis: quita silencios (auto-editor), subtítulos en español (faster-whisper) y vertical 1080x1920 (ffmpeg) |
 | `reel-texto-detras` | Reels verticales con palabras neón gigantes detrás de la persona (recorte IA local), subtítulos pequeños, b-roll y cierre con logo (script texto_detras.py) |
 | romper-carcel-vistas | Diagnosticar en qué rango de vistas se atasca un video y qué cambio lo saca; lista de control antes de aprobar guion o demo |
 | comenta-palabra | Táctica «Comenta PALABRA y te lo mando» + texto arriba en dos tonos sobre 3D oscuro (reel jhones.yt1) para disparar comentarios |
 | yt-* (11: yt-script, yt-viral, yt-package, yt-comment, yt-retention, yt-shorts, yt-seo, yt-plan, yt-edit, yt-chapters, yt-audit) | YouTube Agent Skill del reel de jhones.yt1 (Jake Schincariol, MIT). Voz del canal en ~/.claude/youtube/voice.md. yt-viral = «Virality» |
 | `asesor-de-imagen` | Asesoría de imagen: colorimetría coreana, diagnóstico de esqueleto y figura, outfits por ocasión y compra en tiendas de Colombia (Bershka, Zara, Falabella, Vélez). Datos personales en `privado/ficha-imagen.md` |
+| `relevo` | Resumen del trabajo en `cerebro/chats/` para seguir en otro chat u otra IA antes de llegar al límite |
+| `ahorrar-tokens` | Medir qué gasta tokens (chats, plugins, conectores), apagar lo que no se usa y trabajar en modo ahorro |
 | `podcast` | Guion + nota de voz aprobada → podcast MP3 (voz clonada local, música Mixkit, pausas humanas) + video animado editorial + portada |
 
 ## Skills recomendadas por tipo de proyecto
