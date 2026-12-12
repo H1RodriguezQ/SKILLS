@@ -2,6 +2,21 @@
 
 Qué skill usar para cada tipo de tarea. Si no está aquí, usa `find-skills`.
 
+## Qué usa cada proyecto (empieza aquí)
+Carga solo la skill de la tarea que toca, no todas las de la fila. Si la tarea es pequeña, ninguna.
+
+| Proyecto | Skills | Agente |
+|---|---|---|
+| Sabías Que Pixel | Guion: `youtube-shorts`, `comenta-palabra` · Aprobar: `romper-carcel-vistas` · Imagen: `pixelfx`, `pixelcore` · Sonido: `real-sound` · Datos: `vidiq-gratis` | `investigador` (verificar noticias), `revisor-video` (antes de mostrar) |
+| Klipsale | Pantallas: `diseno-web-pro`, `mobile-native` · Precio y oferta: `marketing-skills:pricing`, `marketing-skills:offers` · Shopify: plugin `small-business` | `revisor` (pagos, pedidos, datos de clientes), `implementer` |
+| Apolo UDES | Pantallas: `diseno-web-pro` (versión web) | `Explore`, `revisor` (permisos de Firestore) |
+| Portafolio, Tauros y otras webs | `diseno-web-pro`, `animate`, `animation-performance` | `Explore` |
+| Hoja de vida | `hoja-de-vida` (incluye el filtro ATS) | `investigador` (empresa y oferta) |
+| Podcast | `podcast`, `real-sound` | `revisor-video` |
+| Saber Pro | `saber-pro` | ninguno |
+| Videos grabados de Henry | `editor-video`, `reel-texto-detras` | `revisor-video` |
+| Cualquiera, chat largo o poco límite | `relevo`, `ahorrar-tokens` | ninguno |
+
 ## Skills de este repo (propias)
 | Skill | Para qué |
 |---|---|

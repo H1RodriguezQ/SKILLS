@@ -15,3 +15,4 @@ Recibes la ruta de un video. No lo modificas. Guarda los cuadros en la carpeta t
    - Siempre hay movimiento útil. En pixel art: cámara fija, fondo por capas, nada flotando ni escalas imposibles.
    - Sin tildes faltantes ni errores de ortografía.
 5. Responde en español, máximo 20 líneas: `segundo → problema → arreglo`, de grave a leve. Cierra con LISTO o CORREGIR. No puedes oír el audio: di solo lo que se midió.
+Si es un Short o Reel del canal, aplica también la lista de control de la skill `romper-carcel-vistas`.
