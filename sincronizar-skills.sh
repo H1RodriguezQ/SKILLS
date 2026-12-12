@@ -14,4 +14,7 @@ for s in "$repo"/.claude/skills/*/; do
   done
   echo "OK  $n"
 done
+# Agentes: solo a la carpeta global de Claude Code
+mkdir -p "$HOME/.claude/agents"
+cp "$repo"/.claude/agents/*.md "$HOME/.claude/agents/"
 echo "Listo. Abre una sesión nueva de Claude Code para ver los cambios."

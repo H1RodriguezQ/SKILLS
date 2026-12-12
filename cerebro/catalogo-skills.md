@@ -26,6 +26,20 @@ Qué skill usar para cada tipo de tarea. Si no está aquí, usa `find-skills`.
 | `ahorrar-tokens` | Medir qué gasta tokens (chats, plugins, conectores), apagar lo que no se usa y trabajar en modo ahorro |
 | `podcast` | Guion + nota de voz aprobada → podcast MP3 (voz clonada local, música Mixkit, pausas humanas) + video animado editorial + portada |
 
+## Video: qué usar (instaladas en HENRY-PC el 2026-12-12)
+| Necesidad | Skill |
+|---|---|
+| Escena pixel art completa, con capas, luz y bucle | `pixelcore`. Gasta muchos tokens: pedir un presupuesto corto (`--budget 20`) y una escena a la vez |
+| Explosión, fuego, agua, humo en pixel art | `pixelfx` (244 efectos, casi no gasta). Ejecutar desde `~/Herramientas/skills-video/pixelfx`: `node tools/render.mjs explosions/big-explosion --mp4` |
+| Sonido con grabaciones reales y licencia | `real-sound`. Python: `~/Herramientas/skills-video/earshot/.venv/Scripts/python.exe` |
+| Textos, mapas, gráficas, videos explicativos | `hyperframes` o `remotion` |
+| Editar un video grabado | `editor-video` |
+
+Para actualizarlas: `git pull` en `~/Herramientas/skills-video/<repo>` y copiar `skills/<nombre>` a `~/.claude/skills/`.
+
+## Agentes propios (`.claude/agents/`, se copian con el script de sincronización)
+`Explore` (haiku, buscar) · `implementer` (sonnet, escribir) · `investigador` (sonnet, internet con fuentes) · `revisor-video` (sonnet, cuadro por cuadro) · `revisor` (opus, trabajo delicado)
+
 ## Skills recomendadas por tipo de proyecto
 Instálalas con `npx skills add <paquete>` (revisa siempre antes de instalar).
 

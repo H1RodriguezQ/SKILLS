@@ -40,6 +40,7 @@ skills/
 │   ├── editor-video/          ← silencios, subtítulos y vertical (gratis)
 │   ├── relevo/                ← pasar el trabajo a otro chat antes del límite
 │   └── ahorrar-tokens/        ← medir y bajar el consumo de tokens
+├── .claude/agents/            ← agentes propios (investigador, revisor, revisor-video…)
 ├── .agents/skills/            ← mismas skills, formato universal (Cursor, Codex…)
 ├── privado/                   ← datos personales (CV, postulaciones); NO se sube
 ├── plantillas/                ← plantillas para fichas y skills

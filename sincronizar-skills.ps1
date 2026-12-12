@@ -20,4 +20,9 @@ Get-ChildItem -Directory $origen | ForEach-Object {
     }
     Write-Host "OK  $($_.Name)"
 }
+# Agentes: solo a la carpeta global de Claude Code
+$agentesDestino = Join-Path $env:USERPROFILE ".claude\agents"
+New-Item -ItemType Directory -Force -Path $agentesDestino | Out-Null
+Copy-Item -Force (Join-Path $repo ".claude\agents\*.md") $agentesDestino
+
 Write-Host "`nListo. Abre una sesion nueva de Claude Code para ver los cambios."

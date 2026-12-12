@@ -29,7 +29,10 @@ Muestra los chats que más gastan, con cuánto arrancaron, y los plugins y conec
 - Busca con Grep y lee solo las líneas necesarias; no releas archivos que ya están en el chat.
 - Recorta salidas largas (`head`, `tail`, filtros). Evita capturas si el texto de la página basta.
 - Agrupa comandos independientes en una sola respuesta.
-- No lances subagentes ni flujos de varios agentes si Henry no los pide.
+- Un agente gasta tokens aparte, pero no llena el chat principal. Úsalo solo si evita leer muchas
+  páginas, archivos o imágenes; para algo corto, hazlo directo. Uno a la vez:
+  `Explore` (haiku, buscar en el código) · `investigador` (sonnet, internet) · `implementer` (sonnet,
+  escribir un plan ya decidido) · `revisor-video` (sonnet, mirar un video) · `revisor` (opus, trabajo delicado).
 - Responde corto y no repitas código que ya está en el archivo.
 
 ## 4. Hábitos para recordarle a Henry

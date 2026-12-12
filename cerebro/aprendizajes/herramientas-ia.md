@@ -122,5 +122,10 @@ Henry quiere aplicarlas en sus sitios, **siempre gratis**.
 
 ## Mejores skills para crear videos (búsqueda del 2026-12-12)
 - Ya instaladas y siguen siendo la mejor base: `hyperframes` (1,9 M instalaciones) y `remotion`.
-- Candidatas que aportan algo nuevo a Sabías Que Pixel (gratis, MIT; leída solo la descripción, sin instalar): **pixelcore** (xikhar/pixelcore: escenas pixel art por capas, con luz, parallax y bucles), **pixelfx** (patch-gg/pixelfx: 244 efectos como fuego, explosiones, agua) y **real-sound** (leonxlnx/earshot: sonido con grabaciones reales y licencia revisada).
+- Candidatas que aportan algo nuevo a Sabías Que Pixel (gratis, MIT; instaladas y probadas el 2026-12-12): **pixelcore** (xikhar/pixelcore: escenas pixel art por capas, con luz, parallax y bucles), **pixelfx** (patch-gg/pixelfx: 244 efectos como fuego, explosiones, agua) y **real-sound** (leonxlnx/earshot: sonido con grabaciones reales y licencia revisada).
 - Evitar `ai-video-generation` de los repos `*/superpowers`: copias del mismo nombre en varias cuentas con ~1 M de instalaciones cada una, sospechoso.
+
+## Ahorro de tokens: lo que se descartó (2026-12-12)
+- **caveman** (676.000 instalaciones): acorta las respuestas. No se instaló: el gasto de Henry está en chats largos, no en las respuestas.
+- **rtk** (https://github.com/rtk-ai/rtk): comprime la salida de los comandos y sirve en Windows, pero se mete en todos los comandos. Probar solo si `ahorrar-tokens` no alcanza.
+- **claude-mem / headroom**: guardan o comprimen todo lo que pasa en los chats; duplican el cerebro.
