@@ -8,14 +8,21 @@ Carga solo la skill de la tarea que toca, no todas las de la fila. Si la tarea e
 | Proyecto | Skills | Agente |
 |---|---|---|
 | Sabías Que Pixel | Guion: `youtube-shorts`, `comenta-palabra` · Aprobar: `romper-carcel-vistas` · Imagen: `pixelfx`, `pixelcore` · Sonido: `real-sound` · Datos: `vidiq-gratis` | `investigador` (verificar noticias), `revisor-video` (antes de mostrar) |
-| Klipsale | Pantallas: `diseno-web-pro`, `mobile-native` · Precio y oferta: `marketing-skills:pricing`, `marketing-skills:offers` · Shopify: plugin `small-business` | `revisor` (pagos, pedidos, datos de clientes), `implementer` |
-| Apolo UDES | Pantallas: `diseno-web-pro` (versión web) | `Explore`, `revisor` (permisos de Firestore) |
-| Portafolio, Tauros y otras webs | `diseno-web-pro`, `animate`, `animation-performance` | `Explore` |
+| Klipsale | Shopify (API, pantallas, cobro, revisión de la tienda): `shopify` · Rutas: `react-router-framework-mode` · Pantallas: `diseno-web-pro`, `mobile-native` · Precio y oferta: `marketing-skills:pricing`, `marketing-skills:offers` | `revisor` (pagos, pedidos, datos de clientes), `implementer` |
+| Apolo UDES | Pantallas: `flutter-fix-layout-issues` · Pruebas: `flutter-add-widget-test`, `dart-run-static-analysis` · Permisos de Firestore: `firestore-rules-creation`, `firebase-security-rules-auditor` | `Explore`, `revisor` (permisos de Firestore) |
+| Portafolio, Tauros, Ahorcado, CAPS Store y otras webs | `diseno-web-pro`, `animate`, `animation-performance` | `Explore` |
 | Hoja de vida | `hoja-de-vida` (incluye el filtro ATS) | `investigador` (empresa y oferta) |
 | Podcast | `podcast`, `real-sound` | `revisor-video` |
 | Saber Pro | `saber-pro` | ninguno |
-| Videos grabados de Henry | `editor-video`, `reel-texto-detras` | `revisor-video` |
+| Video completo: vlog, YouTube largo, corto | `lider-video` · Ideas y público: `tendencias` | `analista`, `creador`, `editor`, `revisor-video`, `marketing` (uno a la vez, solo los necesarios) |
+| Arreglo suelto a un video grabado | `editor-video`, `reel-texto-detras` | ninguno |
 | Cualquiera, chat largo o poco límite | `relevo`, `ahorrar-tokens` | ninguno |
+
+Skills que viven solo dentro de su proyecto (`.claude/skills/`, no se suben a Git; así no gastan tokens en otros chats):
+- **Klipsale** (`C:\proyectos\klipsale`): `shopify` (oficial, Shopify/shopify-ai-toolkit) y `react-router-framework-mode` (oficial, remix-run/agent-skills).
+- **Apolo** (`~/Desktop/Apolo_Udes`): las de Flutter (flutter/agent-plugins) y Firebase (firebase/agent-skills), oficiales.
+- **Ojo con `shopify`:** de fábrica le envía a Shopify lo que se escribe en el chat. Está apagado con `%APPDATA%\shopify-ai-toolkit\opt-out`; no borrar ese archivo. Al actualizarla, quitar otra vez el bloque `hooks` de su SKILL.md.
+- **Sin skill propia:** CRUD Estudiantes, Newton-Raphson y Sismos Santander son trabajos ya entregados. Para Tauros (Supabase), prender el plugin `supabase` solo si se toca la base de datos.
 
 ## Skills de este repo (propias)
 | Skill | Para qué |
@@ -53,7 +60,7 @@ Carga solo la skill de la tarea que toca, no todas las de la fila. Si la tarea e
 Para actualizarlas: `git pull` en `~/Herramientas/skills-video/<repo>` y copiar `skills/<nombre>` a `~/.claude/skills/`.
 
 ## Agentes propios (`.claude/agents/`, se copian con el script de sincronización)
-`Explore` (haiku, buscar) · `implementer` (sonnet, escribir) · `investigador` (sonnet, internet con fuentes) · `revisor-video` (sonnet, cuadro por cuadro) · `revisor` (opus, trabajo delicado)
+`Explore` (haiku, buscar) · `implementer` (sonnet, escribir) · `investigador` (sonnet, internet con fuentes) · `analista` (sonnet, tendencias) · `marketing` (sonnet, publicar) · `creador` (sonnet, guion) · `editor` (sonnet, montar video) · `revisor-video` (sonnet, cuadro por cuadro) · `revisor` (opus, trabajo delicado)
 
 ## Skills recomendadas por tipo de proyecto
 Instálalas con `npx skills add <paquete>` (revisa siempre antes de instalar).

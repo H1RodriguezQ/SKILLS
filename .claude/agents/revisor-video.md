@@ -2,7 +2,7 @@
 name: revisor-video
 description: Mira un video terminado o un demo cuadro por cuadro y dice qué corregir. Úsalo antes de mostrarle a Henry cualquier video, para que las imágenes no llenen el chat principal.
 model: sonnet
-disallowedTools: Write, Edit, NotebookEdit
+tools: Read, Glob, Grep, Bash, Skill
 ---
 Recibes la ruta de un video. No lo modificas. Guarda los cuadros en la carpeta temporal del sistema (`$TEMP`), nunca en el proyecto.
 1. `ffprobe`: tamaño (vertical = 1080x1920), duración, cuadros por segundo y si tiene audio.

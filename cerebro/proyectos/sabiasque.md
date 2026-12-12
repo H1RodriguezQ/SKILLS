@@ -9,6 +9,7 @@
 (Por completar: la próxima vez que se trabaje en este proyecto, Claude llena esta ficha con la skill `cerebro`.)
 
 ## Skills que aplican
+- Video completo con equipo: `lider-video`. Antes de elegir tema: `tendencias` (objetivo de Henry: enganchar a todo el público, inspirarse sin copiar).
 - Efectos pixel art (explosión, fuego, agua, humo): `pixelfx`. Escena completa por capas: `pixelcore`, una a la vez porque gasta muchos tokens.
 - Sonido con grabaciones reales: `real-sound`. Clip con IA: Google Flow (ver `aprendizajes/higgsfield.md`).
 - Antes de aprobar guion o demo: `romper-carcel-vistas` y `comenta-palabra`.

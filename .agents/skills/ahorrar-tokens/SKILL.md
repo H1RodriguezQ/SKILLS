@@ -33,6 +33,8 @@ Muestra los chats que más gastan, con cuánto arrancaron, y los plugins y conec
   páginas, archivos o imágenes; para algo corto, hazlo directo. Uno a la vez:
   `Explore` (haiku, buscar en el código) · `investigador` (sonnet, internet) · `implementer` (sonnet,
   escribir un plan ya decidido) · `revisor-video` (sonnet, mirar un video) · `revisor` (opus, trabajo delicado).
+- Al crear un agente, pon siempre la línea `tools:` solo con lo que usa. Medido el 2026-12-12: el arranque
+  de cada agente bajó de unos 62.000 a 27.000 tokens.
 - Responde corto y no repitas código que ya está en el archivo.
 
 ## 4. Hábitos para recordarle a Henry

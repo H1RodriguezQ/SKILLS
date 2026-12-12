@@ -1,14 +1,14 @@
 # Ahorcado Capitales
 
 - **Repo:** H1RodriguezQ/Ahorcado-capitales
-- **Tipo:** (por completar)
-- **Tecnologías:** (por completar)
-- **Estado:** (por completar)
+- **Tipo:** juego del ahorcado con las 32 capitales de Colombia (parcial, UDES)
+- **Tecnologías:** HTML, CSS, JavaScript
+- **Estado:** entregado y publicado en https://ahorcadocapitales.vercel.app
 
 ## Qué es
-(Por completar: la próxima vez que se trabaje en este proyecto, Claude llena esta ficha con la skill `cerebro`.)
+Descripción tomada del README del repo (2026-12-12).
 
 ## Skills que aplican
-- (usar la skill `aplicar-skills`)
+- Si se retoma: `diseno-web-pro` y `animate`.
 
 ## Decisiones y notas

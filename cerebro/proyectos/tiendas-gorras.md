@@ -1,14 +1,14 @@
 # Tiendas Gorras
 
 - **Repo:** H1RodriguezQ/TiendasGorras
-- **Tipo:** (por completar)
-- **Tecnologías:** (por completar)
-- **Estado:** (por completar)
+- **Tipo:** CAPS Store, tienda de gorras de demostración (compra simulada)
+- **Tecnologías:** HTML, CSS, JavaScript, Bootstrap 5
+- **Estado:** entregado; versión 3D en el portafolio
 
 ## Qué es
-(Por completar: la próxima vez que se trabaje en este proyecto, Claude llena esta ficha con la skill `cerebro`.)
+Descripción tomada del README del repo (2026-12-12).
 
 ## Skills que aplican
-- (usar la skill `aplicar-skills`)
+- Si se retoma: `diseno-web-pro`.
 
 ## Decisiones y notas

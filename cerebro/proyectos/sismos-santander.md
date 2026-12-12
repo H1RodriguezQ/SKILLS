@@ -1,14 +1,14 @@
 # Sismos Santander
 
 - **Repo:** H1RodriguezQ/sismos-santander
-- **Tipo:** (por completar)
-- **Tecnologías:** (por completar)
-- **Estado:** (por completar)
+- **Tipo:** riesgo sísmico de los municipios de Santander con datos del SGC, DANE y UNGRD
+- **Tecnologías:** Python, scikit-learn, XGBoost, Streamlit
+- **Estado:** entregado
 
 ## Qué es
-(Por completar: la próxima vez que se trabaje en este proyecto, Claude llena esta ficha con la skill `cerebro`.)
+Descripción tomada del README del repo (2026-12-12).
 
 ## Skills que aplican
-- (usar la skill `aplicar-skills`)
+- Si se retoma: `dataviz` para las gráficas.
 
 ## Decisiones y notas

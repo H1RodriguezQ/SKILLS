@@ -38,6 +38,8 @@ skills/
 │   ├── boceto-a-animacion/    ← bocetos a mano → animación de interfaz en video
 │   ├── diseno-web-pro/        ← reglas + referencias + revisión de diseño web
 │   ├── editor-video/          ← silencios, subtítulos y vertical (gratis)
+│   ├── lider-video/           ← dirige un video completo con un equipo de agentes
+│   ├── tendencias/            ← qué pega hoy y qué ve cada edad
 │   ├── relevo/                ← pasar el trabajo a otro chat antes del límite
 │   └── ahorrar-tokens/        ← medir y bajar el consumo de tokens
 ├── .claude/agents/            ← agentes propios (investigador, revisor, revisor-video…)

@@ -1,14 +1,14 @@
 # CRUD Estudiantes
 
 - **Repo:** H1RodriguezQ/crud-estudiantes
-- **Tipo:** (por completar)
-- **Tecnologías:** (por completar)
-- **Estado:** (por completar)
+- **Tipo:** registro de estudiantes con localStorage (UDES)
+- **Tecnologías:** HTML, CSS, JavaScript
+- **Estado:** entregado
 
 ## Qué es
-(Por completar: la próxima vez que se trabaje en este proyecto, Claude llena esta ficha con la skill `cerebro`.)
+Descripción tomada del README del repo (2026-12-12).
 
 ## Skills que aplican
-- (usar la skill `aplicar-skills`)
+- Ninguna: proyecto pequeño y terminado.
 
 ## Decisiones y notas
