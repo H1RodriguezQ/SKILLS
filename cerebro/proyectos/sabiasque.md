@@ -9,7 +9,11 @@
 (Por completar: la próxima vez que se trabaje en este proyecto, Claude llena esta ficha con la skill `cerebro`.)
 
 ## Skills que aplican
-- (usar la skill `aplicar-skills`)
+- Efectos pixel art (explosión, fuego, agua, humo): `pixelfx`. Escena completa por capas: `pixelcore`, una a la vez porque gasta muchos tokens.
+- Sonido con grabaciones reales: `real-sound`. Clip con IA: Google Flow (ver `aprendizajes/higgsfield.md`).
+- Antes de aprobar guion o demo: `romper-carcel-vistas` y `comenta-palabra`.
+- Antes de mostrar un video: agente `revisor-video`. Para verificar noticias y cifras: agente `investigador`.
+- Comandos exactos: sección "Video" de `catalogo-skills.md`.
 
 ## Decisiones y notas
 - 2026-11-29 SQ-017 «Se va la luz» publicado por Henry en YouTube, TikTok e Instagram → NO volver a publicar el borrador que quedó en vidIQ.
