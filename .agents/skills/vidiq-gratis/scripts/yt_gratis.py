@@ -19,6 +19,7 @@ Notas:
 - Para Shorts usa la URL del canal; con --shorts lee la pestaña /shorts.
 """
 import sys, json, re, statistics, string, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")  # consola de Windows
@@ -57,6 +58,14 @@ def _url_canal(url, shorts):
     return url + ("/shorts" if shorts else "/videos")
 
 
+def _vistas(url):
+    try:
+        with _ydl({"ignore_no_formats_error": True}) as y:
+            return y.extract_info(url, download=False, process=False).get("view_count")
+    except Exception:
+        return None
+
+
 def videos_canal(url, n=30, shorts=False):
     url = _url_canal(url, shorts)
     with _ydl({"extract_flat": "in_playlist", "playlistend": n}) as y:
@@ -72,6 +81,13 @@ def videos_canal(url, n=30, shorts=False):
             "url": e.get("url") or f"https://www.youtube.com/watch?v={e.get('id')}",
             "canal": canal,
         })
+    # La lista de Shorts ya no trae las vistas: se leen video por video
+    faltan = [v for v in vids if v["vistas"] is None]
+    with ThreadPoolExecutor(6) as ex:
+        for v, vistas in zip(faltan, ex.map(_vistas, [v["url"] for v in faltan])):
+            v["vistas"] = vistas
+    if vids and all(v["vistas"] is None for v in vids):
+        raise RuntimeError("YouTube no entregó las vistas de este canal; reintenta más tarde")
     con_vistas = [v["vistas"] for v in vids if isinstance(v["vistas"], int)]
     # Mediana: no se dispara con un solo video viral (vidIQ usa una idea parecida)
     base = statistics.median(con_vistas) if con_vistas else 0

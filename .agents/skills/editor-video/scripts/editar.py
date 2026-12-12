@@ -92,6 +92,9 @@ def subtitulos(entrada, modelo="small", idioma="es", palabras=4):
     todas = [w for s in segs for w in (s.words or [])]
     bloques, actual = [], []
     for w in todas:
+        # Más de 20 letras se parte en dos renglones y tapa la imagen
+        if actual and len("".join(x.word for x in actual + [w]).strip()) > 20:
+            bloques.append(actual); actual = []
         actual.append(w)
         fin_frase = w.word.strip().endswith((".", "?", "!", ","))
         if len(actual) >= palabras or fin_frase:
@@ -116,7 +119,7 @@ def quemar(entrada, srt, salida, vertical=True):
     shutil.copy(srt, simple)
     tam = 18 if vertical else 14  # tamaño relativo a la altura del video (ASS PlayResY=288)
     estilo = (f"FontName=Arial,FontSize={tam},Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
-              "BorderStyle=1,Outline=3,Shadow=0,Alignment=2,MarginV=" + ("70" if vertical else "25"))
+              "BorderStyle=1,Outline=3,Shadow=0,Alignment=2,MarginV=" + ("72" if vertical else "25"))
     ruta = simple.replace("\\", "/").replace(":", "\\:")
     correr(["ffmpeg", "-y", "-loglevel", "error", "-i", entrada, "-vf", f"subtitles='{ruta}':force_style='{estilo}'",
             "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-c:a", "copy", salida])

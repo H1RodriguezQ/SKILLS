@@ -61,6 +61,7 @@ Guarda los hallazgos útiles en `cerebro/proyectos/sabiasque-youtube/memory/comp
 (fecha, canales, outliers, formatos) con la skill `cerebro`, para no repetir el análisis.
 
 ## Errores comunes
+- Con `--shorts` tarda unos 15 s por canal: YouTube ya no da las vistas en la lista y se leen video por video (arreglado el 2026-12-12).
 - "Falta yt-dlp": usa el comando con `uv run --with yt-dlp`.
 - Un canal no carga: revisa la URL (`https://www.youtube.com/@nombre`); algunos canales ocultan las vistas.
 - yt-dlp falla de repente: YouTube cambió algo; `uv` baja la última versión sola. Si persiste, reintenta otro día.

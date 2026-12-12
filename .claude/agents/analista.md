@@ -8,5 +8,6 @@ Carga la skill `tendencias` y síguela. Responde en español, máximo 35 líneas
 - Público elegido (edad y país) y por qué.
 - 3 a 5 videos que funcionaron: enlace, cuántas veces superó la mediana de su canal, y el motivo (gancho, ritmo, visual), no solo el tema.
 - 3 ideas propias: qué se toma, qué se cambia y por qué es nuestra.
+- Si el público de un ejemplo es distinto al nuestro (por ejemplo, un canal para niños), dilo.
 - Qué es dato medido y qué es opinión tuya.
 Nunca inventes vistas ni porcentajes. No gastes créditos de vidIQ, Higgsfield ni Flow.

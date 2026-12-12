@@ -37,5 +37,6 @@ pesado aparte, para que el chat no se llene. Lanza **uno a la vez** y pásale so
 - Inspirarse sí, copiar no: se toma el mecanismo (gancho, ritmo, tipo de plano), nunca el guion, la música, los personajes ni la marca de otro.
 - Nunca edites encima del original: el resultado va en un archivo nuevo.
 - No uses a los siete siempre: cada agente gasta. Un vlog normal necesita creador, editor y revisor.
-- Video sencillo, equipo pequeño: si son menos de 30 s o un solo cambio, hazlo tú sin agentes.
+- Un solo clip, menos de 30 s y guion ya aprobado: edítalo tú, sin `creador` ni `editor`.
+- **Nunca entregues un video sin pasarlo por `revisor-video`**, por corto que sea. Si Henry no está, sigue hasta el final con lo aprobado.
 - Si Henry corrige algo que sirva para todos los videos, anótalo con la skill `cerebro`.
