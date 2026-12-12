@@ -114,3 +114,13 @@ Henry quiere aplicarlas en sus sitios, **siempre gratis**.
 - Un chat vacío arrancaba con ~92.000 tokens. Causa: 40 plugins sin usar y los conectores de claude.ai (Higgsfield, vidIQ y Notion son los más pesados) → apagados los que nunca se usaron; skill `ahorrar-tokens` para medir y volver a prender.
 - `small-business` (Shopify) quedó encendido solo en `C:\proyectos\klipsale`. Respaldo de la configuración: `respaldos-pc/settings-claude-2026-12-12.json`.
 - Lo que más gasta son los chats larguísimos (cientos de respuestas con 300.000+ tokens) → un tema por chat, `/compact` o skill `relevo`.
+
+## Enlaces pendientes revisados (2026-12-12)
+- **CLI-Anything** (IGabrisp) https://github.com/HKUDS/CLI-Anything (Apache 2.0, ~72.900 estrellas): crea comandos para que Claude maneje programas sin conector (Blender, GIMP, Inkscape, Shotcut…). Gratis. Útil si algún video necesita Blender o Inkscape; instalar solo el del programa que se use.
+- **eCommerce-Skills** (IGabrisp, "dropshipping con 11 skills") https://github.com/nexscope-ai/eCommerce-Skills (MIT, ~1.700 estrellas): son guías de texto y promocionan los servicios de Nexscope; no venden solas. Copiar tiendas ajenas trae problemas de marca → no. Para Klipsale podrían servir sueltas `ecommerce-checkout-optimization` y `ecommerce-returns-management` (no leídas por dentro).
+- **Strata** (Pinoyfreecoder) https://github.com/Niko1221/Strata (MIT): IA de chat y código local. Pide mínimo tarjeta gráfica de 6 GB → no sirve en HENRY-PC (AMD integrada).
+
+## Mejores skills para crear videos (búsqueda del 2026-12-12)
+- Ya instaladas y siguen siendo la mejor base: `hyperframes` (1,9 M instalaciones) y `remotion`.
+- Candidatas que aportan algo nuevo a Sabías Que Pixel (gratis, MIT; leída solo la descripción, sin instalar): **pixelcore** (xikhar/pixelcore: escenas pixel art por capas, con luz, parallax y bucles), **pixelfx** (patch-gg/pixelfx: 244 efectos como fuego, explosiones, agua) y **real-sound** (leonxlnx/earshot: sonido con grabaciones reales y licencia revisada).
+- Evitar `ai-video-generation` de los repos `*/superpowers`: copias del mismo nombre en varias cuentas con ~1 M de instalaciones cada una, sospechoso.
