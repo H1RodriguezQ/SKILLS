@@ -39,8 +39,8 @@ Muestra los chats que más gastan, con cuánto arrancaron, y los plugins y conec
 
 ## 4. Hábitos para recordarle a Henry
 - Un tema por chat. Tema nuevo, chat nuevo (`/clear`); si hay que llevar contexto, usa la skill `relevo`.
-- Los chats se resumen solos al llegar a 150.000 tokens: `CLAUDE_CODE_AUTO_COMPACT_WINDOW` en `env` de
-  `~/.claude/settings.json` (mínimo 100000; si pierde detalles importantes, subirlo a 200000).
+- Los chats se resumen solos al llegar a 200.000 tokens: `CLAUDE_CODE_AUTO_COMPACT_WINDOW` en `env` de
+  `~/.claude/settings.json` (mínimo 100000). Henry prefiere no perder detalles: no bajarlo sin preguntarle.
 - `/compact` cuando el chat se alargue y siga en el mismo tema. `/context` muestra qué lo llena.
 - Sonnet (`/model`) para tareas sencillas; Opus para lo difícil.
 - Juntar los pedidos en un solo mensaje.
