@@ -1,6 +1,6 @@
 ---
 name: romper-carcel-vistas
-description: Diagnostica en qué "cárcel de vistas" está atascado un Short, Reel o TikTok (0, 1.000, 10.000 o 30.000) y dice el cambio exacto para salir. Úsala cuando Henry diga "estamos estancados", "no subimos de vistas", "revisa las métricas", "por qué no pegó", "qué subimos", y SIEMPRE antes de aprobar un guion o demo de Sabías Que Pixel.
+description: Diagnostica en qué "cárcel de vistas" está atascado un Short, Reel o TikTok (0, 1.000, 10.000 o 30.000) y dice el cambio exacto para salir. Úsala cuando Henry diga "estamos estancados", "no subimos de vistas", "revisa las métricas", "por qué no pegó", "va a pegar", "qué subimos", y SIEMPRE antes de aprobar un guion o demo de Sabías Que Pixel.
 ---
 
 # Romper la cárcel de vistas
@@ -51,7 +51,43 @@ Lo creó Henry el 4 dic 2026. Los pesos salen de las métricas reales del canal;
 | 8 | Primera línea del texto | 5 | Es el gancho y se lee completo antes del «más» |
 
 **Lectura:** 80+ publicar. 60–79 arreglar el criterio que más pierde. Menos de 60 no sale.
-**Calibración (4 dic):** 4 ataques ≈ 78 → 16.000 TikTok / 11.880 FB. SQ-018 8 departamentos ≈ 58 → 405 TikTok / 279 FB. Pólvora 29 s ≈ 88 (por confirmar).
+**Calibración (4 dic):** 4 ataques ≈ 78 → 16.000 TikTok / 11.880 FB. SQ-018 8 departamentos ≈ 58 → 405 TikTok / 279 FB. Pólvora 29 s ≈ 88 → 162 TikTok / 260 FB: el puntaje solo NO predice; usar también el pronóstico de abajo.
+
+## Pronóstico: ¿va a pegar? (agregado el 12 dic 2026)
+
+Nadie puede saberlo con certeza, y esta skill tampoco. Da una apuesta ANTES de producir y la compara con lo que pasó. El puntaje 0–100 mide qué tan bien hecho está; estas tres preguntas miden si el tema tiene con qué. Un «sí» exige prueba anotada (enlace o dato), no una corazonada.
+
+1. **¿Lo buscan o lo reconocen?** La gente lo está escribiendo en el buscador estos días, o es un lugar, ciudad u objeto que el público conoce.
+2. **¿La rareza se ve en el cuadro 0?** Sin sonido y sin leer el texto de abajo.
+3. **¿Ya pegó algo parecido?** Otra cuenta hizo en los últimos 60 días un video de ese tipo con 3 veces o más su propia mediana. Buscar también los que fallaron con el mismo tema.
+
+| Síes | Pronóstico | Qué hacer |
+|---|---|---|
+| 3 | Alto | Hacerlo si el puntaje es 80+ |
+| 2 | Medio | Arreglar el «no» antes de producir |
+| 0–1 | Bajo | Cambiar de tema, aunque la animación quede linda |
+
+**«Pegó»** = 3 veces o más la mediana del canal en esa red a las 48 h. Decidir cada red por aparte.
+**Techo realista:** «alto» no es «seguro». En una cuenta colombiana 3D, cerca de 6 de cada 10 videos de su mejor tema pasaron de 100 mil; el resto no. Decirlo siempre.
+
+**Para que aprenda:**
+1. Antes de publicar: anotar en PUNTAJES.md el pronóstico por red y las tres pruebas. No cambiarlo después.
+2. A las 48 h: anotar el resultado, acierto o fallo, y la causa con su dato (fuente de tráfico, % que pasa de 3 s, % visto).
+3. Cada 5 videos: contar aciertos. Si falla más de la mitad, cambiar las preguntas; no inventar excusas para un video suelto.
+4. Con menos de 10 pronósticos, decir «todavía estoy aprendiendo».
+
+## Descripción corta (regla del 12 dic 2026, pedida por Henry)
+
+Medido en 5 archivos: las descripciones tenían entre 603 y 1.251 letras. Tope nuevo para videos cortos: **250 letras en total**, hashtags incluidos.
+
+1. Primera línea (máximo 80 letras): la cifra + el lugar, con las palabras que la gente buscaría. Es casi lo único que se ve antes de «más».
+2. Una línea que abra la duda, sin contar el final.
+3. Una sola pregunta fácil de responder.
+4. Máximo 3 hashtags: tema, lugar, Colombia.
+
+Van al comentario fijado: fuentes y aclaraciones. No van: listas de 📍, el guion repetido, varios pedidos a la vez.
+Excepciones: una corrección o un dato de seguridad sí se queda en la descripción. Los videos largos de YouTube conservan capítulos, fuentes y créditos de fotos.
+Ojo: no está probado que el largo quite vistas («4 ataques» tenía 885 letras y fue el que más pegó). El gancho del video pesa más. En TikTok casi todo llegaba por búsqueda, por eso no se quitan las palabras clave.
 
 ## Cómo entregar el resultado
 
