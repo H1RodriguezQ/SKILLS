@@ -31,6 +31,7 @@ Skills que viven solo dentro de su proyecto (`.claude/skills/`, no se suben a Gi
 |---|---|
 | `cerebro` | Leer y guardar memoria (preferencias, decisiones, aprendizajes) |
 | `crear-skill` | Convertir una tarea repetida en una skill nueva |
+| `antes-de-publicar` | Lista de 20 puntos de seguridad antes de publicar o cobrar (RLS, precios en servidor, firmas de pago, cupones, claves en Git) |
 | `saber-pro` | Profesor de Saber Pro: prácticas que se califican solas, cuadernillos Icfes y progreso por módulo |
 | `cities-skylines-2` | Que Cities Skylines 2 corra rápido y diagnosticar errores de mods (scripts optimizar/diagnosticar) |
 | `aplicar-skills` | Instalar en un proyecto solo las skills que le sirven |
