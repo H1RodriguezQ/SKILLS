@@ -29,6 +29,8 @@ o ejecútalos con la ruta completa de la skill.
 2. Por cada una: `node extraer-estilo.mjs <url> referencias/<nombre>.md` (guarda también una captura).
 3. Mira la captura y la tabla; resume en el DESIGN.md **qué se toma** (paleta, ritmo, tipografía, tipo de
    animación) y qué no. **Inspiración, nunca copia**: nada de textos, logos, imágenes ni marca ajena.
+4. ¿Faltan ideas, componentes, iconos o ilustraciones? Mira [recursos.md](recursos.md): sitios comprobados, con licencia
+   y si sirven en HTML o solo en React.
 
 ## 3. Construir
 - Mobile-first; contenido real (de las fichas del cerebro), nunca lorem ipsum ni datos inventados.
