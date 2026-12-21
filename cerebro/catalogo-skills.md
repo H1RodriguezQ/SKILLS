@@ -61,7 +61,7 @@ Skills que viven solo dentro de su proyecto (`.claude/skills/`, no se suben a Gi
 Para actualizarlas: `git pull` en `~/Herramientas/skills-video/<repo>` y copiar `skills/<nombre>` a `~/.claude/skills/`.
 
 ## Agentes propios (`.claude/agents/`, se copian con el script de sincronización)
-`Explore` (haiku, buscar) · `implementer` (sonnet, escribir) · `investigador` (sonnet, internet con fuentes) · `analista` (sonnet, tendencias) · `marketing` (sonnet, publicar) · `creador` (sonnet, guion) · `editor` (sonnet, montar video) · `revisor-video` (sonnet, cuadro por cuadro) · `revisor` (opus, trabajo delicado)
+`Explore` (haiku, buscar) · `implementer` (sonnet, escribir) · `investigador` (sonnet, internet con fuentes) · `analista` (sonnet, tendencias) · `marketing` (sonnet, publicar) · `creador` (sonnet, guion) · `editor` (sonnet, montar video) · `revisor-video` (sonnet, cuadro por cuadro) · `revisor` (opus, trabajo delicado) · `asesor-piel` (opus, skincare, cuerpo y cabello)
 
 ## Skills recomendadas por tipo de proyecto
 Instálalas con `npx skills add <paquete>` (revisa siempre antes de instalar).
