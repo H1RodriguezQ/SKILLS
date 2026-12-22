@@ -22,6 +22,7 @@ Skills que viven solo dentro de su proyecto (`.claude/skills/`, no se suben a Gi
 - **Klipsale** (`C:\proyectos\klipsale`): `shopify` (oficial, Shopify/shopify-ai-toolkit) y `react-router-framework-mode` (oficial, remix-run/agent-skills).
 - **Portafolio** (`~/Desktop/Proyectos/portafolio`): `gsap-scrolltrigger` y `gsap-performance` (oficiales, greensock/gsap-skills, MIT), instaladas el 2026-12-19.
 - **Global, Instagram:** `ig-carousel` (Jakeschincariol/instagram-agent-skill, MIT, solo texto), instalada el 2026-12-19 para carruseles 1080x1350. Descartadas: `antfu/skills@vite`/`vitest` (ningún proyecto propio usa Vite).
+- **Global, three.js:** `threejs-animation`, `threejs-shaders` y `threejs-materials` (cloudai-x/threejs-skills, MIT, para three.js r188), instaladas el 2026-12-22. Para shorts 3D completos, la más probada es `mromidev/claude-animated-shorts` (MIT, sin instalar; imita el estilo de otro canal).
 - **Apolo** (`~/Desktop/Apolo_Udes`): las de Flutter (flutter/agent-plugins) y Firebase (firebase/agent-skills), oficiales.
 - **Ojo con `shopify`:** de fábrica le envía a Shopify lo que se escribe en el chat. Está apagado con `%APPDATA%\shopify-ai-toolkit\opt-out`; no borrar ese archivo. Al actualizarla, quitar otra vez el bloque `hooks` de su SKILL.md.
 - **Sin skill propia:** CRUD Estudiantes, Newton-Raphson y Sismos Santander son trabajos ya entregados. Para Tauros (Supabase), prender el plugin `supabase` solo si se toca la base de datos.
